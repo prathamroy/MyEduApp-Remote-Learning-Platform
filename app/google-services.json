@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "877716549783",
+    "project_id": "comp2100-myeduapp",
+    "storage_bucket": "comp2100-myeduapp.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:877716549783:android:247df8bec3cef9d82579d2",
+        "android_client_info": {
+          "package_name": "au.edu.anu.g2.myeducationalapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "877716549783-27c14trm9in8qug3n5hrajfg408cgfus.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDx0eUJUN77_2YDSWcH9o-9kZ9KOI7iVMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "877716549783-27c14trm9in8qug3n5hrajfg408cgfus.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
