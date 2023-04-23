@@ -41,6 +41,7 @@
                 android:layout_marginTop="40dp"
                 android:background="@drawable/custom_edittext"
                 android:drawablePadding="8dp"
+                android:inputType="textEmailAddress"
                 android:hint="Email"
                 android:padding="8dp"
                 android:textColor="@color/black" />
@@ -52,6 +53,7 @@
                 android:background="@drawable/custom_edittext"
                 android:layout_marginTop="20dp"
                 android:padding="8dp"
+                android:inputType="textPassword"
                 android:hint="Password"
                 android:drawablePadding="8dp"
                 android:textColor="@color/black"/>
