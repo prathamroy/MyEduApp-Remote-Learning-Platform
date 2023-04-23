@@ -35,16 +35,13 @@ import com.google.firebase.auth.FirebaseAuth;
 
 import au.edu.anu.g2.myeducationalapp.R;
 
-
 public class LoginActivity extends AppCompatActivity {
-
     private EditText loginEmail;
     private EditText loginPassword;
     private TextView signupRedirectText;
     private Button loginButton;
     private FirebaseAuth auth;
     TextView forgotPassword;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,27 +54,20 @@ public class LoginActivity extends AppCompatActivity {
         signupRedirectText = findViewById(R.id.signUpRedirectText);
         forgotPassword = findViewById(R.id.forgot_password);
 
-
         auth = FirebaseAuth.getInstance();
 
         // User clicks on Login button
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 String email = loginEmail.getText().toString();
                 String password = loginPassword.getText().toString();
 
                 // Sanity check login credentials
                 if (email.isEmpty()
-                        || !email.endsWith("gmail.com")
-                        || !email.endsWith("anu.edu.au")
-                        || !Patterns.EMAIL_ADDRESS.matcher(email).matches()){
-                    loginEmail.setError("Please ensure that email is not null and valid (must be a gmail or ANU address)");
-                }
-                else if (password.isEmpty()
-                        || password.length()<8){
-                    loginEmail.setError("Please ensure that the password is not empty and is at least 8 characters long");
+                        || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
+                        || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    loginEmail.setError("Please ensure that email is not null and valid (must be a Gmail or ANU address)");
                 }
                 else {
                     // try signing in the user
@@ -156,6 +146,5 @@ public class LoginActivity extends AppCompatActivity {
                 dialog.show();
             }
         });
-
     }
 }

@@ -17,10 +17,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 
-
-
 public class SignUpActivity extends AppCompatActivity {
-
     private FirebaseAuth auth;
     private EditText signupEmail;
     private EditText signupPassword;
@@ -46,15 +43,13 @@ public class SignUpActivity extends AppCompatActivity {
                 String password = signupPassword.getText().toString();
 
                 if (email.isEmpty()
-                        || !email.endsWith("gmail.com")
-                        || !email.endsWith("anu.edu.au")
-                        || !Patterns.EMAIL_ADDRESS.matcher(email).matches()){
-                    signupEmail.setError("Please ensure that email is not null and valid (must be a gmail or ANU address)");
-                }
-                else if (password.isEmpty()
-                    || password.length()<8){
+                        || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
+                        || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    signupEmail.setError("Please ensure that email is not null and valid (must be a Gmail or ANU address)");
+                } else if (password.isEmpty()
+                        || password.length() < 8) {
                     signupPassword.setError("Please ensure that the password is not empty and is at least 8 characters long");
-                } else{
+                } else {
                     auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
@@ -78,6 +73,5 @@ public class SignUpActivity extends AppCompatActivity {
                 startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
             }
         });
-
     }
 }
