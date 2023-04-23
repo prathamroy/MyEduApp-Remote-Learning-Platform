@@ -16,6 +16,9 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+import java.util.Objects;
 
 public class SignUpActivity extends AppCompatActivity {
     private FirebaseAuth auth;
@@ -46,18 +49,29 @@ public class SignUpActivity extends AppCompatActivity {
                         || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
                         || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                     signupEmail.setError("Please ensure that email is not null and valid (must be a Gmail or ANU address)");
-                } else if (password.isEmpty()
+                }
+                else if (password.isEmpty()
                         || password.length() < 8) {
                     signupPassword.setError("Please ensure that the password is not empty and is at least 8 characters long");
-                } else {
+                }
+                else {
                     auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
-                                Toast.makeText(SignUpActivity.this, "Successfully Registered! Welcome to myEduApp", Toast.LENGTH_SHORT).show();
-                                startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
-                            } else {
-                                Toast.makeText(SignUpActivity.this, "Something went wrong :(" + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this, "Successfully Registered! Welcome to myEduApp",
+                                        Toast.LENGTH_SHORT).show();
+                                FirebaseUser user = auth.getCurrentUser();
+                                Intent intent = new Intent(SignUpActivity.this, DashboardActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                assert user != null;
+                                intent.putExtra("user", user.getEmail());
+                                startActivity(intent);
+                                finish();
+                            }
+                            else {
+                                Toast.makeText(SignUpActivity.this, "Something went wrong :( "
+                                        + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
                             }
                         }
                     });
@@ -70,7 +84,7 @@ public class SignUpActivity extends AppCompatActivity {
         loginRedirectText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
+                finish();
             }
         });
     }

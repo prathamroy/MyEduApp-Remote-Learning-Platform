@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import android.content.Intent;
 import android.text.TextUtils;
 import android.util.Patterns;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -32,6 +33,9 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+import java.util.Objects;
 
 import au.edu.anu.g2.myeducationalapp.R;
 
@@ -70,18 +74,24 @@ public class LoginActivity extends AppCompatActivity {
                     loginEmail.setError("Please ensure that email is not null and valid (must be a Gmail or ANU address)");
                 }
                 else {
-                    // try signing in the user
+                    // Try signing in the user
                     auth.signInWithEmailAndPassword(email, password)
                             .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                                 @Override
                                 public void onComplete(@NonNull Task<AuthResult> task) {
-                                    if(task.isSuccessful()) {
+                                    if (task.isSuccessful()) {
                                         Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
-                                        startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                        FirebaseUser user = auth.getCurrentUser();
+                                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                        assert user != null;
+                                        intent.putExtra("user", user.getEmail());
+                                        startActivity(intent);
                                         finish();
                                     }
                                     else {
-                                        Toast.makeText(LoginActivity.this, "Something went wrong :(" + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(LoginActivity.this, "Something went wrong :( "
+                                                + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });

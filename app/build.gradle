@@ -16,14 +16,10 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-//    signingConfigs {
-//        debug {
-//            storeFile file("debug.keystore")
-//            storePassword "android"
-//            keyAlias "androiddebugkey"
-//            keyPassword "andorid"
-//        }
-//    }
+
+    dataBinding {
+        enabled = true
+    }
 
     buildTypes {
         release {
