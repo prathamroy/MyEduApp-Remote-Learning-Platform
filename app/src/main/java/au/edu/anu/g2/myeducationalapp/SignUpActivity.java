@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -66,6 +67,13 @@ public class SignUpActivity extends AppCompatActivity {
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                 assert user != null;
                                 intent.putExtra("user", user.getEmail());
+
+                                // Remember the login session
+                                SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+                                editor.putString("email", email);
+                                editor.putString("password", password);
+                                editor.apply();
+
                                 startActivity(intent);
                                 finish();
                             }

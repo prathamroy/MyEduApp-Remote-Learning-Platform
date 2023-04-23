@@ -8,6 +8,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -85,6 +86,14 @@ public class LoginActivity extends AppCompatActivity {
                                         Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
                                         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                         assert user != null;
+
+                                        // Remember the login session
+                                        SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+                                        editor.putString("email", email);
+                                        editor.putString("username", user.getEmail());
+                                        editor.putString("password", password);
+                                        editor.apply();
+
                                         intent.putExtra("user", user.getEmail());
                                         startActivity(intent);
                                         finish();
