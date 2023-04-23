@@ -29,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
         // Get straight to the dashboard if the user has already logged in
         if (email != null && password != null && user != null) {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
             intent.putExtra("user", email);
             startActivity(intent);
         }
