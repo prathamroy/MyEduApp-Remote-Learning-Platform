@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
+    android:background="?android:attr/colorBackground"
 
     tools:context=".SignUpActivity">
 
@@ -23,6 +24,7 @@
             android:orientation="vertical"
             android:layout_gravity="center_horizontal"
             android:padding="24dp"
+            android:backgroundTint="?attr/colorBackgroundFloating"
             android:background="@drawable/custom_edittext">
 
             <TextView
@@ -30,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/sign_up"
                 android:textAlignment="center"
-                android:textColor="@color/black"
+                android:textColor="?attr/colorOnBackground"
                 android:textSize="36sp"
                 android:textStyle="bold" />
 
@@ -44,7 +46,7 @@
                 android:inputType="textEmailAddress"
                 android:hint="@string/email"
                 android:padding="8dp"
-                android:textColor="@color/black" />
+                android:textColor="?attr/colorOnBackground" />
 
             <EditText
                 android:layout_width="match_parent"
@@ -56,14 +58,14 @@
                 android:inputType="textPassword"
                 android:hint="@string/password"
                 android:drawablePadding="8dp"
-                android:textColor="@color/black"/>
+                android:textColor="?attr/colorOnBackground"/>
 
             <Button
                 android:id="@+id/signup_button"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:layout_marginTop="30dp"
-                android:backgroundTint="@color/black"
+                android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/sign_up"
                 android:textSize="18sp"
                 app:cornerRadius="20dp" />
@@ -76,7 +78,7 @@
                 android:layout_marginTop="10dp"
                 android:padding="8dp"
                 android:text="@string/have_an_account_already_login"
-                android:textColor="@color/black"
+                android:textColor="?attr/colorOnBackground"
                 android:textSize="18sp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
