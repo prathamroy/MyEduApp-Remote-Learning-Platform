@@ -6,12 +6,15 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
+import android.view.animation.Animation;
 import android.widget.Button;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 public class MainActivity extends AppCompatActivity {
-    private TextView userName;
+    private TextView user, welcome;
     private Button getStarted;
 
     // Home page of the app to direct to login activity
@@ -20,6 +23,21 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        //----- loading screen start -----
+        welcome = findViewById(R.id.welcome);
+        user = findViewById(R.id.user);
+        getStarted = findViewById(R.id.getStarted);
+        Runnable displayTexts = new Runnable() {
+            public void run() {
+                welcome.setVisibility(View.VISIBLE);
+                user.setVisibility(View.VISIBLE);
+                getStarted.setVisibility(View.VISIBLE);
+            }
+        };
+        welcome.postDelayed(displayTexts, 8000);
+
+        //----- loading screen end -------
 
         SharedPreferences prefs = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         String email = prefs.getString("email", null);
@@ -34,8 +52,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         }
 
-        getStarted = findViewById(R.id.getStarted);
-        userName = findViewById(R.id.userName);
         getStarted.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
