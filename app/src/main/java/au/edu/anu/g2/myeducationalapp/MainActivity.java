@@ -12,6 +12,7 @@ import android.view.animation.Animation;
 import android.widget.Button;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import androidx.core.splashscreen.SplashScreen;
 
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
@@ -22,6 +23,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SplashScreen.installSplashScreen(MainActivity.this);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         setContentView(R.layout.activity_main);
 
         //----- loading screen start -----
@@ -35,8 +42,7 @@ public class MainActivity extends AppCompatActivity {
                 getStarted.setVisibility(View.VISIBLE);
             }
         };
-        welcome.postDelayed(displayTexts, 8000);
-
+        welcome.postDelayed(displayTexts, 8400);
         //----- loading screen end -------
 
         SharedPreferences prefs = getSharedPreferences("myeduapp_login", MODE_PRIVATE);

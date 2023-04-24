@@ -11,6 +11,7 @@
         android:theme="@style/Theme.MyEducationalApp">
         <activity
             android:name=".MainActivity"
+            android:theme="@style/Theme.App.SplashScreen"
             android:label="MyEduApp"
             android:exported="true">
             <intent-filter>
