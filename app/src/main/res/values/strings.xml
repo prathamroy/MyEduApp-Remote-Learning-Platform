@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">My Educational App</string>
+    <string name="welcome_to_myeduapp">Welcome to MyEduApp</string>
+    <string name="log_out">Log out</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="not_yet_registered_sign_up">Not yet registered? Sign Up</string>
+    <string name="welcome">Welcome</string>
+    <string name="user">User</string>
+    <string name="get_started">Get Started</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="have_an_account_already_login">Have an account already? Login</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="enter_your_email_address">Enter your email address:</string>
+    <string name="username">User</string>
 </resources>
