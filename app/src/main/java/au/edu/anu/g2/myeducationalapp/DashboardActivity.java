@@ -14,10 +14,9 @@ import androidx.databinding.DataBindingUtil;
 
 import com.google.firebase.auth.FirebaseUser;
 
-public class DashboardActivity extends AppCompatActivity {
-    private String user;
-    private Button logout;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
+public class DashboardActivity extends AppCompatActivity {
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
     @Override
@@ -26,27 +25,23 @@ public class DashboardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_dashboard);
 
         // load the logged-in user
-        Intent intent = getIntent();
-        user = intent.getStringExtra("user");
+        String user = getIntent().getStringExtra("user");
+        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         TextView currentUser = findViewById(R.id.current_user);
         currentUser.setText(user);
 
         // get back to the main activity after logout
-        logout = findViewById(R.id.logout_button);
+        Button logout = findViewById(R.id.logout_button);
         logout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (loginSystem != null) {
+                    loginSystem.logout(getApplicationContext());
+                }
                 Toast.makeText(DashboardActivity.this, "Logout successful!", Toast.LENGTH_SHORT).show();
-
-                SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                editor.remove("email");
-                editor.remove("username");
-                editor.remove("password");
-                editor.apply();
-
                 startActivity(intent);
                 finish();
             }

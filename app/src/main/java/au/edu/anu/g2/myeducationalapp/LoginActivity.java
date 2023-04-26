@@ -39,14 +39,11 @@ import com.google.firebase.auth.FirebaseUser;
 import java.util.Objects;
 
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText loginEmail;
     private EditText loginPassword;
-    private TextView signupRedirectText;
-    private Button loginButton;
-    private FirebaseAuth auth;
-    TextView forgotPassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,11 +52,10 @@ public class LoginActivity extends AppCompatActivity {
 
         loginEmail = findViewById(R.id.login_email);
         loginPassword = findViewById(R.id.login_password);
-        loginButton = findViewById(R.id.login_button);
-        signupRedirectText = findViewById(R.id.signUpRedirectText);
-        forgotPassword = findViewById(R.id.forgot_password);
-
-        auth = FirebaseAuth.getInstance();
+        Button loginButton = findViewById(R.id.login_button);
+        TextView signupRedirectText = findViewById(R.id.signUpRedirectText);
+        TextView forgotPassword = findViewById(R.id.forgot_password);
+        LoginSystem loginSystem = getIntent().getSerializableExtra("login_system", LoginSystem.class);
 
         // User clicks on Login button
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -76,34 +72,16 @@ public class LoginActivity extends AppCompatActivity {
                 }
                 else {
                     // Try signing in the user
-                    auth.signInWithEmailAndPassword(email, password)
-                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                                @Override
-                                public void onComplete(@NonNull Task<AuthResult> task) {
-                                    if (task.isSuccessful()) {
-                                        Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
-                                        FirebaseUser user = auth.getCurrentUser();
-                                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                                        assert user != null;
-
-                                        // Remember the login session
-                                        SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                                        editor.putString("email", email);
-                                        editor.putString("username", user.getEmail());
-                                        editor.putString("password", password);
-                                        editor.apply();
-
-                                        intent.putExtra("user", user.getEmail());
-                                        startActivity(intent);
-                                        finish();
-                                    }
-                                    else {
-                                        Toast.makeText(LoginActivity.this, "Something went wrong :( "
-                                                + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
-                                    }
-                                }
-                            });
+                    if (loginSystem.login(email, password, getApplicationContext())) {
+                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                        intent.putExtra("login_system", LoginSystem.class);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                        finish();
+                    }
+                    else {
+                        Toast.makeText(LoginActivity.this, "Something went wrong :(", Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
         });
@@ -112,7 +90,9 @@ public class LoginActivity extends AppCompatActivity {
         signupRedirectText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
+                Intent intent = new Intent(LoginActivity.this, SignUpActivity.class);
+                intent.putExtra("login_system", LoginSystem.class);
+                startActivity(intent);
             }
         });
 
@@ -139,7 +119,7 @@ public class LoginActivity extends AppCompatActivity {
                             Toast.makeText(LoginActivity.this, "Enter your registered email id", Toast.LENGTH_SHORT).show();
                             return;
                         }
-                        auth.sendPasswordResetEmail(userEmail).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        FirebaseAuth.getInstance().sendPasswordResetEmail(userEmail).addOnCompleteListener(new OnCompleteListener<Void>() {
                             @Override
                             public void onComplete(@NonNull Task<Void> task) {
                                 if (task.isSuccessful()){
@@ -159,7 +139,7 @@ public class LoginActivity extends AppCompatActivity {
                         dialog.dismiss();
                     }
                 });
-                if (dialog.getWindow() != null){
+                if (dialog.getWindow() != null) {
                     dialog.getWindow().setBackgroundDrawable(new ColorDrawable(0));
                 }
                 dialog.show();
