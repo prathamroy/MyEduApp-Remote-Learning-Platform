@@ -36,9 +36,6 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import java.util.Objects;
-
-import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class LoginActivity extends AppCompatActivity {
@@ -55,7 +52,7 @@ public class LoginActivity extends AppCompatActivity {
         Button loginButton = findViewById(R.id.login_button);
         TextView signupRedirectText = findViewById(R.id.signUpRedirectText);
         TextView forgotPassword = findViewById(R.id.forgot_password);
-        LoginSystem loginSystem = getIntent().getSerializableExtra("login_system", LoginSystem.class);
+        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // User clicks on Login button
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -72,10 +69,13 @@ public class LoginActivity extends AppCompatActivity {
                 }
                 else {
                     // Try signing in the user
-                    if (loginSystem.login(email, password, getApplicationContext())) {
+                    boolean loginSuccessful = loginSystem.login(email, password, getApplicationContext());
+                    Toast.makeText(LoginActivity.this, String.valueOf(loginSuccessful), Toast.LENGTH_SHORT).show();
+                    if (loginSuccessful) {
                         Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                        intent.putExtra("login_system", LoginSystem.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        intent.putExtra("username", email);
+                        Toast.makeText(LoginActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
                         startActivity(intent);
                         finish();
                     }
@@ -116,18 +116,18 @@ public class LoginActivity extends AppCompatActivity {
 
                         // check for email validity
                         if (TextUtils.isEmpty(userEmail) && !Patterns.EMAIL_ADDRESS.matcher(userEmail).matches()){
-                            Toast.makeText(LoginActivity.this, "Enter your registered email id", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, "Please enter your registered email address", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        else if (!userEmail.endsWith("anu.edu.au") && !userEmail.endsWith("gmail.com")) {
+                            Toast.makeText(LoginActivity.this, "Please ensure that a Gmail/ANU email address is entered", Toast.LENGTH_SHORT).show();
                             return;
                         }
                         FirebaseAuth.getInstance().sendPasswordResetEmail(userEmail).addOnCompleteListener(new OnCompleteListener<Void>() {
                             @Override
                             public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()){
-                                    Toast.makeText(LoginActivity.this, "Check your email", Toast.LENGTH_SHORT).show();
-                                    dialog.dismiss();
-                                } else {
-                                    Toast.makeText(LoginActivity.this, "Unable to send, failed", Toast.LENGTH_SHORT).show();
-                                }
+                                Toast.makeText(LoginActivity.this, "If the email address is registered, a password reset email will be sent shortly.", Toast.LENGTH_SHORT).show();
+                                dialog.dismiss();
                             }
                         });
                     }

@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -21,12 +20,12 @@ import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Objects;
 
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
+
 public class SignUpActivity extends AppCompatActivity {
     private FirebaseAuth auth;
     private EditText signupEmail;
     private EditText signupPassword;
-    private Button signupButton;
-    private TextView loginRedirectText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,8 +35,9 @@ public class SignUpActivity extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         signupEmail = findViewById(R.id.signup_email);
         signupPassword = findViewById(R.id.signup_password);
-        signupButton = findViewById(R.id.signup_button);
-        loginRedirectText = findViewById(R.id.loginRedirectText);
+        Button signupButton = findViewById(R.id.signup_button);
+        TextView loginRedirectText = findViewById(R.id.loginRedirectText);
+        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // user clicks on sign up button
         signupButton.setOnClickListener(new View.OnClickListener() {
@@ -66,25 +66,17 @@ public class SignUpActivity extends AppCompatActivity {
                                 Intent intent = new Intent(SignUpActivity.this, DashboardActivity.class);
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                                 assert user != null;
-                                intent.putExtra("user", user.getEmail());
-
-                                // Remember the login session
-                                SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                                editor.putString("email", email);
-                                editor.putString("password", password);
-                                editor.apply();
-
+                                intent.putExtra("username", user.getEmail());
+                                loginSystem.login(email, password, getApplicationContext());
                                 startActivity(intent);
                                 finish();
                             }
                             else {
-                                Toast.makeText(SignUpActivity.this, "Something went wrong :( "
-                                        + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this, "Something went wrong :(", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });
                 }
-
             }
         });
 

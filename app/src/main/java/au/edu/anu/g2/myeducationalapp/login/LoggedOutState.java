@@ -31,36 +31,17 @@ public class LoggedOutState implements LoginState {
 
     @Override
     public boolean login(String email, String password) {
-        final boolean[] isSuccessful = new boolean[1];
-
-        auth.signInWithEmailAndPassword(email, password)
-                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-//                            Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
-                            FirebaseUser user = auth.getCurrentUser();
-                            assert user != null;
-
-                            // Remember the login session
-                            SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                            editor.putString("email", email);
-                            editor.putString("username", user.getEmail());
-                            editor.putString("password", password);
-                            editor.apply();
-                            isSuccessful[0] = true;
-                        } else {
-//                            Toast.makeText(LoginActivity.this, "Something went wrong :( "
-//                                    + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
-                            isSuccessful[0] = false;
-                        }
-                    }
-                });
-
-        return isSuccessful[0];
+        // Remember the login session
+        SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+        editor.putString("email", email);
+        editor.putString("username", email);
+        editor.putString("password", password);
+        editor.apply();
+        return true;
     }
 
     @Override
-    public void logout() {
+    public boolean logout() {
+        return false;
     }
 }

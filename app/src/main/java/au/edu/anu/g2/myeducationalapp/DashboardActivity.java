@@ -2,18 +2,14 @@ package au.edu.anu.g2.myeducationalapp;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.databinding.DataBindingUtil;
-
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class DashboardActivity extends AppCompatActivity {
@@ -25,11 +21,16 @@ public class DashboardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_dashboard);
 
         // load the logged-in user
-        String user = getIntent().getStringExtra("user");
-        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
-
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         TextView currentUser = findViewById(R.id.current_user);
-        currentUser.setText(user);
+        if (user != null) {
+            currentUser.setText(user.getEmail());
+        }
+        if (getIntent().getStringExtra("username") != null) {
+            currentUser.setText(getIntent().getStringExtra("username"));
+        }
+
+        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // get back to the main activity after logout
         Button logout = findViewById(R.id.logout_button);

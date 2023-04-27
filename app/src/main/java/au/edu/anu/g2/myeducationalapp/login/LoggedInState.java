@@ -18,16 +18,17 @@ public class LoggedInState implements LoginState {
 
     @Override
     public boolean login(String email, String password) {
-        return false;
+        return true;
     }
 
     @Override
-    public void logout() {
+    public boolean logout() {
         SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
         editor.remove("email");
         editor.remove("username");
         editor.remove("password");
         editor.apply();
         auth.signOut();
+        return true;
     }
 }

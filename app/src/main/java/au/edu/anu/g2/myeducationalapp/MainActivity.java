@@ -4,18 +4,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.Button;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import com.google.firebase.auth.FirebaseAuth;
-
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class MainActivity extends AppCompatActivity {
@@ -52,7 +46,6 @@ public class MainActivity extends AppCompatActivity {
         // Instantiate the central login system
         LoginSystem.init(getApplicationContext());
         LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
-        Toast.makeText(MainActivity.this, String.valueOf(loginSystem.isLoggedIn()), Toast.LENGTH_SHORT).show();
 
         // Get straight to the dashboard if the user has already logged in
         if (loginSystem.isLoggedIn()) {
