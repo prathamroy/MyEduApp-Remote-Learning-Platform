@@ -32,11 +32,14 @@ public class LoggedOutState implements LoginState {
     @Override
     public boolean login(String email, String password) {
         // Remember the login session
-        SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-        editor.putString("email", email);
-        editor.putString("username", email);
-        editor.putString("password", password);
-        editor.apply();
+        SharedPreferences sharedPrefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+        if (sharedPrefs != null) {
+            SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+            editor.putString("email", email);
+            editor.putString("username", email);
+            editor.putString("password", password);
+            editor.apply();
+        }
         return true;
     }
 

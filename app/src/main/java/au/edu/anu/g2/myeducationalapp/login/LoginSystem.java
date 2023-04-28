@@ -10,7 +10,6 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Objects;
 
@@ -27,8 +26,8 @@ public class LoginSystem {
      * Android app context, which provides access to SharedPreferences.
      * @param context current Android app context
      */
-    public static void init(Context context) {
-        loginSystem = new LoginSystem(FirebaseAuth.getInstance(), context);
+    public static void init(FirebaseAuth auth, Context context) {
+        loginSystem = new LoginSystem(auth, context);
     }
 
     /**
@@ -41,9 +40,13 @@ public class LoginSystem {
 
         // loads the saved login session, if any
         SharedPreferences prefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
-        String email = prefs.getString("email", null);
-        String password = prefs.getString("password", null);
-        String user = prefs.getString("username", null);
+
+        String email = null, password = null, user = null;
+        if (prefs != null) {
+            email = prefs.getString("email", null);
+            password = prefs.getString("password", null);
+            user = prefs.getString("username", null);
+        }
 
         // If FirebaseAuth has the logged in session, update the state
         if (auth != null) {
@@ -71,7 +74,7 @@ public class LoginSystem {
      */
     public static LoginSystem getLoginSystem(Context context) {
         if (loginSystem == null) {
-            loginSystem = new LoginSystem(auth, context);
+            init(auth, context);
         }
         return loginSystem;
     }

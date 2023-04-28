@@ -10,6 +10,9 @@ import android.view.View;
 import android.view.animation.Animation;
 import android.widget.Button;
 import android.widget.TextView;
+
+import com.google.firebase.auth.FirebaseAuth;
+
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class MainActivity extends AppCompatActivity {
@@ -44,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
         /* loading screen ends */
 
         // Instantiate the central login system
-        LoginSystem.init(getApplicationContext());
+        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
         LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // Get straight to the dashboard if the user has already logged in
