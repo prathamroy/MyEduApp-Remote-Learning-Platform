@@ -1,0 +1,115 @@
+package au.edu.anu.g2.myeducationalapp;
+
+import static android.content.ContentValues.TAG;
+
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.Objects;
+
+public class Course {
+    private String name;
+    private Discipline discipline;
+    private int code;
+    private int creditPoints;
+
+    public Course(String name, String discipline, int code, int creditPoints) {
+        this.name = name;
+        this.discipline = Discipline.toDiscipline(discipline);
+        this.code = code;
+        this.creditPoints = creditPoints;
+    }
+
+    public static Course getCourse(String code) {
+        final Course[] rtn = {null};
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        DocumentReference docRef = db.collection("Courses").document(code);
+        docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                if (task.isSuccessful()) {
+                    DocumentSnapshot document = task.getResult();
+                    if (document.exists()) {
+                        rtn[0] = new Course(
+                                document.getString("name"),
+                                document.getString("discipline"),
+                                Objects.requireNonNull(document.getLong("code")).intValue(),
+                                Objects.requireNonNull(document.getLong("creditPoints")).intValue()
+                        );
+                    } else {
+                        Log.d(TAG, "No such document");
+                    }
+                } else {
+                    Log.d(TAG, "get failed with ", task.getException());
+                }
+            }
+        });
+        return rtn[0];
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Discipline getDiscipline() {
+        return discipline;
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public int getCreditPoints() {
+        return creditPoints;
+    }
+
+    public enum Discipline {
+        COMP, MATH, ENGN, LAWS, CBEA, INTR, MGMT, STAT, ARTH, BIOL, CHEM, PHYS, PSYC, FINM, INFS, EMET;
+
+        public static Discipline toDiscipline(String str) {
+            switch (str) {
+                case "COMP":
+                    return COMP;
+                case "MATH":
+                    return MATH;
+                case "ENGN":
+                    return ENGN;
+                case "LAWS":
+                    return LAWS;
+                case "CBEA":
+                    return CBEA;
+                case "INTR":
+                    return INTR;
+                case "MGMT":
+                    return MGMT;
+                case "STAT":
+                    return STAT;
+                case "ARTH":
+                    return ARTH;
+                case "BIOL":
+                    return BIOL;
+                case "CHEM":
+                    return CHEM;
+                case "PHYS":
+                    return PHYS;
+                case "PSYC":
+                    return PSYC;
+                case "FINM":
+                    return FINM;
+                case "INFS":
+                    return INFS;
+                case "EMET":
+                    return EMET;
+                default:
+                    return null;
+            }
+        }
+    }
+}
