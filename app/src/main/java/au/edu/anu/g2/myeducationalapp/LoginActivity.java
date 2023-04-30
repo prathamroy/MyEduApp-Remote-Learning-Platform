@@ -36,6 +36,7 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import au.edu.anu.g2.myeducationalapp.login.LoggedInState;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class LoginActivity extends AppCompatActivity {
@@ -69,19 +70,24 @@ public class LoginActivity extends AppCompatActivity {
                 }
                 else {
                     // Try signing in the user
-                    boolean loginSuccessful = loginSystem.login(email, password, getApplicationContext());
-                    Toast.makeText(LoginActivity.this, String.valueOf(loginSuccessful), Toast.LENGTH_SHORT).show();
-                    if (loginSuccessful) {
-                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                        intent.putExtra("username", email);
-                        Toast.makeText(LoginActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
-                        startActivity(intent);
-                        finish();
-                    }
-                    else {
-                        Toast.makeText(LoginActivity.this, "Something went wrong :(", Toast.LENGTH_SHORT).show();
-                    }
+                    FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password)
+                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                                @Override
+                                public void onComplete(@NonNull Task<AuthResult> task) {
+                                    if (task.isSuccessful()) {
+                                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                        intent.putExtra("username", email);
+                                        Toast.makeText(LoginActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                                        LoginSystem.getLoginSystem(getApplicationContext()).login(email, password, getApplicationContext());
+                                        startActivity(intent);
+                                        finish();
+                                    }
+                                    else {
+                                        Toast.makeText(LoginActivity.this, "Something went wrong :(", Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                            });
                 }
             }
         });

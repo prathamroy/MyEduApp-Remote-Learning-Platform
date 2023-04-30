@@ -99,20 +99,11 @@ public class LoginSystem {
             return false;
         }
 
-        loginState.login(email, password);
-
         // Attempt login and determine whether the login session can be updated
-        auth.signInWithEmailAndPassword(email, password)
-                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-                            loginState = new LoggedInState(auth, context);
-                        }
-                    }
-                });
+        loginState.login(email, password);
+        loginState = new LoggedInState(auth, context);
 
-        return true;
+        return isLoggedIn();
     }
 
     /**
