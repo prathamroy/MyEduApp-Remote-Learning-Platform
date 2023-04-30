@@ -3,8 +3,9 @@ package au.edu.anu.g2.myeducationalapp.BinaryTree;
 import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackColour;
 import au.edu.anu.g2.myeducationalapp.BinaryTree.TreeNode;
 
+import java.sql.SQLOutput;
+
 public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
-    private T val;
     private RedBlackColour colour;
     private RedBlackTreeNode parent;
     private RedBlackTreeNode leftChild;
@@ -24,6 +25,7 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
 
     void updateValues() {
         // Incase we store something more complicated
+
     }
 
     public RedBlackColour getColour() {
@@ -46,11 +48,21 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         return !(rightChild == null && parent == null);
     }
 
-    public RedBlackTreeNode getNextNode() {
-        if (rightChild != null) return rightChild;
-        if (parent != null) return parent;
-        throw new RuntimeException("No successor node");
+    public RedBlackTreeNode getMinimum() {
+        if (leftChild == null) return this;
+        return leftChild.getMinimum();
     }
+
+    public RedBlackTreeNode getNextNode() {
+        if (rightChild != null) return rightChild.getMinimum();
+        RedBlackTreeNode<T> cur = this;
+        while ((cur.parent != null) && (cur.parent.leftChild != cur)) {
+            cur = cur.parent;
+        }
+        if (cur.parent == null) return null;
+        return cur.parent;
+    }
+
 
     public RedBlackTreeNode getParent() {
         return this.parent;
@@ -65,5 +77,15 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
     }
     public RedBlackTreeNode<T> getRightChild() {
         return this.rightChild;
+    }
+
+    public RedBlackTreeNode findLowerBound(T search) {
+        // Like std::lower_bound, find first element >= search
+        if (getValue().compareTo(search) < 0) {
+            return (rightChild == null) ? null : rightChild.findLowerBound(search);
+        } else {
+            RedBlackTreeNode other = (leftChild == null) ? null : leftChild.findLowerBound(search);
+            return (other == null) ? this : other;
+        }
     }
 }

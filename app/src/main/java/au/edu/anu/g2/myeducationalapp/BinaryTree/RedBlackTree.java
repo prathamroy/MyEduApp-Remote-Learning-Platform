@@ -1,5 +1,8 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
+import au.edu.anu.g2.myeducationalapp.Iterator.Iterator;
+import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+
 public class RedBlackTree<T extends Comparable<T>> {
     RedBlackTreeNode root;
 
@@ -94,6 +97,22 @@ public class RedBlackTree<T extends Comparable<T>> {
 
         return current;
     }
+
+    public RedBlackTreeIterator<T> getIterator(T begin, T end) {
+        return null;
+        /*
+        RedBlackTreeNode beginNode = findNode(root, begin);
+        RedBlackTreeNode endNode = findNode(root, end);
+        return new RedBlackTreeIterator<T>(beginNode, endNode);
+         */
+    }
+
+
+    public RedBlackTreeNode find(T value) {
+        if (this.root == null) return null;
+        return this.root.findLowerBound(value);
+    }
+
 
     private void leftRotate(RedBlackTreeNode tree) {
         RedBlackTreeNode y =  tree.getRightChild();
