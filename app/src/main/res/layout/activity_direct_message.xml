@@ -6,4 +6,13 @@
     android:layout_height="match_parent"
     tools:context=".p2p.DirectMessageActivity">
 
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/msgAnimation"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:lottie_autoPlay="true"
+        app:lottie_rawRes="@raw/messagingloadingscreen"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="0dp" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
