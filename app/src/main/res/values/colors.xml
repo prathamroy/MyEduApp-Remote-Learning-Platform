@@ -20,4 +20,7 @@
     <color name="dark_on_primary">#336666</color>
     <color name="dark_secondary">#204F4F</color>
     <color name="dark_on_secondary">#B2D8D8</color>
+    
+    <color name="sent_text">#000000</color>
+    <color name="received_text">#f5e1ab</color>
 </resources>

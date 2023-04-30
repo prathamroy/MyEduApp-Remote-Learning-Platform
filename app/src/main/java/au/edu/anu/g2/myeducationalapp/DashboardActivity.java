@@ -6,17 +6,18 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.databinding.DataBindingUtil;
 
-import com.google.firebase.auth.FirebaseUser;
+import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
 
 public class DashboardActivity extends AppCompatActivity {
     private String user;
     private Button logout;
+    private ImageButton chat;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
@@ -49,6 +50,15 @@ public class DashboardActivity extends AppCompatActivity {
 
                 startActivity(intent);
                 finish();
+            }
+        });
+
+        chat = findViewById(R.id.p2p_button);
+
+        chat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(DashboardActivity.this, DirectMessageActivity.class));
             }
         });
     }
