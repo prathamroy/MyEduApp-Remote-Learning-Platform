@@ -4,8 +4,9 @@ import static androidx.test.espresso.Espresso.*;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
-import static org.hamcrest.CoreMatchers.instanceOf;
-import androidx.test.core.app.ActivityScenario;
+import static org.junit.Assert.assertThrows;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -15,10 +16,11 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public class MainActivityTest {
     @Rule
-    public ActivityScenarioRule<MainActivity> activityRule = new ActivityScenarioRule<>(MainActivity.class);
+    public ActivityScenarioRule<MainActivity> scenario = new ActivityScenarioRule<>(MainActivity.class);
 
     @Before
-    public void setUp() throws InterruptedException {
+    public void setup() throws InterruptedException {
+        // If the app has a logged-in session, log out for a fresh start
         try {
             Thread.sleep(8400);
             onView(withText("Welcome")).check(matches(isDisplayed()));
@@ -27,22 +29,30 @@ public class MainActivityTest {
         }
     }
 
-    // Test the existence of "Welcome User" after launch
+    // Test the existence of "Welcome User" and the "Get Started" button after launch
     @Test
-    public void testWelcomeUser() throws InterruptedException {
+    public void testWelcomeUser() {
         onView(withText("Welcome")).check(matches(isDisplayed()));
         onView(withText("User")).check(matches(isDisplayed()));
+        onView(withText("Get Started")).check(matches(isDisplayed()));
     }
 
     // Get Started button for transition from MainActivity to login screen
     @Test
-    public void testGetStarted() throws InterruptedException {
-        Thread.sleep(8400);
+    public void testGetStarted() {
+        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
         onView(withId(R.id.getStarted)).perform(click());
-        try (ActivityScenario<LoginActivity> activityScenario = ActivityScenario.launch(LoginActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(LoginActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // Ensure that the login screen is displayed after clicking the "Get Started" button
+        onView(withText("Forgot Password?")).check(matches(isDisplayed()));
+        //
+        Espresso.pressBack();
+        onView(withText("Welcome")).check(matches(isDisplayed()));
+        onView(withText("User")).check(matches(isDisplayed()));
+    }
+
+    // Ensures that the app quits after clicking return button
+    @Test
+    public void testQuit() {
+        assertThrows(NoActivityResumedException.class, Espresso::pressBack);
     }
 }

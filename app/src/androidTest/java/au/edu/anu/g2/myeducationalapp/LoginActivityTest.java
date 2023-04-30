@@ -3,9 +3,7 @@ package au.edu.anu.g2.myeducationalapp;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static org.hamcrest.CoreMatchers.instanceOf;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
-import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -19,13 +17,15 @@ public class LoginActivityTest {
 
     @Before
     public void setup() throws InterruptedException {
+        // If the app has a logged-in session, log out for a fresh start
         try {
             Thread.sleep(8400);
             onView(withText("Get Started")).check(matches(isDisplayed()));
         } catch (NoMatchingViewException e) {
             onView(withId(R.id.logout_button)).perform(click());
         }
-        ActivityScenario.launch(LoginActivity.class);
+        // Launch the login screen
+        onView(withId(R.id.getStarted)).perform(click());
     }
 
     // Valid login with COMP2100
@@ -34,24 +34,22 @@ public class LoginActivityTest {
         onView(withId(R.id.login_email)).perform(typeText("comp2100@anu.edu.au"));
         onView(withId(R.id.login_password)).perform(typeText("comp2100"));
         onView(withId(R.id.login_button)).perform(click());
-        try (ActivityScenario<DashboardActivity> activityScenario = ActivityScenario.launch(DashboardActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(DashboardActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
+        // Ensure that the user's email address is displayed in DashboardActivity
+        onView(withText("comp2100@anu.edu.au")).check(matches(isDisplayed()));
+        onView(withId(R.id.logout_button)).check(matches(isDisplayed()));
     }
 
-    // Invalid login with COMP2100 email address
+    // Invalid login with registered COMP2100 email address but incorrect password
     @Test
     public void testInvalidLoginANU() {
         onView(withId(R.id.login_email)).perform(typeText("comp2100@anu.edu.au"));
         onView(withId(R.id.login_password)).perform(typeText("12345678"));
         onView(withId(R.id.login_button)).perform(click());
-        try (ActivityScenario<LoginActivity> activityScenario = ActivityScenario.launch(LoginActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(LoginActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
+        // Ensure that the login is unsuccessful and that the app stays on the login page
+        onView(withId(R.id.login_email)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_password)).check(matches(isDisplayed()));
     }
 
     // Invalid login with COMP2100 email address
@@ -60,11 +58,11 @@ public class LoginActivityTest {
         onView(withId(R.id.login_email)).perform(typeText("hello@gmail.com"));
         onView(withId(R.id.login_password)).perform(typeText("12345678"));
         onView(withId(R.id.login_button)).perform(click());
-        try (ActivityScenario<LoginActivity> activityScenario = ActivityScenario.launch(LoginActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(LoginActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
+        // Ensure that the login is unsuccessful and that the app stays on the login page
+        onView(withId(R.id.login_email)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_password)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_button)).check(matches(isDisplayed()));
     }
 
     // Login attempts with invalid email address: empty string
@@ -74,11 +72,11 @@ public class LoginActivityTest {
         onView(withId(R.id.login_email)).perform(typeText(""));
         onView(withId(R.id.login_password)).perform(typeText("12345678"));
         onView(withId(R.id.login_button)).perform(click());
-        try (ActivityScenario<LoginActivity> activityScenario = ActivityScenario.launch(LoginActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(LoginActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
+        // Ensure that the login is unsuccessful and that the app stays on the login page
+        onView(withId(R.id.login_email)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_password)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_button)).check(matches(isDisplayed()));
     }
 
     // Login attempts with invalid email address: not ending with anu.edu.au or gmail.com
@@ -88,10 +86,10 @@ public class LoginActivityTest {
         onView(withId(R.id.login_email)).perform(typeText("abc"));
         onView(withId(R.id.login_password)).perform(typeText("12345678"));
         onView(withId(R.id.login_button)).perform(click());
-        try (ActivityScenario<LoginActivity> activityScenario = ActivityScenario.launch(LoginActivity.class)) {
-            activityScenario.onActivity(activity -> assertThat(activity, instanceOf(LoginActivity.class)));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
+        // Ensure that the login is unsuccessful and that the app stays on the login page
+        onView(withId(R.id.login_email)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_password)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_button)).check(matches(isDisplayed()));
     }
 }

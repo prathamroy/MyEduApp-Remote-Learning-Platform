@@ -1,10 +1,8 @@
 package au.edu.anu.g2.myeducationalapp.login;
 
 import static android.content.Context.MODE_PRIVATE;
-
 import android.content.Context;
 import android.content.SharedPreferences;
-
 import com.google.firebase.auth.FirebaseAuth;
 
 public class LoggedInState implements LoginState {

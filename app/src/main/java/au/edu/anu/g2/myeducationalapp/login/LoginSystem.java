@@ -3,15 +3,8 @@ package au.edu.anu.g2.myeducationalapp.login;
 import static android.content.Context.MODE_PRIVATE;
 import android.content.Context;
 import android.content.SharedPreferences;
-
 import androidx.annotation.NonNull;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-
-import java.util.Objects;
 
 public class LoginSystem {
     // Instance of the central login system
@@ -98,12 +91,12 @@ public class LoginSystem {
         if (isLoggedIn()) {
             return false;
         }
-
-        // Attempt login and determine whether the login session can be updated
-        loginState.login(email, password);
-        loginState = new LoggedInState(auth, context);
-
-        return isLoggedIn();
+        else {
+            // Attempt login and determine whether the login session can be updated
+            loginState.login(email, password);
+            loginState = new LoggedInState(auth, context);
+            return true;
+        }
     }
 
     /**
@@ -114,11 +107,7 @@ public class LoginSystem {
     public boolean logout(Context context) {
         if (isLoggedIn()) {
             // Update the saved login credentials from Android SharedPreferences API
-            SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-            editor.remove("email");
-            editor.remove("username");
-            editor.remove("password");
-            editor.apply();
+            loginState.logout();
             auth.signOut();
             loginState = new LoggedOutState(auth, context);
             return true;
@@ -133,8 +122,8 @@ public class LoginSystem {
      * @return email address of the active user
      */
     public String getCurrentUser() {
-        if (isLoggedIn()) {
-            return Objects.requireNonNull(auth.getCurrentUser()).getEmail();
+        if (isLoggedIn() && auth.getCurrentUser() != null) {
+                return auth.getCurrentUser().getEmail();
         }
         else {
             return null;

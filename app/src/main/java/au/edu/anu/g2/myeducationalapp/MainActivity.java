@@ -5,14 +5,10 @@ import androidx.core.splashscreen.SplashScreen;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
-import android.view.animation.Animation;
 import android.widget.Button;
 import android.widget.TextView;
-
 import com.google.firebase.auth.FirebaseAuth;
-
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class MainActivity extends AppCompatActivity {
