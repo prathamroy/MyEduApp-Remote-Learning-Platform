@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.data;
 
 import static android.content.ContentValues.TAG;
 
@@ -15,10 +15,10 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.Objects;
 
 public class Course {
-    private String name;
-    private Discipline discipline;
-    private int code;
-    private int creditPoints;
+    private final String name;
+    private final Discipline discipline;
+    private final int code;
+    private final int creditPoints;
 
     public Course(String name, String discipline, int code, int creditPoints) {
         this.name = name;

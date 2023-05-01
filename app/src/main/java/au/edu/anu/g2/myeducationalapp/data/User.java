@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.data;
 
 import static android.content.ContentValues.TAG;
 
@@ -8,19 +8,16 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.Objects;
-
 public class User {
     private String id;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String tel;
+    private final String firstName;
+    private final String lastName;
+    private final String email;
+    private final String tel;
 
     public User(String firstName, String lastName, String email, String tel) {
         this.firstName = firstName;

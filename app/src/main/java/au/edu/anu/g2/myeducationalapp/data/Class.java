@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.data;
 
 import static android.content.ContentValues.TAG;
 
@@ -8,13 +8,11 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
-import java.util.Objects;
 
 public class Class {
     String name;
@@ -35,6 +33,7 @@ public class Class {
         final Class[] rtn = {null};
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         DocumentReference docRef = db.collection("Classes").document(className);
+
         docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
@@ -42,18 +41,23 @@ public class Class {
                     DocumentSnapshot document = task.getResult();
                     if (document.exists()) {
                         rtn[0] = new Class(
-                                Course.getCourse(document.getReference("course")),
-                                ((List<String>) document.get("students")).stream().map(User::getUser).toList()
-                                (List<String>) document.get("tutors"),
-                                (List<String>) document.get("convenors"));
-                    } else {
+                                className,
+                                Course.getCourse(document.getReference().getId()),
+                                document.get("students", List.class),
+                                document.get("tutors", List.class),
+                                document.get("convenors", List.class)
+                        );
+                    }
+                    else {
                         Log.d(TAG, "No such document");
                     }
-                } else {
+                }
+                else {
                     Log.d(TAG, "get failed with ", task.getException());
                 }
             }
         });
+
         return rtn[0];
     }
 }
