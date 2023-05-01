@@ -22,12 +22,14 @@ import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
     private Button getStarted;
+    private boolean splashScreenPlayed;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        splashScreenPlayed = false;
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
             Thread.sleep(1000);
@@ -42,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
         getStarted = findViewById(R.id.getStarted);
         Runnable displayTexts = new Runnable() {
             public void run() {
+                splashScreenPlayed = true;
                 welcome.setVisibility(View.VISIBLE);
                 user.setVisibility(View.VISIBLE);
                 getStarted.setVisibility(View.VISIBLE);
@@ -74,34 +77,5 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-
-        setContentView(R.layout.activity_main);
-
-        welcome = findViewById(R.id.welcome);
-        user = findViewById(R.id.user);
-        getStarted = findViewById(R.id.getStarted);
-        welcome.setVisibility(View.VISIBLE);
-        user.setVisibility(View.VISIBLE);
-        getStarted.setVisibility(View.VISIBLE);
-        /* loading screen ends */
-
-        // Instantiate the central login system
-        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
-        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
-
-        // Get straight to the dashboard if the user has already logged in
-        if (loginSystem.isLoggedIn()) {
-            Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-        }
-
-        getStarted.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-                startActivity(intent);
-            }
-        });
     }
 }

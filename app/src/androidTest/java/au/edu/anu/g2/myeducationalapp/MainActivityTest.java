@@ -5,6 +5,7 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.junit.Assert.assertThrows;
+import android.content.pm.ActivityInfo;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.espresso.NoMatchingViewException;
@@ -44,7 +45,7 @@ public class MainActivityTest {
         onView(withId(R.id.getStarted)).perform(click());
         // Ensure that the login screen is displayed after clicking the "Get Started" button
         onView(withText("Forgot Password?")).check(matches(isDisplayed()));
-        //
+        // Return from the login screen to the welcome screen
         Espresso.pressBack();
         onView(withText("Welcome")).check(matches(isDisplayed()));
         onView(withText("User")).check(matches(isDisplayed()));
@@ -54,5 +55,30 @@ public class MainActivityTest {
     @Test
     public void testQuit() {
         assertThrows(NoActivityResumedException.class, Espresso::pressBack);
+    }
+
+    // When the phone screen orientation changes, the text boxes and buttons should remain existent
+    @Test
+    public void testRotate() {
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        });
+        onView(withText("Welcome")).check(matches(isDisplayed()));
+        onView(withText("User")).check(matches(isDisplayed()));
+        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
+    }
+
+    // Changing the rotation from landscape to portrait
+    @Test
+    public void testRotatePortrait() {
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        });
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        });
+        onView(withText("Welcome")).check(matches(isDisplayed()));
+        onView(withText("User")).check(matches(isDisplayed()));
+        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
     }
 }
