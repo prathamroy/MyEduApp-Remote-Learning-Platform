@@ -18,8 +18,11 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class SignUpActivity extends AppCompatActivity {
     private FirebaseAuth auth;
@@ -69,13 +72,29 @@ public class SignUpActivity extends AppCompatActivity {
                                 intent.putExtra("user", user.getEmail());
 
                                 // Remember the login session
-                                SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                                editor.putString("email", email);
-                                editor.putString("password", password);
-                                editor.apply();
+                                AtomicReference<String> userID = new AtomicReference<>();
+                                SharedPreferences preferences = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+                                SharedPreferences.Editor editor = preferences.edit();
 
-                                startActivity(intent);
-                                finish();
+
+                                // Store credentials in firestore db
+                                FirebaseFirestore db = FirebaseFirestore.getInstance();
+                                HashMap<String,Object> userData = new HashMap<>();
+
+                                userData.put("email",email);
+                                userData.put("password",password);
+                                db.collection("RegisteredUsers").add(userData)
+                                        .addOnSuccessListener(documentReference -> {
+                                            editor.putString("userID", documentReference.getId());
+                                            editor.putString("email", email);
+                                            editor.putString("password", password);
+                                            editor.apply();
+                                            Toast.makeText(SignUpActivity.this, preferences.getAll().toString(),Toast.LENGTH_SHORT).show();
+                                            startActivity(intent);
+                                            finish();
+                                        });
+
+
                             }
                             else {
                                 Toast.makeText(SignUpActivity.this, "Something went wrong :( "

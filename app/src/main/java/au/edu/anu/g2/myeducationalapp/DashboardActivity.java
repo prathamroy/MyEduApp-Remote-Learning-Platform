@@ -12,6 +12,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+
 import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
 
 public class DashboardActivity extends AppCompatActivity {
@@ -41,15 +47,25 @@ public class DashboardActivity extends AppCompatActivity {
                 Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                 Toast.makeText(DashboardActivity.this, "Logout successful!", Toast.LENGTH_SHORT).show();
+                SharedPreferences preferences = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+                SharedPreferences.Editor editor = preferences.edit();
+                FirebaseFirestore db = FirebaseFirestore.getInstance();
+                DocumentReference documentReference = db.collection("RegisteredUsers")
+                        .document(
+                                preferences.getString("userID",null)
+                        );
+                HashMap<String, Object> resetToken = new HashMap<>();
+                resetToken.put("token", FieldValue.delete());
 
-                SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                editor.remove("email");
-                editor.remove("username");
-                editor.remove("password");
-                editor.apply();
+                documentReference.update(resetToken)
+                                .addOnSuccessListener(unused -> {
+                                    editor.clear();
+                                    editor.apply();
+                                    startActivity(intent);
+                                    finish();
+                                });
 
-                startActivity(intent);
-                finish();
+
             }
         });
 
