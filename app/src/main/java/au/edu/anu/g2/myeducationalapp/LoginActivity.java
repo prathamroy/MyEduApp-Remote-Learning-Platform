@@ -35,6 +35,10 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.Objects;
 
@@ -47,11 +51,13 @@ public class LoginActivity extends AppCompatActivity {
     private Button loginButton;
     private FirebaseAuth auth;
     TextView forgotPassword;
+    private SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
         loginEmail = findViewById(R.id.login_email);
         loginPassword = findViewById(R.id.login_password);
@@ -88,15 +94,26 @@ public class LoginActivity extends AppCompatActivity {
                                         assert user != null;
 
                                         // Remember the login session
-                                        SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                                        editor.putString("email", email);
-                                        editor.putString("username", user.getEmail());
-                                        editor.putString("password", password);
-                                        editor.apply();
+                                        FirebaseFirestore db = FirebaseFirestore.getInstance();
+                                        db.collection("RegisteredUsers")
+                                                .whereEqualTo("email", email)
+                                                .get()
+                                                .addOnCompleteListener(task1 -> {
+                                                    DocumentSnapshot ds = task1.getResult().getDocuments().get(0);
+                                                    SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+                                                    editor.putString("email", email);
+                                                    editor.putString("username", user.getEmail());
+                                                    editor.putString("password", password);
+                                                    editor.putString("userID", ds.getId());
+                                                    editor.apply();
+                                                    getToken();
 
-                                        intent.putExtra("user", user.getEmail());
-                                        startActivity(intent);
-                                        finish();
+                                                    intent.putExtra("user", user.getEmail());
+                                                    startActivity(intent);
+                                                    finish();
+
+                                                });
+
                                     }
                                     else {
                                         Toast.makeText(LoginActivity.this, "Something went wrong :( "
@@ -165,5 +182,17 @@ public class LoginActivity extends AppCompatActivity {
                 dialog.show();
             }
         });
+    }
+    private void getToken(){
+        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this::updateToken);
+    }
+
+    private void updateToken(String token){
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        DocumentReference documentReference = db.collection("RegisteredUsers")
+                .document(
+                        preferences.getString("userID",null)
+                );
+        documentReference.update("token",token);
     }
 }
