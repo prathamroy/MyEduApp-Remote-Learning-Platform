@@ -1,16 +1,23 @@
 package au.edu.anu.g2.myeducationalapp;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.core.splashscreen.SplashScreenViewProvider;
 
+import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
+import android.view.animation.AccelerateInterpolator;
 import android.widget.Button;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
+
+import com.airbnb.lottie.LottieAnimationView;
+import com.google.firebase.auth.FirebaseAuth;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import android.widget.Toast;
 
 import androidx.core.splashscreen.SplashScreen;
@@ -24,52 +31,60 @@ import java.util.logging.Handler;
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
     private Button getStarted;
+    private boolean splashScreenPlayed;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        splashScreenPlayed = false;
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
-            Thread.sleep(2000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
         setContentView(R.layout.activity_main);
 
-        //----- loading screen start -----
+        /* loading screen starts */
         welcome = findViewById(R.id.welcome);
         user = findViewById(R.id.user);
         getStarted = findViewById(R.id.getStarted);
         Runnable displayTexts = new Runnable() {
             public void run() {
+                splashScreenPlayed = true;
                 welcome.setVisibility(View.VISIBLE);
                 user.setVisibility(View.VISIBLE);
                 getStarted.setVisibility(View.VISIBLE);
             }
         };
         welcome.postDelayed(displayTexts, 8400);
-        //----- loading screen end -------
+        /* loading screen ends */
 
-        SharedPreferences prefs = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
-        String email = prefs.getString("email", null);
-        String password = prefs.getString("password", null);
-        String user = prefs.getString("username", null);
+        // Instantiate the central login system
+//        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
+//        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // Get straight to the dashboard if the user has already logged in
-        if (email != null && password != null && user != null) {
+        if (getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE).getString("email", null) != null) {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-            intent.putExtra("user", email);
             startActivity(intent);
         }
 
         getStarted.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this, LoginActivity.class));
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                startActivity(intent);
             }
         });
+    }
+
+    @SuppressLint("MissingInflatedId")
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 }
