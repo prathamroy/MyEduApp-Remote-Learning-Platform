@@ -20,7 +20,10 @@ import com.google.firebase.auth.FirebaseAuth;
 public class DashboardActivity extends AppCompatActivity {
     private String user;
     private Button logout;
+    private ImageButton profile;
+    private ImageButton courseInfo;
     private ImageButton chat;
+    private ImageButton search;
     private FirebaseAuth auth;
 
     // Home page of the app to direct to login activity
@@ -76,12 +79,42 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
+        profile = findViewById(R.id.student_button);
+
+        profile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DashboardActivity.this, StudentActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        courseInfo = findViewById(R.id.course_button);
+
+        courseInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DashboardActivity.this, CourseActivity.class);
+                startActivity(intent);
+            }
+        });
+
         chat = findViewById(R.id.p2p_button);
 
         chat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(DashboardActivity.this, DirectMessageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        search = findViewById(R.id.search_button);
+
+        search.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DashboardActivity.this, SearchActivity.class);
                 startActivity(intent);
             }
         });

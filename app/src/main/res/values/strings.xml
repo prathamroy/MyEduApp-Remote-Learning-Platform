@@ -17,4 +17,7 @@
     <string name="enter_your_email_address">Enter your email address:</string>
     <string name="username">User</string>
     <string name="chat_with_peers">Chat with Peers</string>
+    <string name="search">Search</string>
+    <string name="course_info">Course Info</string>
+    <string name="your_profile">Your Profile</string>
 </resources>

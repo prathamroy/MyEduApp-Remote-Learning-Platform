@@ -10,15 +10,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyEducationalApp">
         <activity
-            android:name=".p2p.ConversationActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".p2p.DirectMessageActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="unspecified"
-            android:exported="false" />
-        <activity
             android:name=".MainActivity"
             android:theme="@style/Theme.App.SplashScreen"
             android:configChanges="orientation|screenSize"
@@ -41,6 +32,30 @@
         </activity>
         <activity
             android:name=".DashboardActivity"
+            android:label="MyEduApp"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".StudentActivity"
+            android:label="MyEduApp"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".CourseActivity"
+            android:label="MyEduApp"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".p2p.ConversationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".p2p.DirectMessageActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="unspecified"
+            android:exported="false" />
+        <activity
+            android:name=".SearchActivity"
             android:label="MyEduApp"
             android:exported="false">
         </activity>

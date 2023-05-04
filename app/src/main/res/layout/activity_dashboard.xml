@@ -59,28 +59,104 @@
         android:id="@+id/p2p_button"
         android:layout_width="123dp"
         android:layout_height="118dp"
-        android:layout_marginTop="371dp"
+        android:contentDescription="@string/chat_with_peers"
         android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.055"
+        app:layout_constraintBottom_toBottomOf="@+id/search_button"
+        app:layout_constraintEnd_toStartOf="@+id/search_button"
+        app:layout_constraintHorizontal_bias="0.479"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/welcome2"
-        app:layout_constraintVertical_bias="0.0"
+        app:layout_constraintTop_toTopOf="@+id/search_button"
         app:srcCompat="@drawable/p2p_button_icon" />
 
     <TextView
         android:id="@+id/p2p_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Chat with peers"
+        android:layout_marginTop="4dp"
+        android:text="@string/chat_with_peers"
         android:textColor="?attr/colorOnBackground"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/p2p_button"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@+id/p2p_button"
+        app:layout_constraintTop_toBottomOf="@+id/p2p_button" />
+
+    <ImageButton
+        android:id="@+id/search_button"
+        android:layout_width="123dp"
+        android:layout_height="118dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="44dp"
+        android:contentDescription="@string/search"
+        android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.055"
+        app:layout_constraintTop_toBottomOf="@+id/course_text"
+        app:srcCompat="@drawable/p2p_button_icon" />
+
+    <TextView
+        android:id="@+id/search_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/search"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/search_button"
+        app:layout_constraintHorizontal_bias="0.447"
+        app:layout_constraintStart_toStartOf="@+id/search_button"
+        app:layout_constraintTop_toBottomOf="@+id/search_button" />
+
+    <ImageButton
+        android:id="@+id/course_button"
+        android:layout_width="123dp"
+        android:layout_height="118dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="44dp"
+        android:contentDescription="@string/course_info"
+        android:scaleType="centerCrop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/current_user"
+        app:srcCompat="@drawable/p2p_button_icon" />
+
+    <TextView
+        android:id="@+id/course_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/course_info"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/course_button"
+        app:layout_constraintHorizontal_bias="0.62"
+        app:layout_constraintStart_toStartOf="@+id/course_button"
+        app:layout_constraintTop_toBottomOf="@+id/course_button" />
+
+    <TextView
+        android:id="@+id/student_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/your_profile"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/student_button"
+        app:layout_constraintHorizontal_bias="0.357"
+        app:layout_constraintStart_toStartOf="@+id/student_button"
+        app:layout_constraintTop_toBottomOf="@+id/student_button" />
+
+    <ImageButton
+        android:id="@+id/student_button"
+        android:layout_width="123dp"
+        android:layout_height="118dp"
+        android:contentDescription="@string/your_profile"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="@+id/course_button"
+        app:layout_constraintEnd_toStartOf="@+id/course_button"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/p2p_button"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toTopOf="@+id/course_button"
+        app:srcCompat="@drawable/p2p_button_icon" />
 </androidx.constraintlayout.widget.ConstraintLayout>
