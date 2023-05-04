@@ -3,24 +3,22 @@ package au.edu.anu.g2.myeducationalapp.login;
 import static org.junit.Assert.*;
 import android.content.Context;
 import com.google.firebase.auth.FirebaseAuth;
-import org.junit.BeforeClass;
+import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mock;
 import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 
 public class LoginSystemTest {
-    private static Context context;
+    @Mock private static FirebaseAuth auth;
+    @Mock private static Context context;
 
     /**
      * Set up a testing environment.
      */
-    @BeforeClass
-    public static void loginSystemSetup() {
-        FirebaseAuth auth = Mockito.mock(FirebaseAuth.class);
-        context = Mockito.mock(Context.class);
-
-        // Create a user in the mock Firebase API
-        auth.createUserWithEmailAndPassword("comp2100@anu.edu.au", "12345678");
-
+    @Before
+    public void loginSystemSetup() {
+        MockitoAnnotations.openMocks(this);
         LoginSystem.init(auth, context);
     }
 
@@ -49,5 +47,32 @@ public class LoginSystemTest {
     @Test
     public void testInvalidLogout() {
         assertFalse(LoginSystem.getLoginSystem(context).logout(context));
+    }
+
+    /**
+     * Log in and assert that the state is updated.
+     */
+    @Test
+    public void testLogin() {
+        assertTrue(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context));
+        assertTrue(LoginSystem.getLoginSystem(context).isLoggedIn());
+    }
+
+    /**
+     * Login not available when already logged in.
+     */
+    @Test
+    public void testDoubleLogin() {
+        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context);
+        assertFalse(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context));
+    }
+
+    /**
+     * Log out and assert that the state is updated.
+     */
+    @Test
+    public void testLogout() {
+        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context);
+        assertTrue(LoginSystem.getLoginSystem(context).logout(context));
     }
 }

@@ -2,21 +2,31 @@ package au.edu.anu.g2.myeducationalapp.login;
 
 import android.content.Context;
 import com.google.firebase.auth.FirebaseAuth;
+import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Mockito;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import static org.junit.Assert.*;
 
 public class LoginStateTest {
-    LoginState loginState;
+    @Mock private FirebaseAuth mockAuth;
+    @Mock private Context mockContext;
+    private LoginState loginState;
+
+    @Before
+    public void setup() {
+        try {
+            MockitoAnnotations.openMocks(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     /**
      * LoggedInState as an instance implementing LoginState.
      */
     @Test
     public void testLoggedInState() {
-        FirebaseAuth mockAuth = Mockito.mock(FirebaseAuth.class);
-        Context mockContext = Mockito.mock(Context.class);
-
         try {
             loginState = new LoggedInState(mockAuth, mockContext);
         } catch (Exception e) {
@@ -32,9 +42,6 @@ public class LoginStateTest {
      */
     @Test
     public void testLoggedOutState() {
-        FirebaseAuth mockAuth = Mockito.mock(FirebaseAuth.class);
-        Context mockContext = Mockito.mock(Context.class);
-
         try {
             loginState = new LoggedOutState(mockAuth, mockContext);
         } catch (Exception e) {

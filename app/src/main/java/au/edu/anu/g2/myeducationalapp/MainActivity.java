@@ -1,25 +1,35 @@
 package au.edu.anu.g2.myeducationalapp;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.splashscreen.SplashScreenViewProvider;
+
+import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.AccelerateInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
+
+import com.airbnb.lottie.LottieAnimationView;
 import com.google.firebase.auth.FirebaseAuth;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
     private Button getStarted;
+    private boolean splashScreenPlayed;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        splashScreenPlayed = false;
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
             Thread.sleep(1000);
@@ -34,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
         getStarted = findViewById(R.id.getStarted);
         Runnable displayTexts = new Runnable() {
             public void run() {
+                splashScreenPlayed = true;
                 welcome.setVisibility(View.VISIBLE);
                 user.setVisibility(View.VISIBLE);
                 getStarted.setVisibility(View.VISIBLE);
@@ -60,5 +71,11 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    @SuppressLint("MissingInflatedId")
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 }
