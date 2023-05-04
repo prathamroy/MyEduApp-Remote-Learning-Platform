@@ -22,5 +22,5 @@
     <color name="dark_on_secondary">#B2D8D8</color>
     
     <color name="sent_text">#000000</color>
-    <color name="received_text">#f5e1ab</color>
+    <color name="received_text">#B3AC9A</color>
 </resources>

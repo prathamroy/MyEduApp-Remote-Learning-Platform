@@ -6,6 +6,9 @@ plugins {
 android {
     namespace 'au.edu.anu.g2.myeducationalapp'
     compileSdk 33
+    viewBinding {
+        enabled = true
+    }
 
     defaultConfig {
         applicationId "au.edu.anu.g2.myeducationalapp"
