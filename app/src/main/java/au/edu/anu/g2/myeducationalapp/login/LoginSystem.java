@@ -34,11 +34,12 @@ public class LoginSystem {
         // loads the saved login session, if any
         SharedPreferences prefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
-        String email = null, password = null, user = null;
+        String email = null, password = null, user = null, userID = null;
         if (prefs != null) {
             email = prefs.getString("email", null);
             password = prefs.getString("password", null);
             user = prefs.getString("username", null);
+            userID = prefs.getString("userID", null);
         }
 
         // If FirebaseAuth has the logged in session, update the state
@@ -56,7 +57,7 @@ public class LoginSystem {
         // If FirebaseAuth does not have a current user but there is a saved session, log in
         if (email != null && password != null && user != null) {
             loginState = new LoggedInState(auth, context);
-            loginState.login(email, password);
+            loginState.login(email, password, userID);
         }
     }
 
@@ -87,13 +88,13 @@ public class LoginSystem {
      * @param context current Android app context
      * @return True when the login is successful. False otherwise.
      */
-    public boolean login(String email, String password, Context context) {
+    public boolean login(String email, String password, String userID, Context context) {
         if (isLoggedIn()) {
             return false;
         }
         else {
             // Attempt login and determine whether the login session can be updated
-            loginState.login(email, password);
+            loginState.login(email, password, userID);
             loginState = new LoggedInState(auth, context);
             return true;
         }
@@ -128,5 +129,9 @@ public class LoginSystem {
         else {
             return null;
         }
+    }
+
+    public String getCurrentUserID(Context context) {
+        return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).getString("userID", null);
     }
 }

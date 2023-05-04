@@ -2,11 +2,7 @@ package au.edu.anu.g2.myeducationalapp;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
-import android.content.SharedPreferences;
-import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -20,10 +16,7 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-
 import java.util.HashMap;
-import java.util.Objects;
-import java.util.concurrent.atomic.AtomicReference;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class SignUpActivity extends AppCompatActivity {
@@ -73,34 +66,21 @@ public class SignUpActivity extends AppCompatActivity {
                                 assert user != null;
                                 intent.putExtra("user", user.getEmail());
 
-                                // Remember the login session
-                                AtomicReference<String> userID = new AtomicReference<>();
-                                SharedPreferences preferences = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
-                                SharedPreferences.Editor editor = preferences.edit();
-
-
-                                // Store credentials in firestore db
+                                // Store credentials in Firestore DB
                                 FirebaseFirestore db = FirebaseFirestore.getInstance();
                                 HashMap<String,Object> userData = new HashMap<>();
 
-                                userData.put("email",email);
-                                userData.put("password",password);
+                                userData.put("email", email);
+                                userData.put("password", password);
                                 db.collection("RegisteredUsers").add(userData)
                                         .addOnSuccessListener(documentReference -> {
-                                            editor.putString("userID", documentReference.getId());
-                                            editor.putString("email", email);
-                                            editor.putString("password", password);
-                                            editor.apply();
-                                            Toast.makeText(SignUpActivity.this, preferences.getAll().toString(),Toast.LENGTH_SHORT).show();
+                                            LoginSystem.getLoginSystem(getApplicationContext()).login(email, password, documentReference.getId(), getApplicationContext());
                                             startActivity(intent);
                                             finish();
                                         });
-
-
                             }
                             else {
-                                Toast.makeText(SignUpActivity.this, "Something went wrong :( "
-                                        + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this, "Something went wrong :( Check your details.", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });

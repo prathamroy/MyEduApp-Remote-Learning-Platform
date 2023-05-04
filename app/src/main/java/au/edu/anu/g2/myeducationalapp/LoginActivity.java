@@ -2,9 +2,6 @@ package au.edu.anu.g2.myeducationalapp;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-
-import android.annotation.SuppressLint;
-import android.content.res.Configuration;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -17,16 +14,14 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.messaging.FirebaseMessaging;
 import android.content.SharedPreferences;
-import java.util.Objects;
 
-import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText loginEmail;
@@ -34,7 +29,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextView signupRedirectText;
     private Button loginButton;
     private FirebaseAuth auth;
-    TextView forgotPassword;
+    private TextView forgotPassword;
     private SharedPreferences preferences;
 
     @Override
@@ -84,23 +79,15 @@ public class LoginActivity extends AppCompatActivity {
                                                 .get()
                                                 .addOnCompleteListener(task1 -> {
                                                     DocumentSnapshot ds = task1.getResult().getDocuments().get(0);
-                                                    SharedPreferences.Editor editor = getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
-                                                    editor.putString("email", email);
-                                                    editor.putString("username", user.getEmail());
-                                                    editor.putString("password", password);
-                                                    editor.putString("userID", ds.getId());
-                                                    editor.apply();
+                                                    LoginSystem.getLoginSystem(getApplicationContext()).login(email, password, ds.getId(), getApplicationContext());
                                                     getToken();
-
                                                     intent.putExtra("user", user.getEmail());
                                                     startActivity(intent);
                                                     finish();
                                                 });
-
                                     }
                                     else {
-                                        Toast.makeText(LoginActivity.this, "Something went wrong :( "
-                                                + Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(LoginActivity.this, "Something went wrong :( Check your details.", Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });
@@ -174,8 +161,8 @@ public class LoginActivity extends AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         DocumentReference documentReference = db.collection("RegisteredUsers")
                 .document(
-                        preferences.getString("userID",null)
+                        preferences.getString("userID", null)
                 );
-        documentReference.update("token",token);
+        documentReference.update("token", token);
     }
 }

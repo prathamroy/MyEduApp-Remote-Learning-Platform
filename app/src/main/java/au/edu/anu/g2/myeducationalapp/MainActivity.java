@@ -3,42 +3,25 @@ package au.edu.anu.g2.myeducationalapp;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
-import androidx.core.splashscreen.SplashScreenViewProvider;
-
-import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.AccelerateInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
-
-import com.airbnb.lottie.LottieAnimationView;
 import com.google.firebase.auth.FirebaseAuth;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
-import android.widget.Toast;
-
-import androidx.core.splashscreen.SplashScreen;
-
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.FirebaseStorage;
-
-import java.util.HashMap;
-import java.util.logging.Handler;
 
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
     private Button getStarted;
-    private boolean splashScreenPlayed;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        splashScreenPlayed = false;
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
             Thread.sleep(1000);
@@ -53,7 +36,6 @@ public class MainActivity extends AppCompatActivity {
         getStarted = findViewById(R.id.getStarted);
         Runnable displayTexts = new Runnable() {
             public void run() {
-                splashScreenPlayed = true;
                 welcome.setVisibility(View.VISIBLE);
                 user.setVisibility(View.VISIBLE);
                 getStarted.setVisibility(View.VISIBLE);
@@ -63,11 +45,10 @@ public class MainActivity extends AppCompatActivity {
         /* loading screen ends */
 
         // Instantiate the central login system
-//        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
-//        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
+        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
 
         // Get straight to the dashboard if the user has already logged in
-        if (getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE).getString("email", null) != null) {
+        if (LoginSystem.getLoginSystem(getApplicationContext()).isLoggedIn()) {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);

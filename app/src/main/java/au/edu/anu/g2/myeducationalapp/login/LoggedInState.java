@@ -15,7 +15,7 @@ public class LoggedInState implements LoginState {
     }
 
     @Override
-    public boolean login(String email, String password) {
+    public boolean login(String email, String password, String userID) {
         return false;
     }
 
@@ -28,6 +28,7 @@ public class LoggedInState implements LoginState {
                 editor.remove("email");
                 editor.remove("username");
                 editor.remove("password");
+                editor.remove("userID");
                 editor.apply();
             }
         }
