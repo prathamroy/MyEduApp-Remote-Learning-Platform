@@ -5,10 +5,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -19,28 +17,25 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
-import au.edu.anu.g2.myeducationalapp.DashboardActivity;
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class ConversationActivity extends AppCompatActivity {
-
     private String receivingUser; // email
     private TextView receiverEmail;
     private SharedPreferences preferences;
-    private FirebaseFirestore db = FirebaseFirestore.getInstance();
+    private LoginSystem loginSystem;
+    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private TextView sentMessage;
     private ImageButton sendButton;
     private List<Chat> chats = new ArrayList<>();
     private CustomChatAdapter chatAdapter;
     private RecyclerView recyclerView;
     private String receiverId;
-
-
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -53,30 +48,27 @@ public class ConversationActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerView);
         receivingUser = getIntent().getStringExtra("clicked_user");
         receiverEmail.setText(receivingUser);
+        loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         chatAdapter = new CustomChatAdapter(
                 chats,
-                preferences.getString("userID",null)
+                loginSystem.getCurrentUserID(getApplicationContext())
         );
         recyclerView.setAdapter(chatAdapter) ;
 
-        sendButton.setOnClickListener(view ->  {
-            sendChat();
-
-        });
+        sendButton.setOnClickListener(view -> sendChat());
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(layoutManager);
-
     }
 
-    void sendChat(){
+    void sendChat() {
         db.collection("RegisteredUsers")
                 .whereEqualTo("email", receivingUser)
                 .get()
                 .addOnCompleteListener(task1 -> {
                     DocumentSnapshot ds = task1.getResult().getDocuments().get(0);
                     HashMap<String,Object> chat = new HashMap<>();
-                    chat.put("senderId", preferences.getString("userID",null));
+                    chat.put("senderId", loginSystem.getCurrentUserID(getApplicationContext()));
                     chat.put("receiverId", ds.getId());
                     receiverId = ds.getId();
                     chat.put("message", sentMessage.getText().toString());
@@ -84,19 +76,18 @@ public class ConversationActivity extends AppCompatActivity {
                     db.collection("AllChats").add(chat);
                     sentMessage.setText(null);
                     listenMessages();
-
                 });
-
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private final EventListener<QuerySnapshot> eventListener = ((value, error) -> {
-       if(error!=null){
+       if (error != null) {
            return;
        }
-       if(value!=null){
+       if (value != null) {
            int count = chats.size();
-           for (DocumentChange documentChange: value.getDocumentChanges()){
-               if(documentChange.getType()== DocumentChange.Type.ADDED) {
+           for (DocumentChange documentChange: value.getDocumentChanges()) {
+               if (documentChange.getType()== DocumentChange.Type.ADDED) {
                    String senderId = documentChange.getDocument().getString("senderId");
                    String receiverId = documentChange.getDocument().getString("receiverId");
                    String message = documentChange.getDocument().getString("message");
@@ -105,7 +96,7 @@ public class ConversationActivity extends AppCompatActivity {
                    chats.add(msg);
                }
            }
-           if(count!=0){
+           if (count!=0) {
                chatAdapter.notifyDataSetChanged();
                chatAdapter.notifyItemInserted(chats.size() - 1);
                recyclerView.smoothScrollToPosition(chats.size() - 1);
@@ -114,15 +105,14 @@ public class ConversationActivity extends AppCompatActivity {
        }
     });
 
-    private void listenMessages(){
+    private void listenMessages() {
         db.collection("AllChats")
-                .whereEqualTo("senderId", preferences.getString("userID",null))
+                .whereEqualTo("senderId", loginSystem.getCurrentUserID(getApplicationContext()))
                 .whereEqualTo("receiverId", receiverId)
                 .addSnapshotListener(eventListener);
         db.collection("AllChats")
                 .whereEqualTo("senderId", receiverId)
-                .whereEqualTo("receiverId", preferences.getString("userID",null))
+                .whereEqualTo("receiverId", loginSystem.getCurrentUserID(getApplicationContext()))
                 .addSnapshotListener(eventListener);
     }
-
 }

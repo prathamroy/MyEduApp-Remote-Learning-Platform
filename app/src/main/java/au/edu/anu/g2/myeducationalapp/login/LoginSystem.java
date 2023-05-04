@@ -38,7 +38,6 @@ public class LoginSystem {
         if (prefs != null) {
             email = prefs.getString("email", null);
             password = prefs.getString("password", null);
-            user = prefs.getString("username", null);
             userID = prefs.getString("userID", null);
         }
 
@@ -55,7 +54,7 @@ public class LoginSystem {
         }
 
         // If FirebaseAuth does not have a current user but there is a saved session, log in
-        if (email != null && password != null && user != null) {
+        if (email != null && password != null && userID != null) {
             loginState = new LoggedInState(auth, context);
             loginState.login(email, password, userID);
         }

@@ -26,7 +26,6 @@ public class LoggedInState implements LoginState {
             SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
             if (editor != null) {
                 editor.remove("email");
-                editor.remove("username");
                 editor.remove("password");
                 editor.remove("userID");
                 editor.apply();

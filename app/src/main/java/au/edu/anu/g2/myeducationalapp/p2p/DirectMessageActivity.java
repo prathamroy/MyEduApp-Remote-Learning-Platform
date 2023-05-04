@@ -1,13 +1,14 @@
 package au.edu.anu.g2.myeducationalapp.p2p;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.Animation;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -20,27 +21,29 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.ArrayList;
 import java.util.List;
 
-import au.edu.anu.g2.myeducationalapp.MainActivity;
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class DirectMessageActivity extends AppCompatActivity {
     private View msgAnimation;
-    private SharedPreferences preferences;
     private ListView userList;
-    private static List<String> users = new ArrayList<>();
-    private ArrayAdapter adapter;
+    private SharedPreferences preferences;
+    private static final List<String> users = new ArrayList<>();
+    private ArrayAdapter<String> adapter;
 
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_direct_message);
-        preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         msgAnimation = findViewById(R.id.msgAnimation);
         userList = findViewById(R.id.userList);
+        preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         Runnable removeAnimation = new Runnable() {
             public void run() {
                 msgAnimation.setVisibility(View.GONE);
+                userList.setVisibility(View.VISIBLE);
+                findViewById(R.id.welcome2).setVisibility(View.VISIBLE);
             }
         };
         msgAnimation.postDelayed(removeAnimation, 3000);
@@ -50,18 +53,14 @@ public class DirectMessageActivity extends AppCompatActivity {
         userList.setAdapter(adapter);
         showUsers();
 
-
         userList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 Intent intent = new Intent(DirectMessageActivity.this, ConversationActivity.class);
-
-                intent.putExtra("clicked_user", users.get(i).toString());
+                intent.putExtra("clicked_user", users.get(i));
                 startActivity(intent);
                 finish();
-
             }
-
         });
     }
 
@@ -94,5 +93,10 @@ public class DirectMessageActivity extends AppCompatActivity {
 
                     }
                 });
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 }

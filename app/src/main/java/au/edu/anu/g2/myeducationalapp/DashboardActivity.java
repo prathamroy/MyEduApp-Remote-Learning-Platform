@@ -21,6 +21,7 @@ public class DashboardActivity extends AppCompatActivity {
     private String user;
     private Button logout;
     private ImageButton chat;
+    private FirebaseAuth auth;
 
     // Home page of the app to direct to login activity
     @SuppressLint("MissingInflatedId")
@@ -29,17 +30,16 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
+        auth = FirebaseAuth.getInstance();
+
         // load the logged-in user
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            user = FirebaseAuth.getInstance().getCurrentUser().getEmail();
+        if (auth.getCurrentUser() != null) {
+            user = auth.getCurrentUser().getEmail();
         }
         TextView currentUser = findViewById(R.id.current_user);
         if (user != null) {
             currentUser.setText(user);
         }
-//        if (getIntent().getStringExtra("username") != null) {
-//            currentUser.setText(getIntent().getStringExtra("username"));
-//        }
 
         LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 

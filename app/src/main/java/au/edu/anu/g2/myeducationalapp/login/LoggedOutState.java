@@ -21,7 +21,6 @@ public class LoggedOutState implements LoginState {
         if (sharedPrefs != null) {
             SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
             editor.putString("email", email);
-            editor.putString("username", email);
             editor.putString("password", password);
             editor.putString("userID", userID);
             editor.apply();
