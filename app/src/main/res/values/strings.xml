@@ -21,4 +21,6 @@
     <string name="course_info">Course Info</string>
     <string name="your_profile">Your Profile</string>
     <string name="chat_with_peers_subtitle">Peer-to-peer messaging with staff members and peers below.</string>
+    <string name="enter_message_here">Enter message here</string>
+    <string name="message">Message</string>
 </resources>

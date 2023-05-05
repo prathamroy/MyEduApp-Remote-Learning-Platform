@@ -59,12 +59,15 @@
             android:exported="false" />
         <activity
             android:name=".transition.SearchTransitionActivity"
+            android:configChanges="orientation|screenSize"
             android:exported="false" />
         <activity
             android:name=".transition.CourseTransitionActivity"
+            android:configChanges="orientation|screenSize"
             android:exported="false" />
         <activity
             android:name=".transition.StudentTransitionActivity"
+            android:configChanges="orientation|screenSize"
             android:exported="false" />
     </application>
 

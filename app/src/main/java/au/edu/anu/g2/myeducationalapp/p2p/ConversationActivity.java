@@ -47,7 +47,8 @@ public class ConversationActivity extends AppCompatActivity {
         sendButton = findViewById(R.id.sendButton);
         recyclerView = findViewById(R.id.recyclerView);
         receivingUser = getIntent().getStringExtra("clicked_user");
-        receiverEmail.setText(receivingUser);
+        String header = "To: " + receivingUser;
+        receiverEmail.setText(header);
         loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         chatAdapter = new CustomChatAdapter(
