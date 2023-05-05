@@ -14,7 +14,7 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
-import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
+import au.edu.anu.g2.myeducationalapp.transition.*;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class DashboardActivity extends AppCompatActivity {
@@ -84,7 +84,8 @@ public class DashboardActivity extends AppCompatActivity {
         profile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(DashboardActivity.this, StudentActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, StudentTransitionActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
         });
@@ -94,7 +95,8 @@ public class DashboardActivity extends AppCompatActivity {
         courseInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(DashboardActivity.this, CourseActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, CourseTransitionActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
         });
@@ -104,7 +106,8 @@ public class DashboardActivity extends AppCompatActivity {
         chat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(DashboardActivity.this, DirectMessageActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, DirectMessageTransitionActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
         });
@@ -114,7 +117,8 @@ public class DashboardActivity extends AppCompatActivity {
         search.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(DashboardActivity.this, SearchActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, SearchTransitionActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
         });

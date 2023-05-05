@@ -5,22 +5,30 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_sent_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.25" />
+
     <TextView
         android:id="@+id/textMessage"
-        android:layout_width="352dp"
-        android:layout_height="42dp"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/black_round"
-        android:paddingStart="12dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/sent_msg"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:paddingTop="8dp"
-        android:paddingEnd="12dp"
         android:paddingBottom="8dp"
-        android:text="TextView"
-        android:textColor="@color/white"
+        android:text="@string/message"
+        android:textColor="?attr/colorOnPrimary"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.969"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_bias="1"
+        app:layout_constraintStart_toStartOf="@+id/guideline_sent_message"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_max="wrap"
-        app:layout_constraintWidth_percent="0.8" />
+        app:layout_constraintHeight_max="wrap"
+        app:layout_constraintWidth_max="wrap" />
 </androidx.constraintlayout.widget.ConstraintLayout>
