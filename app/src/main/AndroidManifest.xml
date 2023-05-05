@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -13,8 +14,9 @@
             android:name=".MainActivity"
             android:theme="@style/Theme.App.SplashScreen"
             android:configChanges="orientation|screenSize"
+            android:exported="true"
             android:label="MyEduApp"
-            android:exported="true">
+            >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -22,42 +24,48 @@
         </activity>
         <activity
             android:name=".LoginActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".SignUpActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".DashboardActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".StudentActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".CourseActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".p2p.ConversationActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".p2p.DirectMessageActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="unspecified"
             android:exported="false" />
         <activity
             android:name=".SearchActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
+        <activity
+            android:name=".transition.DirectMessageTransitionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".transition.SearchTransitionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".transition.CourseTransitionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".transition.StudentTransitionActivity"
+            android:exported="false" />
     </application>
+
 </manifest>

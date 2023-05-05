@@ -20,4 +20,5 @@
     <string name="search">Search</string>
     <string name="course_info">Course Info</string>
     <string name="your_profile">Your Profile</string>
+    <string name="chat_with_peers_subtitle">Peer-to-peer messaging with staff members and peers below.</string>
 </resources>
