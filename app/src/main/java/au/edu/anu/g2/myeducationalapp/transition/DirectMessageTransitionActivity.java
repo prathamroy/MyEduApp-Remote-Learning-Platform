@@ -11,13 +11,16 @@ import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
 
 public class DirectMessageTransitionActivity extends AppCompatActivity {
+    private View msgAnimation;
+    private Runnable runnable;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_direct_message_transition);
-        final View msgAnimation = findViewById(R.id.msgAnimation);
-        Runnable runnable = new Runnable() {
+        msgAnimation = findViewById(R.id.msgAnimation);
+        runnable = new Runnable() {
             @Override
             public void run() {
                 Intent intent = new Intent(DirectMessageTransitionActivity.this, DirectMessageActivity.class);
@@ -31,5 +34,11 @@ public class DirectMessageTransitionActivity extends AppCompatActivity {
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        msgAnimation.removeCallbacks(runnable);
     }
 }

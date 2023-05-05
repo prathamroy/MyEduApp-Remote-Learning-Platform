@@ -12,13 +12,16 @@ import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.SearchActivity;
 
 public class SearchTransitionActivity extends AppCompatActivity {
+    private View searchAnimation;
+    private Runnable runnable;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_transition);
-        final View msgAnimation = findViewById(R.id.searchAnimation);
-        Runnable runnable = new Runnable() {
+        searchAnimation = findViewById(R.id.searchAnimation);
+        runnable = new Runnable() {
             @Override
             public void run() {
                 Intent intent = new Intent(SearchTransitionActivity.this, SearchActivity.class);
@@ -26,11 +29,17 @@ public class SearchTransitionActivity extends AppCompatActivity {
                 finish();
             }
         };
-        msgAnimation.postDelayed(runnable, 3000);
+        searchAnimation.postDelayed(runnable, 3000);
     }
 
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        searchAnimation.removeCallbacks(runnable);
     }
 }

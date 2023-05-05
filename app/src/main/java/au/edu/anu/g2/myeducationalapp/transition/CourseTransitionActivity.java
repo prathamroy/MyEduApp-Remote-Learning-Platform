@@ -11,13 +11,16 @@ import au.edu.anu.g2.myeducationalapp.CourseActivity;
 import au.edu.anu.g2.myeducationalapp.R;
 
 public class CourseTransitionActivity extends AppCompatActivity {
+    private View courseAnimation;
+    private Runnable runnable;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_course_transition);
-        final View msgAnimation = findViewById(R.id.courseAnimation);
-        Runnable runnable = new Runnable() {
+        courseAnimation = findViewById(R.id.courseAnimation);
+        runnable = new Runnable() {
             @Override
             public void run() {
                 Intent intent = new Intent(CourseTransitionActivity.this, CourseActivity.class);
@@ -25,11 +28,17 @@ public class CourseTransitionActivity extends AppCompatActivity {
                 finish();
             }
         };
-        msgAnimation.postDelayed(runnable, 3000);
+        courseAnimation.postDelayed(runnable, 3000);
     }
 
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        courseAnimation.removeCallbacks(runnable);
     }
 }
