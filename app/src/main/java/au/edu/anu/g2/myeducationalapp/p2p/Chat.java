@@ -1,14 +1,23 @@
 package au.edu.anu.g2.myeducationalapp.p2p;
 
-public class Chat {
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class Chat implements Comparable<Chat>{
     private String message;
     private String senderID;
     private String receiverID;
+    private Date time;
 
-    public Chat(String message, String senderID, String receiverID) {
+    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+
+    public Chat(String message, String senderID, String receiverID, Date time) throws ParseException {
         this.message = message;
         this.senderID = senderID;
         this.receiverID = receiverID;
+        this.time = time;
     }
 
     public String getMessage() {
@@ -19,6 +28,9 @@ public class Chat {
         this.message = message;
     }
 
+    public Date getTime() {
+        return time;
+    }
     public String getSenderID() {
         return senderID;
     }
@@ -33,5 +45,10 @@ public class Chat {
 
     public void setReceiverID(String receiverID) {
         this.receiverID = receiverID;
+    }
+
+    @Override
+    public int compareTo(Chat chat) {
+        return this.time.compareTo(chat.getTime());
     }
 }
