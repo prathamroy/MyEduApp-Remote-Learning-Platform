@@ -94,7 +94,7 @@
         app:layout_constraintStart_toStartOf="@+id/guideline_start"
         app:layout_constraintTop_toBottomOf="@+id/current_user"
         app:layout_constraintVertical_bias="0.25"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/your_profile_icon" />
 
     <ImageButton
         android:id="@+id/p2p_button"
@@ -106,7 +106,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline2"
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toTopOf="@+id/student_button"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/chat" />
 
     <TextView
         android:id="@+id/course_text"
@@ -144,7 +144,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline"
         app:layout_constraintStart_toStartOf="@+id/guideline1"
         app:layout_constraintTop_toTopOf="@+id/student_button"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/course_info_icon" />
 
     <TextView
         android:id="@+id/search_text"
@@ -169,7 +169,7 @@
         app:layout_constraintEnd_toEndOf="@id/guideline_end"
         app:layout_constraintStart_toStartOf="@+id/guideline2"
         app:layout_constraintTop_toTopOf="@+id/student_button"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/search_icon" />
 
     <TextView
         android:id="@+id/student_text"

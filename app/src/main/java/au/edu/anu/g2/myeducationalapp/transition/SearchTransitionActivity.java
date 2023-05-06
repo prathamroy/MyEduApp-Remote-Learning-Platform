@@ -29,7 +29,7 @@ public class SearchTransitionActivity extends AppCompatActivity {
                 finish();
             }
         };
-        searchAnimation.postDelayed(runnable, 3000);
+        searchAnimation.postDelayed(runnable, 4550);
     }
 
     @Override
