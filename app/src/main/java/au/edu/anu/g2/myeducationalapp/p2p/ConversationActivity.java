@@ -11,17 +11,23 @@ import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.type.DateTime;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
@@ -115,14 +121,24 @@ public class ConversationActivity extends AppCompatActivity {
            int count = chats.size();
            for (DocumentChange documentChange: value.getDocumentChanges()) {
                if (documentChange.getType()== DocumentChange.Type.ADDED) {
+                   SimpleDateFormat format = new SimpleDateFormat("MMMM dd, yyyy - hh:mm a", Locale.getDefault());
                    String senderId = documentChange.getDocument().getString("senderId");
                    String receiverId = documentChange.getDocument().getString("receiverId");
                    String message = documentChange.getDocument().getString("message");
+                   Timestamp timestamp = documentChange.getDocument().getTimestamp("time");
+                   Date time = timestamp.toDate();
+
                    System.out.println(message);
-                   Chat msg = new Chat(message, senderId, receiverId);
+                   Chat msg = null;
+                   try {
+                       msg = new Chat(message, senderId, receiverId,time);
+                   } catch (ParseException e) {
+                       throw new RuntimeException(e);
+                   }
                    chats.add(msg);
                }
            }
+           Collections.sort(chats);
            if (count!=0) {
                chatAdapter.notifyDataSetChanged();
                chatAdapter.notifyItemInserted(chats.size() - 1);
