@@ -14,6 +14,7 @@ import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -36,6 +37,8 @@ public class ConversationActivity extends AppCompatActivity {
     private CustomChatAdapter chatAdapter;
     private RecyclerView recyclerView;
     private String receiverId;
+    private ListenerRegistration listenerRegistration1;
+    private ListenerRegistration listenerRegistration2;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -60,24 +63,39 @@ public class ConversationActivity extends AppCompatActivity {
         sendButton.setOnClickListener(view -> sendChat());
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(layoutManager);
+        getReceiver();
     }
-
-    void sendChat() {
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (listenerRegistration1 != null) {
+            listenerRegistration1.remove();
+        }
+        if (listenerRegistration2 != null) {
+            listenerRegistration2.remove();
+        }
+    }
+    void getReceiver(){
         db.collection("RegisteredUsers")
                 .whereEqualTo("email", receivingUser)
                 .get()
                 .addOnCompleteListener(task1 -> {
                     DocumentSnapshot ds = task1.getResult().getDocuments().get(0);
-                    HashMap<String,Object> chat = new HashMap<>();
-                    chat.put("senderId", loginSystem.getCurrentUserID(getApplicationContext()));
-                    chat.put("receiverId", ds.getId());
                     receiverId = ds.getId();
-                    chat.put("message", sentMessage.getText().toString());
-                    chat.put("time", new Date());
-                    db.collection("AllChats").add(chat);
-                    sentMessage.setText(null);
+                    chats.clear();
                     listenMessages();
                 });
+    }
+
+    void sendChat() {
+        HashMap<String,Object> chat = new HashMap<>();
+        chat.put("senderId", loginSystem.getCurrentUserID(getApplicationContext()));
+        chat.put("receiverId", receiverId);
+        System.out.println(receiverId);
+        chat.put("message", sentMessage.getText().toString());
+        chat.put("time", new Date());
+        db.collection("AllChats").add(chat);
+        sentMessage.setText(null);
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -102,16 +120,21 @@ public class ConversationActivity extends AppCompatActivity {
                chatAdapter.notifyItemInserted(chats.size() - 1);
                recyclerView.smoothScrollToPosition(chats.size() - 1);
            }
-
        }
     });
 
     private void listenMessages() {
-        db.collection("AllChats")
+        if (listenerRegistration1 != null) {
+            listenerRegistration1.remove();
+        }
+        if (listenerRegistration2 != null) {
+            listenerRegistration2.remove();
+        }
+        listenerRegistration1 = db.collection("AllChats")
                 .whereEqualTo("senderId", loginSystem.getCurrentUserID(getApplicationContext()))
                 .whereEqualTo("receiverId", receiverId)
                 .addSnapshotListener(eventListener);
-        db.collection("AllChats")
+        listenerRegistration2 = db.collection("AllChats")
                 .whereEqualTo("senderId", receiverId)
                 .whereEqualTo("receiverId", loginSystem.getCurrentUserID(getApplicationContext()))
                 .addSnapshotListener(eventListener);
