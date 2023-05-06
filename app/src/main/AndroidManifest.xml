@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyEducationalApp">
         <activity
             android:name=".MainActivity"
             android:theme="@style/Theme.App.SplashScreen"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
             android:label="MyEduApp"
-            android:exported="true">
+            >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -21,18 +24,51 @@
         </activity>
         <activity
             android:name=".LoginActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".SignUpActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
         <activity
             android:name=".DashboardActivity"
-            android:label="MyEduApp"
-            android:exported="false">
-        </activity>
+            android:exported="false"
+            android:label="MyEduApp" />
+        <activity
+            android:name=".StudentActivity"
+            android:exported="false"
+            android:label="MyEduApp" />
+        <activity
+            android:name=".CourseActivity"
+            android:exported="false"
+            android:label="MyEduApp" />
+        <activity
+            android:name=".p2p.ConversationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".p2p.DirectMessageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:label="MyEduApp" />
+        <activity
+            android:name=".transition.DirectMessageTransitionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".transition.SearchTransitionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".transition.CourseTransitionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".transition.StudentTransitionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false" />
     </application>
+
 </manifest>
