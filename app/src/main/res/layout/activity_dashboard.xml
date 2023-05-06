@@ -81,7 +81,7 @@
         app:layout_constraintHorizontal_bias="0.75"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/search_button"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/chat" />
 
     <TextView
         android:id="@+id/p2p_text"
@@ -107,7 +107,7 @@
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toBottomOf="@+id/course_text"
         app:layout_constraintVertical_bias="0.25"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/search_icon" />
 
     <TextView
         android:id="@+id/search_text"
@@ -132,7 +132,7 @@
         app:layout_constraintHorizontal_bias="0.25"
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toTopOf="@+id/guideline_horizontal"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/course_info_icon" />
 
     <TextView
         android:id="@+id/course_text"
@@ -170,5 +170,5 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/course_button"
         app:layout_constraintVertical_bias="1.0"
-        app:srcCompat="@drawable/p2p_button_icon" />
+        app:srcCompat="@drawable/your_profile_icon" />
 </androidx.constraintlayout.widget.ConstraintLayout>
