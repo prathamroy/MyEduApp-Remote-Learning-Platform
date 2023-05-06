@@ -9,10 +9,6 @@ public class RedBlackTreeIterator<T> implements Iterator<T>{
     private RedBlackTreeNode succ;
 
     public RedBlackTreeIterator(RedBlackTreeNode start, RedBlackTreeNode end) {
-        System.out.print("START: ");
-        System.out.println(start.getValue());
-        System.out.print("END: ");
-        System.out.println(end.getValue());
         this.node = start;
         this.end = end;
     }
