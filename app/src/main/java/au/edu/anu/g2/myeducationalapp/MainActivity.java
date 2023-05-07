@@ -1,18 +1,17 @@
 package au.edu.anu.g2.myeducationalapp;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
+import androidx.core.splashscreen.SplashScreen;
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
-import android.view.animation.Animation;
 import android.widget.Button;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
-import androidx.core.splashscreen.SplashScreen;
+import com.google.firebase.auth.FirebaseAuth;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
@@ -25,13 +24,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
-            Thread.sleep(2000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
         setContentView(R.layout.activity_main);
 
-        //----- loading screen start -----
+        /* loading screen starts */
         welcome = findViewById(R.id.welcome);
         user = findViewById(R.id.user);
         getStarted = findViewById(R.id.getStarted);
@@ -43,26 +42,30 @@ public class MainActivity extends AppCompatActivity {
             }
         };
         welcome.postDelayed(displayTexts, 8400);
-        //----- loading screen end -------
+        /* loading screen ends */
 
-        SharedPreferences prefs = getSharedPreferences("myeduapp_login", MODE_PRIVATE);
-        String email = prefs.getString("email", null);
-        String password = prefs.getString("password", null);
-        String user = prefs.getString("username", null);
+        // Instantiate the central login system
+        LoginSystem.init(FirebaseAuth.getInstance(), getApplicationContext());
 
         // Get straight to the dashboard if the user has already logged in
-        if (email != null && password != null && user != null) {
+        if (LoginSystem.getLoginSystem(getApplicationContext()).isLoggedIn()) {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-            intent.putExtra("user", email);
             startActivity(intent);
         }
 
         getStarted.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this, LoginActivity.class));
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                startActivity(intent);
             }
         });
+    }
+
+    @SuppressLint("MissingInflatedId")
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 }
