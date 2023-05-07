@@ -11,14 +11,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyEducationalApp">
         <activity
+            android:name=".ClassActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
-            android:theme="@style/Theme.App.SplashScreen"
             android:configChanges="orientation|screenSize"
             android:exported="true"
             android:label="MyEduApp"
-            >
+            android:theme="@style/Theme.App.SplashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
