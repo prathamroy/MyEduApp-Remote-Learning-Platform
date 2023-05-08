@@ -10,10 +10,7 @@ public class Chat implements Comparable<Chat>{
     private String receiverID;
     private Date time;
 
-    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-
-
-    public Chat(String message, String senderID, String receiverID, Date time) throws ParseException {
+    public Chat(String message, String senderID, String receiverID, Date time) {
         this.message = message;
         this.senderID = senderID;
         this.receiverID = receiverID;
