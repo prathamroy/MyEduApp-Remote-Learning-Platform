@@ -39,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="1.0" />
+        app:layout_constraintGuide_percent="0.82" />
 
     <ImageButton
         android:id="@+id/sendButton"
@@ -81,21 +81,20 @@
         tools:layout_editor_absoluteX="1dp"
         tools:ignore="MissingConstraints"/>
 
-
     <TextView
         android:id="@+id/receiverUser"
-        android:layout_width="345dp"
-        android:layout_height="56dp"
+        android:layout_width="350dp"
+        android:layout_height="59dp"
         android:background="?attr/colorPrimary"
         android:gravity="center"
         android:textColor="?attr/colorOnPrimary"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@id/guideline_8"
-        app:layout_constraintEnd_toStartOf="@+id/infoButton"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
+        app:layout_constraintVertical_bias="1.0"
         tools:ignore="MissingConstraints" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -136,21 +135,21 @@
         android:id="@+id/blockUserText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="560dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="556dp"
         android:text="Block this User"
         android:textColor="@color/red"
         android:visibility="invisible"
         app:layout_constraintBottom_toTopOf="@+id/guideline_90"
         app:layout_constraintEnd_toStartOf="@+id/blockbutton"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintHorizontal_bias="0.94"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/receiverUser" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/unblockUser"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
         android:backgroundTint="?attr/colorSecondary"
         android:clickable="true"
         android:focusable="true"
@@ -161,7 +160,7 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/guideline_8"
-        app:layout_constraintVertical_bias="0.0"
+        app:layout_constraintVertical_bias="0.007"
         app:srcCompat="@drawable/ic_unblock"
         tools:ignore="MissingConstraints" />
 </androidx.constraintlayout.widget.ConstraintLayout>
