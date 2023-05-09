@@ -75,12 +75,11 @@ public class ConversationActivity extends AppCompatActivity {
         firebaseController = new FirebaseController(sender.getSenderId(), binding, this);
         recyclerView.setAdapter(firebaseController.getChatAdapter());
         recyclerView.setLayoutManager(firebaseController.getLayoutManager());
-
+        thread1.start();
+        thread2.start();
         sendButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                hasBlockedAsyncCheck();
-                isBlockedAsyncCheck();
                 if(hasBlocked || isBlocked) {
                     System.out.println(isBlocked+"im blocked!");
                     sentMessage.setText("Unable to send message! Retry!");
@@ -92,10 +91,35 @@ public class ConversationActivity extends AppCompatActivity {
                 }
             }
         });
-        hasBlockedAsyncCheck();
-        isBlockedAsyncCheck();
         blockListeners();
     }
+    private Thread thread1 = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            while (true) {
+                hasBlockedAsyncCheck();
+                try {
+                    Thread.sleep(1000); // delay for 1 second
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    });
+
+    private Thread thread2 = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            while (true) {
+                isBlockedAsyncCheck();
+                try {
+                    Thread.sleep(1000); // delay for 500 milliseconds
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    });
     private void hasBlockedAsyncCheck() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
