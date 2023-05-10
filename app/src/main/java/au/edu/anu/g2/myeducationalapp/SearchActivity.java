@@ -11,7 +11,7 @@ public class SearchActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_search_dashboard);
+        setContentView(R.layout.activity_search);
 
         View searchCourseButton = findViewById(R.id.search_course_button);
         View searchUserButton = findViewById(R.id.search_user_button);

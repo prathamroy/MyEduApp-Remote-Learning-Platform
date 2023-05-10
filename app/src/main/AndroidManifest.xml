@@ -53,6 +53,13 @@
             android:name=".SearchActivity"
             android:exported="false"
             android:label="MyEduApp" />
+        <activity android:name=".SearchUserActivity"
+            android:exported="false"
+            android:label="MyEduApp">
+        </activity>
+        <activity android:name=".SearchCourseActivity"
+            android:exported="false"
+            android:label="MyEduApp"></activity>
         <activity
             android:name=".transition.DirectMessageTransitionActivity"
             android:configChanges="orientation|screenSize"
