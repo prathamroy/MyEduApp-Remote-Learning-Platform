@@ -37,11 +37,11 @@ public class SearchActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
-        @SuppressLint({"MissingInflatedId", "LocalSuppress"}) EditText searchInput = findViewById(R.id.search_input);
+        EditText searchInput = findViewById(R.id.searchPrompts);
         dataModel = new MyDataModel();
         String queryString = "first_name='" + searchInput.getText().toString() + "'";
         List<CourseParticipant> results = performSearch(queryString);
-        @SuppressLint({"MissingInflatedId", "LocalSuppress"}) ListView listView = findViewById(R.id.list_view);
+        ListView listView = findViewById(R.id.searchResults);
         ArrayAdapter<CourseParticipant> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results);
         listView.setAdapter(adapter);
     }
