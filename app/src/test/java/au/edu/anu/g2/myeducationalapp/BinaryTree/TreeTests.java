@@ -49,9 +49,13 @@ public class TreeTests {
     }
 
     @Test
-    public void testSearch() {
-
-
-
+    public void testDelete() {
+        RedBlackTree<Integer> tree = new RedBlackTree<>();
+        for (int i = 1; i <= 10; i++) {
+            tree.insert(i);
+        }
+        for (int i = 1; i <= 10; i++) {
+            tree.delete(tree.find(i));
+        }
     }
 }
