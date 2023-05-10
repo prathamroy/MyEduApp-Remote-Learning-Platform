@@ -19,10 +19,10 @@
     <color name="dark_background">#004953</color>
     <color name="dark_on_background">#D3D3D3</color>
     <color name="dark_background_floating">#00656B</color>
-    <color name="dark_primary">#8CBEB2</color>
-    <color name="dark_on_primary">#336666</color>
-    <color name="dark_secondary">#204F4F</color>
-    <color name="dark_on_secondary">#B2D8D8</color>
+    <color name="dark_primary">#4C7F86</color>
+    <color name="dark_on_primary">#D3D3D3</color>
+    <color name="dark_secondary">#CCDADC</color>
+    <color name="dark_on_secondary">#001D21</color>
     
     <color name="sent_text">#000000</color>
     <color name="received_text">#B3AC9A</color>
