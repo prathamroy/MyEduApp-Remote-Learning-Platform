@@ -8,6 +8,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -84,6 +85,9 @@ public class ConversationActivity extends AppCompatActivity {
                     sentMessage.setText("Unable to send the message! Retry!");
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 }
+                else if (sentMessage.getText().toString().trim().isEmpty()) {
+                    sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
+                }
                 else {
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
                     sendChat();
@@ -92,7 +96,7 @@ public class ConversationActivity extends AppCompatActivity {
         });
         blockListeners();
     }
-    private Thread startCheckingHasBlocked = new Thread(new Runnable() {
+    private final Thread startCheckingHasBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {
@@ -105,7 +109,7 @@ public class ConversationActivity extends AppCompatActivity {
             }
         }
     });
-    private Thread startCheckingIsBlocked = new Thread(new Runnable() {
+    private final Thread startCheckingIsBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {
