@@ -23,32 +23,23 @@ public class FirebaseController  {
     private RecyclerView recyclerView;
     private LinearLayoutManager layoutManager;
     private String senderId;
-    private ActivityConversationBinding activityConversationBinding;
-    public FirebaseController(String senderId, ActivityConversationBinding activityConversationBinding, Context conversationContext) {
+
+    public FirebaseController(String senderId, Context conversationContext, RecyclerView recyclerView) {
         this.senderId = senderId;
-        this.activityConversationBinding = activityConversationBinding;
-        this.chatAdapter = new CustomChatAdapter(
-                chats,
-                this.senderId
-        );
-        this.recyclerView = activityConversationBinding.recyclerView;
+        this.chatAdapter = new CustomChatAdapter(chats, this.senderId);
+        this.recyclerView = recyclerView;
         this.layoutManager = new LinearLayoutManager(conversationContext);
-    }
-    public CustomChatAdapter getChatAdapter(){
-        return chatAdapter;
+        this.recyclerView.setLayoutManager(layoutManager);
+        this.recyclerView.setAdapter(chatAdapter);
     }
     public EventListener<QuerySnapshot> getEventListener() {
         return addListener;
-    }
-    public LinearLayoutManager getLayoutManager() {
-        return layoutManager;
     }
     private final EventListener<QuerySnapshot> addListener = (value, error) -> {
         if (error != null) {
             return;
         }
         if (value != null) {
-            System.out.println("TRIGGERED!");
             int count = chats.size();
             for (DocumentChange documentChange : value.getDocumentChanges()) {
                 if (documentChange.getType() == DocumentChange.Type.ADDED) {
@@ -65,7 +56,6 @@ public class FirebaseController  {
             if (count != 0) {
                 chatAdapter.notifyDataSetChanged();
                 chatAdapter.notifyItemInserted(chats.size() - 1);
-//                recyclerView.setLayoutManager(layoutManager);
                 recyclerView.smoothScrollToPosition(chats.size() - 1);
             }
         }
