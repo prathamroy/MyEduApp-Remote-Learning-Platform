@@ -2,6 +2,7 @@ package au.edu.anu.g2.myeducationalapp.p2p;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
@@ -27,7 +28,6 @@ import au.edu.anu.g2.myeducationalapp.databinding.ActivityConversationBinding;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class ConversationActivity extends AppCompatActivity {
-    private ActivityConversationBinding binding;
     private String receivingUser; // email
     private TextView receiverEmail;
     private SharedPreferences preferences;
@@ -49,13 +49,11 @@ public class ConversationActivity extends AppCompatActivity {
     private static volatile boolean hasBlocked =false;
     private static volatile boolean isBlocked =false;
 
-
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
-        binding = ActivityConversationBinding.inflate(getLayoutInflater());
         receiverEmail = findViewById(R.id.receiverUser);
         sentMessage = findViewById(R.id.sentMsg);
         sendButton = findViewById(R.id.sendButton);
@@ -72,17 +70,18 @@ public class ConversationActivity extends AppCompatActivity {
         sender.setReceivingUserEmail(receivingUser);
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         getReceiverId();
-        firebaseController = new FirebaseController(sender.getSenderId(), binding, this);
-        recyclerView.setAdapter(firebaseController.getChatAdapter());
-        recyclerView.setLayoutManager(firebaseController.getLayoutManager());
-        thread1.start();
-        thread2.start();
+        firebaseController = new FirebaseController(
+                sender.getSenderId(),
+                this,
+                recyclerView
+        );
+        startCheckingHasBlocked.start();
+        startCheckingIsBlocked.start();
         sendButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if(hasBlocked || isBlocked) {
-                    System.out.println(isBlocked+"im blocked!");
-                    sentMessage.setText("Unable to send message! Retry!");
+                    sentMessage.setText("Unable to send the message! Retry!");
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 }
                 else {
@@ -93,27 +92,26 @@ public class ConversationActivity extends AppCompatActivity {
         });
         blockListeners();
     }
-    private Thread thread1 = new Thread(new Runnable() {
+    private Thread startCheckingHasBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {
                 hasBlockedAsyncCheck();
                 try {
-                    Thread.sleep(1000); // delay for 1 second
+                    Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
             }
         }
     });
-
-    private Thread thread2 = new Thread(new Runnable() {
+    private Thread startCheckingIsBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {
                 isBlockedAsyncCheck();
                 try {
-                    Thread.sleep(1000); // delay for 500 milliseconds
+                    Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -124,16 +122,12 @@ public class ConversationActivity extends AppCompatActivity {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
             try {
-                System.out.println(sender.hasBlocked(receiverId)+"from info return");
-
                 return sender.hasBlocked(receiverId);
-
             } catch (ExecutionException | InterruptedException e) {
                 return false;
             }
         }, executor).thenAccept(result -> {
             hasBlocked = result;
-            System.out.println(hasBlocked +"from info");
             executor.shutdown();
         });
     }
@@ -142,24 +136,18 @@ public class ConversationActivity extends AppCompatActivity {
         CompletableFuture.supplyAsync(() -> {
             try {
                 return sender.isBlocked(receiverId);
-
             } catch (ExecutionException | InterruptedException e) {
                 return false;
             }
         }, executor).thenAccept(result -> {
             isBlocked = result;
-
             executor.shutdown();
         });
     }
-
     void blockListeners(){
-
         userInfo.setOnClickListener(view -> {
             if (!infoClicked) {
                 infoClicked = true;
-                System.out.println("hasbeenblocked1"+ this.hasBlocked);
-
                 if (this.hasBlocked) {
                     unblockbutton.setVisibility(View.VISIBLE);
                     blockUserText.setText("Unblock the user");
@@ -195,9 +183,9 @@ public class ConversationActivity extends AppCompatActivity {
                 sender.unblockUser();
                 blockbutton.setVisibility(View.VISIBLE);
                 unblockbutton.setVisibility(View.INVISIBLE);
-                blockUserText.setText("Block the User");
+                blockUserText.setText("Block the user");
                 blockUserText.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
-
+                sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
             }
         });
     }
@@ -227,15 +215,14 @@ public class ConversationActivity extends AppCompatActivity {
                     receiverId = ds.getId();
                     sender.attachReceiver(receiverId);
                     sender.setCurrentReceiver(receiverId);
-                    initializeListeners();
+                    initializeMessageListeners();
                 });
     }
     void sendChat() {
         sender.sendingMessage(sentMessage.getText().toString());
         sentMessage.setText(null);
     }
-
-    private void initializeListeners() {
+    private void initializeMessageListeners() {
         if (listenerRegistration1 != null) {
             listenerRegistration1.remove();
         }

@@ -14,7 +14,6 @@ import java.util.concurrent.ExecutionException;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class Sender implements Subject{
-
     private ArrayList<String> receivers= new ArrayList<>();
     private String currentReceiver;
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -58,7 +57,6 @@ public class Sender implements Subject{
             System.out.println("MSG SENT!!"+ currentMessage + receiverId);
         }
     }
-
     public void blockUser(){
         HashMap<String, Object> blocked = new HashMap<>();
         blocked.put("senderId", getSenderId());
@@ -67,7 +65,9 @@ public class Sender implements Subject{
         detachReceiver(currentReceiver);
     }
     public void unblockUser(){
-        attachReceiver(currentReceiver);
+        if(!receivers.contains(currentReceiver)) {
+            attachReceiver(currentReceiver);
+        }
         db.collection("BlockedUsers")
                 .whereEqualTo("senderId", getSenderId())
                 .whereEqualTo("receiverId", currentReceiver)
@@ -110,22 +110,17 @@ public class Sender implements Subject{
                         throw task1.getException();
                     }
                 });
-
         return Tasks.await(task);
     }
-
     public String getReceivingUserEmail() {
         return receivingUserEmail;
     }
-
     public void setReceivingUserEmail(String receivingUserEmail) {
         this.receivingUserEmail = receivingUserEmail;
     }
-
     public String getCurrentReceiver() {
         return currentReceiver;
     }
-
     public String getSenderId() {
         return senderId;
     }
