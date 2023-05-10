@@ -23,23 +23,23 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.LoginActivity"
             android:exported="false"
             android:label="MyEduApp" />
         <activity
-            android:name=".SignUpActivity"
+            android:name=".ui.SignUpActivity"
             android:exported="false"
             android:label="MyEduApp" />
         <activity
-            android:name=".DashboardActivity"
+            android:name=".ui.DashboardActivity"
             android:exported="false"
             android:label="MyEduApp" />
         <activity
-            android:name=".StudentActivity"
+            android:name=".ui.StudentActivity"
             android:exported="false"
             android:label="MyEduApp" />
         <activity
-            android:name=".CourseActivity"
+            android:name=".ui.CourseActivity"
             android:exported="false"
             android:label="MyEduApp" />
         <activity
@@ -50,30 +50,30 @@
             android:name=".p2p.DirectMessageActivity"
             android:exported="false" />
         <activity
-            android:name=".SearchActivity"
+            android:name=".ui.SearchActivity"
             android:exported="false"
             android:label="MyEduApp" />
-        <activity android:name=".SearchUserActivity"
+        <activity android:name=".ui.SearchUserActivity"
             android:exported="false"
             android:label="MyEduApp">
         </activity>
-        <activity android:name=".SearchCourseActivity"
+        <activity android:name=".ui.SearchCourseActivity"
             android:exported="false"
             android:label="MyEduApp"></activity>
         <activity
-            android:name=".transition.DirectMessageTransitionActivity"
+            android:name=".ui.transition.DirectMessageTransitionActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false" />
         <activity
-            android:name=".transition.SearchTransitionActivity"
+            android:name=".ui.transition.SearchTransitionActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false" />
         <activity
-            android:name=".transition.CourseTransitionActivity"
+            android:name=".ui.transition.CourseTransitionActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false" />
         <activity
-            android:name=".transition.StudentTransitionActivity"
+            android:name=".ui.transition.StudentTransitionActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false" />
     </application>

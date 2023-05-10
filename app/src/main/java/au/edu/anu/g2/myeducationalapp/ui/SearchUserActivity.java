@@ -1,6 +1,5 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.ui;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -12,6 +11,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.parser.CourseParticipant;
+import au.edu.anu.g2.myeducationalapp.parser.MyDataModel;
+import au.edu.anu.g2.myeducationalapp.parser.Parser;
 
 public class SearchUserActivity extends AppCompatActivity {
     public static class SearchQuery {

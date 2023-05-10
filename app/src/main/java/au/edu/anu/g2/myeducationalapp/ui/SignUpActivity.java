@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.ui;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +17,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
+
+import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class SignUpActivity extends AppCompatActivity {

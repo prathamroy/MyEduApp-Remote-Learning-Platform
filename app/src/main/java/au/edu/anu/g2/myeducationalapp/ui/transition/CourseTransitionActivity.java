@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp.transition;
+package au.edu.anu.g2.myeducationalapp.ui.transition;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
-import au.edu.anu.g2.myeducationalapp.CourseActivity;
+import au.edu.anu.g2.myeducationalapp.ui.CourseActivity;
 import au.edu.anu.g2.myeducationalapp.R;
 
 public class CourseTransitionActivity extends AppCompatActivity {

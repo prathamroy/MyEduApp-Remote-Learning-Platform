@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp.transition;
+package au.edu.anu.g2.myeducationalapp.ui.transition;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,7 +9,7 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.SearchActivity;
+import au.edu.anu.g2.myeducationalapp.ui.SearchActivity;
 
 public class SearchTransitionActivity extends AppCompatActivity {
     private View searchAnimation;

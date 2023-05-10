@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -13,8 +13,16 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
+
+import au.edu.anu.g2.myeducationalapp.MainActivity;
+import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.transition.*;
+import au.edu.anu.g2.myeducationalapp.ui.transition.CourseTransitionActivity;
+import au.edu.anu.g2.myeducationalapp.ui.transition.DirectMessageTransitionActivity;
+import au.edu.anu.g2.myeducationalapp.ui.transition.SearchTransitionActivity;
+import au.edu.anu.g2.myeducationalapp.ui.transition.StudentTransitionActivity;
+
 import com.google.firebase.auth.FirebaseAuth;
 
 public class DashboardActivity extends AppCompatActivity {

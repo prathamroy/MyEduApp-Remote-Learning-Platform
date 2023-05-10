@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.os.Bundle;
 import android.text.Editable;
@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
 import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.SearchEngine.TreeSearchEngine;
 
 public class SearchCourseActivity extends AppCompatActivity {

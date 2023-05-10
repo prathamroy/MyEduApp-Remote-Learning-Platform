@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.parser;
 
 public class CourseParticipant {
     private String firstName;

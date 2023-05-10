@@ -1,34 +1,35 @@
-package au.edu.anu.g2.myeducationalapp.transition;
+package au.edu.anu.g2.myeducationalapp.ui.transition;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
+import au.edu.anu.g2.myeducationalapp.ui.StudentActivity;
 
-public class DirectMessageTransitionActivity extends AppCompatActivity {
-    private View msgAnimation;
+public class StudentTransitionActivity extends AppCompatActivity {
+    private View studentAnimation;
     private Runnable runnable;
 
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_direct_message_transition);
-        msgAnimation = findViewById(R.id.msgAnimation);
+        setContentView(R.layout.activity_student_transition);
+        studentAnimation = findViewById(R.id.studentAnimation);
         runnable = new Runnable() {
             @Override
             public void run() {
-                Intent intent = new Intent(DirectMessageTransitionActivity.this, DirectMessageActivity.class);
+                Intent intent = new Intent(StudentTransitionActivity.this, StudentActivity.class);
                 startActivity(intent);
                 finish();
             }
         };
-        msgAnimation.postDelayed(runnable, 3000);
+        studentAnimation.postDelayed(runnable, 3000);
     }
 
     @Override
@@ -39,6 +40,6 @@ public class DirectMessageTransitionActivity extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         super.onBackPressed();
-        msgAnimation.removeCallbacks(runnable);
+        studentAnimation.removeCallbacks(runnable);
     }
 }

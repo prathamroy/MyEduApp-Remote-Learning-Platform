@@ -2,7 +2,6 @@ package au.edu.anu.g2.myeducationalapp.p2p;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
@@ -24,7 +23,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.databinding.ActivityConversationBinding;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class ConversationActivity extends AppCompatActivity {
@@ -59,7 +57,7 @@ public class ConversationActivity extends AppCompatActivity {
         sendButton = findViewById(R.id.sendButton);
         recyclerView = findViewById(R.id.recyclerView);
         userInfo = findViewById(R.id.infoButton);
-        blockbutton = findViewById(R.id.blockbutton);
+        blockbutton = findViewById(R.id.block_button);
         blockUserText = findViewById(R.id.blockUserText);
         unblockbutton = findViewById(R.id.unblockUser);
         receivingUser = getIntent().getStringExtra("clicked_user");

@@ -25,4 +25,5 @@
     <string name="message">Message</string>
     <string name="search_for_courses">Search for Courses</string>
     <string name="search_for_users">Search for Users</string>
+    <string name="block_this_user">Block this User</string>
 </resources>

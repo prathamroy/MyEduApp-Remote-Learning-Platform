@@ -9,7 +9,7 @@
     android:gravity="center"
     android:background="?android:attr/colorBackground"
 
-    tools:context=".SignUpActivity">
+    tools:context=".ui.SignUpActivity">
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"

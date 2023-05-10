@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:orientation="horizontal"
-    tools:context=".DashboardActivity">
+    tools:context=".ui.DashboardActivity">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_start"

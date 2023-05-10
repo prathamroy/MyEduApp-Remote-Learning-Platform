@@ -8,7 +8,7 @@
     android:gravity="center"
     android:orientation="horizontal"
 
-    tools:context=".SignUpActivity"
+    tools:context=".ui.SignUpActivity"
     tools:layout_editor_absoluteX="0dp"
     tools:layout_editor_absoluteY="-22dp">
 

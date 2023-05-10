@@ -1,9 +1,11 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.parser;
 import android.net.ParseException;
 import android.widget.MultiAutoCompleteTextView;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import au.edu.anu.g2.myeducationalapp.ui.SearchUserActivity;
 
 public class Parser {
     public Parser(MultiAutoCompleteTextView.Tokenizer tokenizer) {
