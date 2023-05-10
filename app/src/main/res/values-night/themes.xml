@@ -2,6 +2,7 @@
     <style name="Base.Theme.MyEducationalApp" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">@font/roboto_slab</item>
         <item name="android:colorBackground">@color/dark_background</item>
+        <item name="backgroundColor">@color/dark_background</item>
         <item name="colorOnBackground">@color/dark_on_background</item>
         <item name="colorBackgroundFloating">@color/dark_background_floating</item>
         <item name="colorPrimary">@color/dark_primary</item>
