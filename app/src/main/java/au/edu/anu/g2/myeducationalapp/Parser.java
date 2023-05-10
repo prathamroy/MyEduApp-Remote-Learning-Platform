@@ -17,7 +17,7 @@ public class Parser {
     private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|course_enrolled)='([a-zA-Z0-9 ]+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 
-    public static SearchActivity.SearchQuery parseSearchQuery(String queryString) throws ParseException {
+    public static SearchUserActivity.SearchQuery parseSearchQuery(String queryString) throws ParseException {
         Matcher matcher = SEARCH_QUERY_PATTERN.matcher(queryString);
         if (!matcher.matches()) {
             throw new ParseException("Invalid search query: " + queryString);
@@ -40,6 +40,6 @@ public class Parser {
 
         String searchValue = matcher.group(2);
 
-        return new SearchActivity.SearchQuery(searchTerm, searchValue);
+        return new SearchUserActivity.SearchQuery(searchTerm, searchValue);
     }
 }
