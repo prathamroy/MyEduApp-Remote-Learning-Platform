@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp;
+package au.edu.anu.g2.myeducationalapp.SearchEngine;
 
 import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTree;
 import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
