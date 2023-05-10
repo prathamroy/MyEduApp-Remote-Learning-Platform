@@ -37,7 +37,7 @@ public class SignUpActivity extends AppCompatActivity {
         signupEmail = findViewById(R.id.signup_email);
         signupPassword = findViewById(R.id.signup_password);
         signupButton = findViewById(R.id.signup_button);
-        loginRedirectText = findViewById(R.id.loginRedirectText);
+        loginRedirectText = findViewById(R.id.login_redirect_text);
 
         // user clicks on sign up button
         signupButton.setOnClickListener(new View.OnClickListener() {

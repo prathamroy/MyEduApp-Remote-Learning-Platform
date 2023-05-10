@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_margin="20dp"
     android:padding="20dp"
     android:id="@+id/dialogForgot"
@@ -16,11 +15,18 @@
         android:backgroundTint="?attr/colorSecondary"
         android:background="@drawable/white_box">
 
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_vertical_centre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
         <TextView
-            android:id="@+id/forgotTitle"
+            android:id="@+id/forgot_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/sent_msg"
+            android:background="@drawable/forgot_password_header"
             android:backgroundTint="?attr/colorPrimary"
             android:drawablePadding="8dp"
             android:padding="10dp"
@@ -30,10 +36,11 @@
             android:textColor="?attr/colorOnPrimary"
             android:textSize="17sp"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/desc"
+            android:id="@+id/forgot_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -42,14 +49,15 @@
             android:textSize="16sp"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            app:layout_constraintBottom_toTopOf="@id/emailBox"
-            app:layout_constraintTop_toBottomOf="@id/forgotTitle"
-            tools:layout_editor_absoluteX="21dp" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/forgot_title"
+            app:layout_constraintBottom_toTopOf="@id/emailBox" />
 
         <EditText
+            android:id="@+id/emailBox"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:id="@+id/emailBox"
             android:inputType="textEmailAddress"
             android:textColor="?attr/colorOnBackground"
             android:textSize="16sp"
@@ -58,43 +66,44 @@
             android:layout_marginBottom="30dp"
             android:maxLines="1"
             android:backgroundTint="?attr/colorSecondaryContainer"
+            android:hint="@string/email"
+            android:autofillHints="emailAddress"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/forgotTitle" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/forgot_title"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <Button
+            android:id="@+id/cancel_button"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:id="@+id/btnCancel"
             android:layout_marginStart="40dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="8dp"
             android:backgroundTint="?attr/colorPrimary"
             android:text="@string/cancel"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="14sp"
-            app:cornerRadius = "20dp"
-            android:layout_marginBottom="8dp"
-            android:layout_marginTop="10dp"
+            app:cornerRadius="20dp"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/guideline_vertical_centre"
             app:layout_constraintTop_toBottomOf="@id/emailBox"
-            app:layout_constraintBottom_toBottomOf="@id/dialogBox"
-            app:layout_constraintEnd_toStartOf="@id/btnReset"/>
+            app:layout_constraintBottom_toBottomOf="@id/dialogBox" />
 
         <Button
+            android:id="@+id/reset_button"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:id="@+id/btnReset"
-            android:text="@string/reset"
-            android:backgroundTint="?attr/colorPrimary"
             android:layout_marginStart="10dp"
-            android:layout_marginBottom="8dp"
-            android:layout_marginTop="10dp"
             android:layout_marginEnd="40dp"
+            android:backgroundTint="?attr/colorPrimary"
+            android:text="@string/reset"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="14sp"
-            app:cornerRadius = "20dp"
+            app:cornerRadius="20dp"
+            app:layout_constraintStart_toStartOf="@id/guideline_vertical_centre"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="@id/dialogBox"
-            app:layout_constraintStart_toEndOf="@id/btnCancel"/>
+            app:layout_constraintTop_toBottomOf="@+id/emailBox"
+            app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

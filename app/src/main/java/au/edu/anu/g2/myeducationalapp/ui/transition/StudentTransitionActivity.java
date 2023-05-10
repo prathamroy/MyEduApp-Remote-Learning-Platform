@@ -20,7 +20,7 @@ public class StudentTransitionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student_transition);
-        studentAnimation = findViewById(R.id.studentAnimation);
+        studentAnimation = findViewById(R.id.student_animation);
         runnable = new Runnable() {
             @Override
             public void run() {

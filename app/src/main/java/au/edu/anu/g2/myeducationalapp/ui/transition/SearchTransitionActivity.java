@@ -20,7 +20,7 @@ public class SearchTransitionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_transition);
-        searchAnimation = findViewById(R.id.searchAnimation);
+        searchAnimation = findViewById(R.id.search_animation);
         runnable = new Runnable() {
             @Override
             public void run() {

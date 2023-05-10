@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <resources>
     <string name="app_name">My Educational App</string>
     <string name="welcome_to_myeduapp">Welcome to MyEduApp</string>
@@ -31,4 +33,6 @@
     <string name="info_button_description">Button to view the drop-down menu</string>
     <string name="block_button_description">Button to block the user</string>
     <string name="button_to_unblock_a_user">Button to unblock a user</string>
+    <string name="course_name">Course name</string>
+    <string name="user_name">User name</string>
 </resources>

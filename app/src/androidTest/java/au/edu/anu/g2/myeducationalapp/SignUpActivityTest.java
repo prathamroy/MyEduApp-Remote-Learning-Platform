@@ -8,8 +8,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.assertThat;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.CoreMatchers.instanceOf;
-import androidx.test.core.app.ActivityScenario;
+
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -35,7 +34,7 @@ public class SignUpActivityTest {
         // Click the "Get Started" button
         onView(withId(R.id.getStarted)).perform(click());
         // Click the "Sign up" button
-        onView(withId(R.id.signUpRedirectText)).perform(click());
+        onView(withId(R.id.sign_up_redirect_text)).perform(click());
     }
 
     // Sign-up invalid with registered email address
@@ -60,9 +59,9 @@ public class SignUpActivityTest {
     // Return to login activity after returning
     @Test
     public void testReturnToLogin() {
-        onView(withId(R.id.loginRedirectText)).check(matches(isDisplayed()));
-        onView(withId(R.id.loginRedirectText)).perform(click());
+        onView(withId(R.id.login_redirect_text)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_redirect_text)).perform(click());
         // The app should redirect to the login screen
-        onView(withId(R.id.signUpRedirectText)).check(matches(isDisplayed()));
+        onView(withId(R.id.sign_up_redirect_text)).check(matches(isDisplayed()));
     }
 }

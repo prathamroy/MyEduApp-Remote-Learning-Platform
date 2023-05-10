@@ -17,7 +17,7 @@ import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.SearchEngine.TreeSearchEngine;
 
 public class SearchCourseActivity extends AppCompatActivity {
-        private TreeSearchEngine engine;
+    private TreeSearchEngine engine;
     private EditText searchPrompt;
     private ListView searchResults;
     private ArrayList<String> searchResultsArray;
@@ -35,8 +35,8 @@ public class SearchCourseActivity extends AppCompatActivity {
         engine.insert("Courtney");
         engine.insert("Daphne");
 
-        searchPrompt = findViewById(R.id.searchPrompt);
-        searchResults = findViewById(R.id.searchResults);
+        searchPrompt = findViewById(R.id.search_prompt);
+        searchResults = findViewById(R.id.search_results);
 
         searchResultsArray = new ArrayList<>();
         searchResultsArray.add("TEST STRING");
