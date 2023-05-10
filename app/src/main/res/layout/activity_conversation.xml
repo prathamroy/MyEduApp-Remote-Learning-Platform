@@ -55,7 +55,6 @@
     <EditText
         android:id="@+id/sentMsg"
         android:layout_width="0dp"
-        app:layout_constraintWidth_percent="0.72"
         android:layout_height="54dp"
         android:ems="10"
         android:hint="@string/enter_message_here"
@@ -64,7 +63,8 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline_82"
         app:layout_constraintHorizontal_bias="0.15"
         app:layout_constraintStart_toStartOf="@+id/guideline_5"
-        app:layout_constraintTop_toTopOf="@+id/guideline_90" />
+        app:layout_constraintTop_toTopOf="@+id/guideline_90"
+        app:layout_constraintWidth_percent="0.72" />
 
     <View
         android:id="@+id/viewSupporter"
@@ -76,10 +76,10 @@
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/guideline_8"
         app:layout_constraintBottom_toTopOf="@id/guideline_90"
-        tools:layout_editor_absoluteX="1dp"
-        tools:ignore="MissingConstraints"/>
+        app:layout_constraintTop_toBottomOf="@id/guideline_8"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="1dp" />
 
     <TextView
         android:id="@+id/receiverUser"
@@ -97,19 +97,37 @@
         app:layout_constraintVertical_bias="1.0"
         tools:ignore="MissingConstraints" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/infoButton"
+    <TextView
+        android:id="@+id/button_background"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="?attr/colorPrimary"
+        android:gravity="center"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@id/guideline_8"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@id/receiverUser"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0"
+        tools:ignore="MissingConstraints" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/infoButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:backgroundTint="?attr/colorPrimary"
+        android:tint="?attr/colorOnPrimary"
+
         android:clickable="true"
         android:focusable="true"
-        android:tint="?attr/colorSecondary"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="@id/guideline_8"
+
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="@+id/guideline_82"
+        app:layout_constraintTop_toTopOf="parent"
+
         app:srcCompat="@drawable/ic_info"
         tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteY="0dp" />
@@ -137,22 +155,21 @@
         android:id="@+id/blockUserText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="556dp"
         android:text="@string/block_this_user"
         android:textColor="@color/red"
         android:visibility="invisible"
-        app:layout_constraintBottom_toTopOf="@+id/guideline_90"
+        app:layout_constraintHorizontal_bias="0.95"
+        app:layout_constraintBottom_toBottomOf="@+id/block_button"
         app:layout_constraintEnd_toStartOf="@+id/block_button"
-        app:layout_constraintHorizontal_bias="0.94"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/receiverUser" />
+        app:layout_constraintTop_toTopOf="@+id/block_button" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/unblockUser"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="?attr/colorSecondary"
+        android:layout_marginTop="4dp"
         android:clickable="true"
         android:focusable="true"
         android:tint="@color/red"
@@ -162,7 +179,7 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/guideline_8"
-        app:layout_constraintVertical_bias="0.007"
+        app:layout_constraintVertical_bias="0"
         app:srcCompat="@drawable/ic_unblock"
         tools:ignore="MissingConstraints" />
 </androidx.constraintlayout.widget.ConstraintLayout>

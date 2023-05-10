@@ -17,11 +17,7 @@ import java.util.HashMap;
 import au.edu.anu.g2.myeducationalapp.MainActivity;
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
-import au.edu.anu.g2.myeducationalapp.transition.*;
-import au.edu.anu.g2.myeducationalapp.ui.transition.CourseTransitionActivity;
-import au.edu.anu.g2.myeducationalapp.ui.transition.DirectMessageTransitionActivity;
-import au.edu.anu.g2.myeducationalapp.ui.transition.SearchTransitionActivity;
-import au.edu.anu.g2.myeducationalapp.ui.transition.StudentTransitionActivity;
+import au.edu.anu.g2.myeducationalapp.ui.transition.*;
 
 import com.google.firebase.auth.FirebaseAuth;
 
