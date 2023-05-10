@@ -1,12 +1,10 @@
-package au.edu.anu.g2.myeducationalapp.p2p;
+package au.edu.anu.g2.myeducationalapp.ui;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -23,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class DirectMessageActivity extends AppCompatActivity {
     private View msgAnimation;
@@ -39,7 +36,7 @@ public class DirectMessageActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_direct_message);
-        title = findViewById(R.id.chat_with_peers_title);
+        title = findViewById(R.id.course_title);
         subtitle = findViewById(R.id.chat_with_peers_subtitle);
         userList = findViewById(R.id.userList);
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);

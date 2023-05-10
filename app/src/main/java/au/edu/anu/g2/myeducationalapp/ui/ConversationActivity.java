@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp.p2p;
+package au.edu.anu.g2.myeducationalapp.ui;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -24,6 +24,8 @@ import java.util.concurrent.Executors;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
+import au.edu.anu.g2.myeducationalapp.p2p.FirebaseController;
+import au.edu.anu.g2.myeducationalapp.p2p.Sender;
 
 public class ConversationActivity extends AppCompatActivity {
     private String receivingUser; // email
@@ -53,8 +55,8 @@ public class ConversationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
         receiverEmail = findViewById(R.id.receiverUser);
-        sentMessage = findViewById(R.id.sentMsg);
-        sendButton = findViewById(R.id.sendButton);
+        sentMessage = findViewById(R.id.sent_msg);
+        sendButton = findViewById(R.id.send_button);
         recyclerView = findViewById(R.id.recyclerView);
         userInfo = findViewById(R.id.infoButton);
         blockbutton = findViewById(R.id.block_button);

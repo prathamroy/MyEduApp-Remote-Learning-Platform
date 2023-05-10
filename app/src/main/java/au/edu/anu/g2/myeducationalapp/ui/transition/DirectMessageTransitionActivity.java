@@ -8,7 +8,7 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.p2p.DirectMessageActivity;
+import au.edu.anu.g2.myeducationalapp.ui.DirectMessageActivity;
 
 public class DirectMessageTransitionActivity extends AppCompatActivity {
     private View msgAnimation;

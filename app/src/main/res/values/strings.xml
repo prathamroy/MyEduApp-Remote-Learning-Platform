@@ -26,4 +26,9 @@
     <string name="search_for_courses">Search for Courses</string>
     <string name="search_for_users">Search for Users</string>
     <string name="block_this_user">Block this User</string>
+    <string name="search_subtitle">Search for information about other students, lecturers and courses.</string>
+    <string name="send_button">Send button</string>
+    <string name="info_button_description">Button to view the drop-down menu</string>
+    <string name="block_button_description">Button to block the user</string>
+    <string name="button_to_unblock_a_user">Button to unblock a user</string>
 </resources>

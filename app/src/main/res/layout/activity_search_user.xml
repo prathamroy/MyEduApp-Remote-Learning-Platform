@@ -14,10 +14,10 @@
         app:layout_constraintGuide_percent="0.2" />
 
     <TextView
-        android:id="@+id/chat_with_peers_title"
+        android:id="@+id/course_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/search"
+        android:text="@string/search_for_users"
         android:textColor="?attr/colorOnBackground"
         android:textSize="26sp"
         android:textStyle="bold"
@@ -38,7 +38,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/chat_with_peers_title" />
+        app:layout_constraintTop_toBottomOf="@+id/course_title" />
 
     <ListView
         android:id="@+id/list_view"

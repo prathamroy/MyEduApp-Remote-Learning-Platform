@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    tools:context=".p2p.DirectMessageActivity">
+    tools:context=".ui.DirectMessageActivity">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_horizontal"
@@ -15,7 +15,7 @@
         app:layout_constraintGuide_percent="0.2" />
 
     <TextView
-        android:id="@+id/chat_with_peers_title"
+        android:id="@+id/course_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/chat_with_peers"
@@ -34,11 +34,11 @@
         android:layout_height="42dp"
         android:text="@string/chat_with_peers_subtitle"
         android:textColor="?attr/colorOnBackground"
-        app:layout_constraintBottom_toBottomOf="@+id/chat_with_peers_title"
+        app:layout_constraintBottom_toBottomOf="@+id/course_title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/chat_with_peers_title"
-        app:layout_constraintTop_toTopOf="@+id/chat_with_peers_title" />
+        app:layout_constraintStart_toEndOf="@+id/course_title"
+        app:layout_constraintTop_toTopOf="@+id/course_title" />
 
     <ListView
         android:id="@+id/userList"
