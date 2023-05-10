@@ -23,4 +23,6 @@
     <string name="chat_with_peers_subtitle">Peer-to-peer messaging with staff members and peers below.</string>
     <string name="enter_message_here">Enter message here</string>
     <string name="message">Message</string>
+    <string name="search_for_courses">Search for Courses</string>
+    <string name="search_for_users">Search for Users</string>
 </resources>
