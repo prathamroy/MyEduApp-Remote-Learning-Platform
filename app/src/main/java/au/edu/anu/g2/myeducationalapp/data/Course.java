@@ -11,7 +11,11 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Course {
@@ -52,6 +56,53 @@ public class Course {
             }
         });
         return rtn[0];
+    }
+
+    public static List<String> getAllCourseCode(){
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        List<String> rtn = new ArrayList<>();
+        db.collection("Courses")
+                .get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()) {
+                            for (QueryDocumentSnapshot document : task.getResult()) {
+                                rtn.add(document.getId());
+                                Log.d(TAG, document.getId() + " => " + document.getData());
+                            }
+                        } else {
+                            Log.d(TAG, "Error getting documents: ", task.getException());
+                        }
+                    }
+                });
+        return rtn;
+    }
+
+    public static List<Course> getAllCourses(){
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        List<Course> rtn = new ArrayList<>();
+        db.collection("Courses")
+                .get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()) {
+                            for (QueryDocumentSnapshot document : task.getResult()) {
+                                rtn.add(new Course(
+                                        document.getString("name"),
+                                        document.getString("discipline"),
+                                        Objects.requireNonNull(document.getLong("code")).intValue(),
+                                        Objects.requireNonNull(document.getLong("creditPoints")).intValue()
+                                ));
+                                Log.d(TAG, document.getId() + " => " + document.getData());
+                            }
+                        } else {
+                            Log.d(TAG, "Error getting documents: ", task.getException());
+                        }
+                    }
+                });
+        return rtn;
     }
 
     public String getName() {
