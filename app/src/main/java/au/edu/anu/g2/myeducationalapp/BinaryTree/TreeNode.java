@@ -1,7 +1,7 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
 public abstract class TreeNode<T extends Comparable<T>> {
-    private final T value;
+    private T value;
     private TreeNode<T> leftNode;
     private TreeNode<T> rightNode;
 
@@ -17,7 +17,9 @@ public abstract class TreeNode<T extends Comparable<T>> {
     public T getValue() {
         return value;
     }
-
+    public void setValue(T v) {
+        value = v;
+    }
     public TreeNode<T> getLeftChild() {
         return this.leftNode;
     }
