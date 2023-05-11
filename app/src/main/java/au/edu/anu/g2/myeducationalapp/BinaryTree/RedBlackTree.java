@@ -222,6 +222,12 @@ public class RedBlackTree<T extends Comparable<T>> {
         return this.root.findLowerBound(value);
     }
 
+    public RedBlackTreeNode findExact(T value) {
+        if (this.root == null) return null;
+        RedBlackTreeNode val = this.root.findLowerBound(value);
+        if (val.getValue() == value) return val;
+        return null;
+    }
 
     private void leftRotate(RedBlackTreeNode tree) {
         RedBlackTreeNode y =  tree.getRightChild();

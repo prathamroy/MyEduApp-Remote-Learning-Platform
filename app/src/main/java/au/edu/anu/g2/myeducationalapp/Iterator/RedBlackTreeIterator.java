@@ -20,17 +20,19 @@ public class RedBlackTreeIterator<T> implements Iterator<T>{
             succ = node.getNextNode();
             checkedForNext = true;
         }
+        if (end == null) return (node != null);
         return (succ != null);
     }
 
     public T next() {
         assert (node != null);
-
         hasNext();
         checkedForNext = false;
 
         T val = (T) node.getValue();
+
         node = succ;
+
         return val;
     }
 }

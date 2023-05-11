@@ -1,26 +1,25 @@
 package au.edu.anu.g2.myeducationalapp.SearchEngine;
 
+import android.util.Log;
+
 import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTree;
 import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTreeNode;
 import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
 
 public class TreeSearchEngine {
-    private static TreeSearchEngine instance;
-    private RedBlackTree tree;
+    private RedBlackTree<String> tree;
 
-    private TreeSearchEngine() {
+    public TreeSearchEngine() {
         tree = new RedBlackTree<String>();
     }
 
-    public static TreeSearchEngine getInstance() {
-        if (instance == null) {
-            instance = new TreeSearchEngine();
-        }
-        return instance;
+
+    public void insert(String obj) {
+        tree.insert(obj);
     }
 
-    public void insert(String name) {
-        tree.insert(name);
+    public void delete(String obj) {
+        tree.delete(tree.findExact(obj));
     }
 
     public RedBlackTreeIterator search(String name) {
