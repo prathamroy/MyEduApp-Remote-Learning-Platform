@@ -36,7 +36,7 @@ public class LoggedOutStateTest {
     @Before
     public void mockInstances() {
         MockitoAnnotations.openMocks(this);
-        this.loggedOutState = new LoggedOutState(mockAuth, mockContext);
+        this.loggedOutState = new LoggedOutState(mockContext);
 
         // Simulate SharedPreferences with the Map sharedPrefs
         when(mockContext.getSharedPreferences("myeduapp_login", MODE_PRIVATE)).thenReturn(mockSharedPrefs);

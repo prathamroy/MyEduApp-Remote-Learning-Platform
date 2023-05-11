@@ -37,7 +37,7 @@ public class LoggedInStateTest {
     @Before
     public void mockInstances() {
         MockitoAnnotations.openMocks(this);
-        loggedInState = new LoggedInState(mockAuth, mockContext);
+        loggedInState = new LoggedInState(mockContext);
 
         // Simulate SharedPreferences with the Map sharedPrefs
         when(mockContext.getSharedPreferences("myeduapp_login", MODE_PRIVATE)).thenReturn(mockSharedPrefs);

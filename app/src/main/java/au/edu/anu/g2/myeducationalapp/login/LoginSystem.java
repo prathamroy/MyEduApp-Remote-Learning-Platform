@@ -44,9 +44,9 @@ public class LoginSystem {
         // If FirebaseAuth has the logged in session, update the state
         if (auth != null) {
             if (auth.getCurrentUser() != null) {
-                loginState = new LoggedInState(auth, context);
+                loginState = new LoggedInState(context);
             } else {
-                loginState = new LoggedOutState(auth, context);
+                loginState = new LoggedOutState(context);
             }
         }
         else {
@@ -55,7 +55,7 @@ public class LoginSystem {
 
         // If FirebaseAuth does not have a current user but there is a saved session, log in
         if (email != null && password != null && userID != null) {
-            loginState = new LoggedInState(auth, context);
+            loginState = new LoggedInState(context);
             loginState.login(email, password, userID);
         }
     }
@@ -94,7 +94,7 @@ public class LoginSystem {
         else {
             // Attempt login and determine whether the login session can be updated
             loginState.login(email, password, userID);
-            loginState = new LoggedInState(auth, context);
+            loginState = new LoggedInState(context);
             return true;
         }
     }
@@ -109,7 +109,7 @@ public class LoginSystem {
             // Update the saved login credentials from Android SharedPreferences API
             loginState.logout();
             auth.signOut();
-            loginState = new LoggedOutState(auth, context);
+            loginState = new LoggedOutState(context);
             return true;
         }
         else {
