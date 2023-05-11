@@ -35,4 +35,7 @@
     <string name="button_to_unblock_a_user">Button to unblock a user</string>
     <string name="course_name">Course name</string>
     <string name="user_name">User name</string>
+    <string name="block_the_user">Block the user</string>
+    <string name="unblock_the_user">Unblock the user</string>
+    <string name="unable_to_send">Unable to send the message! Retry!</string>
 </resources>

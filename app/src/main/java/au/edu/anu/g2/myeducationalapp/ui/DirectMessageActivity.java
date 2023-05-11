@@ -2,7 +2,6 @@ package au.edu.anu.g2.myeducationalapp.ui;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -29,7 +28,6 @@ public class DirectMessageActivity extends AppCompatActivity {
     private static final List<String> users = new ArrayList<>();
     private ArrayAdapter<String> adapter;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,10 +37,12 @@ public class DirectMessageActivity extends AppCompatActivity {
         currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
         getToken();
 
+        // Retrieve the list of users
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, users);
         userList.setAdapter(adapter);
         showUsers();
 
+        // Switch to the conversation with the specified user when an element in the list is clicked
         userList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
@@ -54,10 +54,17 @@ public class DirectMessageActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Retrieve the registration token for the current user from Firebase Cloud Messaging.
+     */
     private void getToken() {
         FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this::updateToken);
     }
 
+    /**
+     * Update the token of the current user to Firebase.
+     * @param token the new token
+     */
     private void updateToken(String token) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         DocumentReference documentReference = db.collection("RegisteredUsers")
@@ -67,6 +74,10 @@ public class DirectMessageActivity extends AppCompatActivity {
         documentReference.update("token", token);
     }
 
+    /**
+     * List out all users and show it on DirectMessageActivity.
+     * The current users and duplicating users (i.e. users with multiple tokens) are excluded.
+     */
     private void showUsers() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         db.collection("RegisteredUsers")

@@ -9,42 +9,59 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
-import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
-
 public class Sender implements Subject{
-    private ArrayList<String> receivers= new ArrayList<>();
+    private final ArrayList<String> receivers = new ArrayList<>();
     private String currentReceiver;
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private String currentMessage;
-    private String senderId;
-    private LoginSystem loginSystem;
+    private final String senderId;
     private String receivingUserEmail;
 
-    public Sender(LoginSystem loginSystem, String senderId) {
-        this.loginSystem = loginSystem;
+    public Sender(String senderId) {
         this.senderId = senderId;
     }
+
+    /**
+     * Set the receiver ID for the current receiver.
+     * @param receiverId Firebase ID for the receiver
+     */
     public void setCurrentReceiver(String receiverId){
         this.currentReceiver = receiverId;
     }
 
+    /**
+     * Add the desired person, given their ID, to the list of receivers.
+     * @param receiverId Firebase ID of the person to be added
+     */
     @Override
     public void attachReceiver(String receiverId) {
         receivers.add(receiverId);
     }
 
+    /**
+     * Removed the desired person, given their ID, from the list of receivers.
+     * @param receiverId Firebase ID of the person to be removed
+     */
     @Override
     public void detachReceiver(String receiverId) {
-        if(receivers.contains(receiverId)){
-            receivers.remove(receiverId);
-        }
+        receivers.remove(receiverId);
     }
-    public void sendingMessage(String message){
+
+    /**
+     * Create a new message and notify the receiver that a new message is available.
+     * @param message content of the message
+     */
+    public void sendingMessage(String message) {
         this.currentMessage = message;
         notifyReceivers();
     }
+
+    /**
+     * Notify the receiver that a new message is available.
+     */
     @Override
     public void notifyReceivers() {
         for(String receiverId: receivers) {
@@ -57,6 +74,10 @@ public class Sender implements Subject{
             System.out.println("MSG SENT!!"+ currentMessage + receiverId);
         }
     }
+
+    /**
+     * Block a user.
+     */
     public void blockUser(){
         HashMap<String, Object> blocked = new HashMap<>();
         blocked.put("senderId", getSenderId());
@@ -64,6 +85,10 @@ public class Sender implements Subject{
         db.collection("BlockedUsers").add(blocked);
         detachReceiver(currentReceiver);
     }
+
+    /**
+     * Unblock a user.
+     */
     public void unblockUser(){
         if(!receivers.contains(currentReceiver)) {
             attachReceiver(currentReceiver);
@@ -82,6 +107,11 @@ public class Sender implements Subject{
                     System.out.println("FAILED");
                 });
     }
+
+    /**
+     * @param receiverId Firebase ID of the receiver
+     * @return whether the current user is blocked by the intended recipient.
+     */
     public boolean isBlocked(String receiverId) throws ExecutionException, InterruptedException {
         Task<Boolean> task = db.collection("BlockedUsers")
                 .whereEqualTo("receiverId", getSenderId())
@@ -92,11 +122,16 @@ public class Sender implements Subject{
                         QuerySnapshot querySnapshot = task1.getResult();
                         return !querySnapshot.isEmpty();
                     } else {
-                        throw task1.getException();
+                        throw Objects.requireNonNull(task1.getException());
                     }
                 });
         return Tasks.await(task);
     }
+
+    /**
+     * @param receiverId Firebase ID of the receiver
+     * @return whether the current user has blocked the intended recipient.
+     */
     public boolean hasBlocked(String receiverId) throws ExecutionException, InterruptedException {
         Task<Boolean> task = db.collection("BlockedUsers")
                 .whereEqualTo("senderId", getSenderId())
@@ -107,20 +142,23 @@ public class Sender implements Subject{
                         QuerySnapshot querySnapshot = task1.getResult();
                         return !querySnapshot.isEmpty();
                     } else {
-                        throw task1.getException();
+                        throw Objects.requireNonNull(task1.getException());
                     }
                 });
         return Tasks.await(task);
     }
-    public String getReceivingUserEmail() {
-        return receivingUserEmail;
-    }
+
+    /**
+     * Set the email address of the message recipient.
+     * @param receivingUserEmail email address of the intended recipient
+     */
     public void setReceivingUserEmail(String receivingUserEmail) {
         this.receivingUserEmail = receivingUserEmail;
     }
-    public String getCurrentReceiver() {
-        return currentReceiver;
-    }
+
+    /**
+     * @return Firebase ID of the sender
+     */
     public String getSenderId() {
         return senderId;
     }

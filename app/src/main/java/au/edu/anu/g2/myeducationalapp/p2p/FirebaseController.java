@@ -8,9 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.EventListener;
-import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
-import au.edu.anu.g2.myeducationalapp.databinding.ActivityConversationBinding;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,9 +30,15 @@ public class FirebaseController  {
         this.recyclerView.setLayoutManager(layoutManager);
         this.recyclerView.setAdapter(chatAdapter);
     }
+
+    /**
+     * EventListener achieve real-time updates to the conversation as new messages emerge.
+     * @return the event listener
+     */
     public EventListener<QuerySnapshot> getEventListener() {
         return addListener;
     }
+
     private final EventListener<QuerySnapshot> addListener = (value, error) -> {
         if (error != null) {
             return;
@@ -47,6 +51,7 @@ public class FirebaseController  {
                     String receiverId = documentChange.getDocument().getString("receiverId");
                     String message = documentChange.getDocument().getString("message");
                     Timestamp timestamp = documentChange.getDocument().getTimestamp("time");
+                    assert timestamp != null;
                     Date time = timestamp.toDate();
                     Chat msg = new Chat(message, senderId, receiverId,time);
                     chats.add(msg);
@@ -54,7 +59,7 @@ public class FirebaseController  {
             }
             Collections.sort(chats);
             if (count != 0) {
-                chatAdapter.notifyDataSetChanged();
+                chatAdapter.notifyItemChanged(chats.size() - 1);
                 chatAdapter.notifyItemInserted(chats.size() - 1);
                 recyclerView.smoothScrollToPosition(chats.size() - 1);
             }

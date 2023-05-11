@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -37,19 +36,14 @@ public class ConversationActivity extends AppCompatActivity {
     private TextView sentMessage;
     private ImageButton sendButton;
     private RecyclerView recyclerView;
-    private FloatingActionButton userInfo;
-    private FloatingActionButton blockbutton;
-    private FloatingActionButton unblockbutton;
+    private FloatingActionButton userInfo, blockButton, unblockButton;
     private TextView blockUserText;
     private String receiverId;
-    private ListenerRegistration listenerRegistration1;
-    private ListenerRegistration listenerRegistration2;
+    private ListenerRegistration listenerRegistration1, listenerRegistration2;
     private FirebaseController firebaseController;
     private boolean infoClicked = false;
-    private static volatile boolean hasBlocked = false;
-    private static volatile boolean isBlocked = false;
+    private static volatile boolean hasBlocked, isBlocked = false;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,29 +53,38 @@ public class ConversationActivity extends AppCompatActivity {
         sendButton = findViewById(R.id.send_button);
         recyclerView = findViewById(R.id.recycler_view);
         userInfo = findViewById(R.id.info_button);
-        blockbutton = findViewById(R.id.block_button);
+        blockButton = findViewById(R.id.block_button);
         blockUserText = findViewById(R.id.block_user_text);
-        unblockbutton = findViewById(R.id.unblock_user);
+        unblockButton = findViewById(R.id.unblock_user);
+
+        // Determine which user is chosen for the conversation
         receivingUser = getIntent().getStringExtra("clicked_user");
+        // Set the header text for the screen
         String header = "To: " + receivingUser;
         receiverEmail.setText(header);
         loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
-        sender = new Sender(loginSystem, loginSystem.getCurrentUserID(getApplicationContext()));
+        sender = new Sender(loginSystem.getCurrentUserID(getApplicationContext()));
         sender.setReceivingUserEmail(receivingUser);
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+
+        // Load the conversation
         getReceiverId();
         firebaseController = new FirebaseController(
                 sender.getSenderId(),
                 this,
                 recyclerView
         );
+
+        // Continuously check if the user has blocked or is blocked by the recipient
         startCheckingHasBlocked.start();
         startCheckingIsBlocked.start();
+
+        // Determine whether to send the message, no blocking or empty input
         sendButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(hasBlocked || isBlocked) {
-                    sentMessage.setText("Unable to send the message! Retry!");
+                if (hasBlocked || isBlocked) {
+                    sentMessage.setText(R.string.unable_to_send);
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 }
                 else if (sentMessage.getText().toString().trim().isEmpty()) {
@@ -95,6 +98,10 @@ public class ConversationActivity extends AppCompatActivity {
         });
         blockListeners();
     }
+
+    /**
+     * A continuously run method to check whether the user has blocked the recipient.
+     */
     private final Thread startCheckingHasBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
@@ -108,6 +115,10 @@ public class ConversationActivity extends AppCompatActivity {
             }
         }
     });
+
+    /**
+     * A continuously run method to check whether the user is blocked.
+     */
     private final Thread startCheckingIsBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
@@ -121,6 +132,10 @@ public class ConversationActivity extends AppCompatActivity {
             }
         }
     });
+
+    /**
+     * Check whether the sender has blocked the recipient.
+     */
     private void hasBlockedAsyncCheck() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
@@ -134,6 +149,10 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
+
+    /**
+     * Check whether the sender is blocked by the recipient.
+     */
     private void isBlockedAsyncCheck() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
@@ -147,51 +166,66 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
+
+    /**
+     * When the info button at the top-right corner is pressed, provide the option to block
+     * or to unblock the user.
+     */
     void blockListeners(){
         userInfo.setOnClickListener(view -> {
             if (!infoClicked) {
                 infoClicked = true;
-                if (this.hasBlocked) {
-                    unblockbutton.setVisibility(View.VISIBLE);
-                    blockUserText.setText("Unblock the user");
+                if (hasBlocked) {
+                    unblockButton.setVisibility(View.VISIBLE);
+                    blockUserText.setText(R.string.unblock_the_user);
                     blockUserText.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.blue));
-                } else {
-                    blockbutton.setVisibility(View.VISIBLE);
-                    blockUserText.setText("Block the user");
+                }
+                else {
+                    blockButton.setVisibility(View.VISIBLE);
+                    blockUserText.setText(R.string.block_the_user);
                     blockUserText.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 }
                 blockUserText.setVisibility(View.VISIBLE);
-            } else {
+            }
+            else {
                 infoClicked = false;
-                blockbutton.setVisibility(View.INVISIBLE);
-                unblockbutton.setVisibility(View.INVISIBLE);
+                blockButton.setVisibility(View.INVISIBLE);
+                unblockButton.setVisibility(View.INVISIBLE);
                 blockUserText.setVisibility(View.INVISIBLE);
             }
         });
-        blockbutton.setOnClickListener(new View.OnClickListener() {
+
+        // Unblock the user
+        blockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 hasBlocked = true;
                 sender.blockUser();
-                blockbutton.setVisibility(View.INVISIBLE);
-                unblockbutton.setVisibility(View.VISIBLE);
-                blockUserText.setText("Unblock the user");
+                blockButton.setVisibility(View.INVISIBLE);
+                unblockButton.setVisibility(View.VISIBLE);
+                blockUserText.setText(R.string.unblock_the_user);
                 blockUserText.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.blue));
             }
         });
-        unblockbutton.setOnClickListener(new View.OnClickListener() {
+
+        // Block the user
+        unblockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 hasBlocked = false;
                 sender.unblockUser();
-                blockbutton.setVisibility(View.VISIBLE);
-                unblockbutton.setVisibility(View.INVISIBLE);
-                blockUserText.setText("Block the user");
+                blockButton.setVisibility(View.VISIBLE);
+                unblockButton.setVisibility(View.INVISIBLE);
+                blockUserText.setText(R.string.block_the_user);
                 blockUserText.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
             }
         });
     }
+
+    /**
+     * When the user presses the back button, navigate back to the list of users.
+     */
     @Override
     public void onBackPressed() {
         super.onBackPressed();
@@ -199,6 +233,11 @@ public class ConversationActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+
+    /**
+     * When the user quits the conversation, the listeners are no longer applicable and are thus
+     * removed.
+     */
     @Override
     protected void onDestroy() {
         super.onDestroy();
@@ -209,7 +248,12 @@ public class ConversationActivity extends AppCompatActivity {
             listenerRegistration2.remove();
         }
     }
-    void getReceiverId(){
+
+    /**
+     * Given an email address of the recipient, retrieve their corresponding ID on Firebase.
+     * This helps with initialising message listeners for real-time updates of the conversation.
+     */
+    void getReceiverId() {
         db.collection("RegisteredUsers")
                 .whereEqualTo("email", receivingUser)
                 .get()
@@ -218,20 +262,30 @@ public class ConversationActivity extends AppCompatActivity {
                     receiverId = ds.getId();
                     sender.attachReceiver(receiverId);
                     sender.setCurrentReceiver(receiverId);
-                    initializeMessageListeners();
+                    initialiseMessageListeners();
                 });
     }
+
+    /**
+     * Send the message and clear the input text box.
+     */
     void sendChat() {
         sender.sendingMessage(sentMessage.getText().toString());
         sentMessage.setText(null);
     }
-    private void initializeMessageListeners() {
+
+    /**
+     * Set up the message listeners so that message are received real-time.
+     */
+    private void initialiseMessageListeners() {
+        // Remove old listeners if they exist
         if (listenerRegistration1 != null) {
             listenerRegistration1.remove();
         }
         if (listenerRegistration2 != null) {
             listenerRegistration2.remove();
         }
+        // Set up new listeners using the IDs of the sender and the recipient
         listenerRegistration1 = db.collection("AllChats")
                 .whereEqualTo("senderId", loginSystem.getCurrentUserID(getApplicationContext()))
                 .whereEqualTo("receiverId", receiverId)
