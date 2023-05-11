@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -23,39 +24,38 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.9" />
 
-
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline"
+        android:id="@+id/guideline_vertical_centre"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.5" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline1"
+        android:id="@+id/guideline_horizontal_30"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.3" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline2"
+        android:id="@+id/guideline_horizontal_70"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.7" />
 
     <TextView
-        android:id="@+id/welcome2"
+        android:id="@+id/dashboard_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="28dp"
         android:text="@string/welcome_to_myeduapp"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="26sp"
+        android:textSize="@dimen/title"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
@@ -70,18 +70,19 @@
         app:cornerRadius="15dp"
         app:iconTint="#000000"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/current_user"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/username"
+        android:textSize="@dimen/subtitle"
         android:textColor="?attr/colorOnBackground"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/welcome2" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/dashboard_title" />
 
     <ImageButton
         android:id="@+id/student_button"
@@ -90,10 +91,10 @@
         android:backgroundTint="?attr/backgroundColor"
         android:contentDescription="@string/your_profile"
         android:scaleType="centerCrop"
-        app:layout_constraintBottom_toTopOf="@+id/logout_button"
-        app:layout_constraintEnd_toStartOf="@+id/guideline1"
-        app:layout_constraintStart_toStartOf="@+id/guideline_start"
-        app:layout_constraintTop_toBottomOf="@+id/current_user"
+        app:layout_constraintStart_toStartOf="@id/guideline_start"
+        app:layout_constraintEnd_toStartOf="@id/guideline_horizontal_30"
+        app:layout_constraintTop_toBottomOf="@id/current_user"
+        app:layout_constraintBottom_toTopOf="@id/logout_button"
         app:layout_constraintVertical_bias="0.25"
         app:srcCompat="@drawable/your_profile_icon" />
 
@@ -104,10 +105,10 @@
         android:contentDescription="@string/chat_with_peers"
         android:backgroundTint="?attr/backgroundColor"
         android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="@+id/student_button"
-        app:layout_constraintEnd_toStartOf="@+id/guideline2"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toTopOf="@+id/student_button"
+        app:layout_constraintStart_toStartOf="@id/guideline_vertical_centre"
+        app:layout_constraintEnd_toStartOf="@id/guideline_horizontal_70"
+        app:layout_constraintTop_toTopOf="@id/student_button"
+        app:layout_constraintBottom_toBottomOf="@id/student_button"
         app:srcCompat="@drawable/chat" />
 
     <TextView
@@ -119,9 +120,9 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/course_button"
-        app:layout_constraintStart_toStartOf="@+id/course_button"
-        app:layout_constraintTop_toBottomOf="@+id/course_button" />
+        app:layout_constraintStart_toStartOf="@id/course_button"
+        app:layout_constraintEnd_toEndOf="@id/course_button"
+        app:layout_constraintTop_toBottomOf="@id/course_button" />
 
     <TextView
         android:id="@+id/textView"
@@ -132,9 +133,9 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/p2p_button"
-        app:layout_constraintStart_toStartOf="@+id/p2p_button"
-        app:layout_constraintTop_toBottomOf="@+id/p2p_button" />
+        app:layout_constraintStart_toStartOf="@id/p2p_button"
+        app:layout_constraintEnd_toEndOf="@id/p2p_button"
+        app:layout_constraintTop_toBottomOf="@id/p2p_button" />
 
     <ImageButton
         android:id="@+id/course_button"
@@ -143,10 +144,10 @@
         android:contentDescription="@string/course_info"
         android:backgroundTint="?attr/backgroundColor"
         android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="@+id/student_button"
-        app:layout_constraintEnd_toStartOf="@+id/guideline"
-        app:layout_constraintStart_toStartOf="@+id/guideline1"
-        app:layout_constraintTop_toTopOf="@+id/student_button"
+        app:layout_constraintStart_toStartOf="@id/guideline_horizontal_30"
+        app:layout_constraintEnd_toStartOf="@id/guideline_vertical_centre"
+        app:layout_constraintTop_toTopOf="@id/student_button"
+        app:layout_constraintBottom_toBottomOf="@id/student_button"
         app:srcCompat="@drawable/course_info_icon" />
 
     <TextView
@@ -158,9 +159,9 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/search_button"
-        app:layout_constraintStart_toStartOf="@+id/search_button"
-        app:layout_constraintTop_toBottomOf="@+id/search_button" />
+        app:layout_constraintStart_toStartOf="@id/search_button"
+        app:layout_constraintEnd_toEndOf="@id/search_button"
+        app:layout_constraintTop_toBottomOf="@id/search_button" />
 
     <ImageButton
         android:id="@+id/search_button"
@@ -169,10 +170,10 @@
         android:contentDescription="@string/search"
         android:scaleType="centerCrop"
         android:backgroundTint="?attr/backgroundColor"
-        app:layout_constraintBottom_toBottomOf="@+id/student_button"
+        app:layout_constraintStart_toStartOf="@id/guideline_horizontal_70"
         app:layout_constraintEnd_toEndOf="@id/guideline_end"
-        app:layout_constraintStart_toStartOf="@+id/guideline2"
-        app:layout_constraintTop_toTopOf="@+id/student_button"
+        app:layout_constraintTop_toTopOf="@id/student_button"
+        app:layout_constraintBottom_toBottomOf="@id/student_button"
         app:srcCompat="@drawable/search_icon" />
 
     <TextView
@@ -184,7 +185,7 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@+id/student_button"
-        app:layout_constraintStart_toStartOf="@+id/student_button"
-        app:layout_constraintTop_toBottomOf="@+id/student_button" />
+        app:layout_constraintStart_toStartOf="@id/student_button"
+        app:layout_constraintEnd_toEndOf="@id/student_button"
+        app:layout_constraintTop_toBottomOf="@id/student_button" />
 </androidx.constraintlayout.widget.ConstraintLayout>

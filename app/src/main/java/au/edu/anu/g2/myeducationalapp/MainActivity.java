@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
 
         /* loading screen starts */
         welcome = findViewById(R.id.welcome);
-        user = findViewById(R.id.user);
+        user = findViewById(R.id.my_educational_app);
         getStarted = findViewById(R.id.getStarted);
         Runnable displayTexts = new Runnable() {
             public void run() {

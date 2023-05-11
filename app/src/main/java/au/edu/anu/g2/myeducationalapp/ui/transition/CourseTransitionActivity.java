@@ -19,7 +19,7 @@ public class CourseTransitionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_course_transition);
-        courseAnimation = findViewById(R.id.courseAnimation);
+        courseAnimation = findViewById(R.id.course_animation);
         runnable = new Runnable() {
             @Override
             public void run() {

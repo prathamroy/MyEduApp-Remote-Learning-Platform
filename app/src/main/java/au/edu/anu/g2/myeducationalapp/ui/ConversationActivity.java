@@ -8,6 +8,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -54,14 +55,14 @@ public class ConversationActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
-        receiverEmail = findViewById(R.id.receiverUser);
+        receiverEmail = findViewById(R.id.receiver_user);
         sentMessage = findViewById(R.id.sent_msg);
         sendButton = findViewById(R.id.send_button);
-        recyclerView = findViewById(R.id.recyclerView);
-        userInfo = findViewById(R.id.infoButton);
+        recyclerView = findViewById(R.id.recycler_view);
+        userInfo = findViewById(R.id.info_button);
         blockbutton = findViewById(R.id.block_button);
-        blockUserText = findViewById(R.id.blockUserText);
-        unblockbutton = findViewById(R.id.unblockUser);
+        blockUserText = findViewById(R.id.block_user_text);
+        unblockbutton = findViewById(R.id.unblock_user);
         receivingUser = getIntent().getStringExtra("clicked_user");
         String header = "To: " + receivingUser;
         receiverEmail.setText(header);
@@ -84,6 +85,9 @@ public class ConversationActivity extends AppCompatActivity {
                     sentMessage.setText("Unable to send the message! Retry!");
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
                 }
+                else if (sentMessage.getText().toString().trim().isEmpty()) {
+                    sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
+                }
                 else {
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
                     sendChat();
@@ -92,7 +96,7 @@ public class ConversationActivity extends AppCompatActivity {
         });
         blockListeners();
     }
-    private Thread startCheckingHasBlocked = new Thread(new Runnable() {
+    private final Thread startCheckingHasBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {
@@ -105,7 +109,7 @@ public class ConversationActivity extends AppCompatActivity {
             }
         }
     });
-    private Thread startCheckingIsBlocked = new Thread(new Runnable() {
+    private final Thread startCheckingIsBlocked = new Thread(new Runnable() {
         @Override
         public void run() {
             while (true) {

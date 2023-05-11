@@ -42,7 +42,7 @@ public class LoginActivity extends AppCompatActivity {
         loginEmail = findViewById(R.id.login_email);
         loginPassword = findViewById(R.id.login_password);
         loginButton = findViewById(R.id.login_button);
-        signupRedirectText = findViewById(R.id.signUpRedirectText);
+        signupRedirectText = findViewById(R.id.sign_up_redirect_text);
         forgotPassword = findViewById(R.id.forgot_password);
 
         auth = FirebaseAuth.getInstance();
@@ -116,7 +116,7 @@ public class LoginActivity extends AppCompatActivity {
                 builder.setView(dialogView);
                 AlertDialog dialog = builder.create();
 
-                dialogView.findViewById(R.id.btnReset).setOnClickListener(new View.OnClickListener() {
+                dialogView.findViewById(R.id.reset_button).setOnClickListener(new View.OnClickListener() {
                     // if user clicks on reset, send the reset email
                     @Override
                     public void onClick(View view) {
@@ -141,7 +141,7 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 });
                 // terminate if user clicks cancel
-                dialogView.findViewById(R.id.btnCancel).setOnClickListener(new View.OnClickListener() {
+                dialogView.findViewById(R.id.cancel_button).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         dialog.dismiss();
