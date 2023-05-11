@@ -3,7 +3,7 @@ package au.edu.anu.g2.myeducationalapp;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
-import android.annotation.SuppressLint;
+
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -20,7 +20,6 @@ public class MainActivity extends AppCompatActivity {
     private Button getStarted;
 
     // Home page of the app to direct to login activity
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
         /* loading screen starts */
         welcome = findViewById(R.id.welcome);
         user = findViewById(R.id.my_educational_app);
-        getStarted = findViewById(R.id.getStarted);
+        getStarted = findViewById(R.id.get_started);
         Runnable displayTexts = new Runnable() {
             public void run() {
                 welcome.setVisibility(View.VISIBLE);
@@ -65,7 +64,10 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    @SuppressLint("MissingInflatedId")
+    /**
+     * Splash screen should not be replayed when the screen orientation is changed.
+     * @param newConfig the new device configuration
+     */
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);

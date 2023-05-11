@@ -10,21 +10,28 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+
 import java.util.HashMap;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
+import static au.edu.anu.g2.myeducationalapp.ui.LoginActivity.*;
 
 public class SignUpActivity extends AppCompatActivity {
+    private static final String PASSWD_VALID =
+            "Please ensure that the password is not empty and is at least 8 characters long";
+    private static final String REG_SUCCESSFUL =
+            "Successfully Registered! Welcome to myEduApp";
+
     private FirebaseAuth auth;
-    private EditText signupEmail;
-    private EditText signupPassword;
+    private EditText signupEmail, signupPassword;
     private Button signupButton;
     private TextView loginRedirectText;
 
@@ -49,18 +56,19 @@ public class SignUpActivity extends AppCompatActivity {
                 if (email.isEmpty()
                         || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
                         || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    signupEmail.setError("Please ensure that email is not null and valid (must be a Gmail or ANU address)");
+                    signupEmail.setError(EMAIL_VALID);
                 }
                 else if (password.isEmpty()
                         || password.length() < 8) {
-                    signupPassword.setError("Please ensure that the password is not empty and is at least 8 characters long");
+                    signupPassword.setError(PASSWD_VALID);
                 }
                 else {
-                    auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    auth.createUserWithEmailAndPassword(email, password)
+                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
-                                Toast.makeText(SignUpActivity.this, "Successfully Registered! Welcome to myEduApp",
+                                Toast.makeText(SignUpActivity.this, REG_SUCCESSFUL,
                                         Toast.LENGTH_SHORT).show();
                                 FirebaseUser user = auth.getCurrentUser();
                                 Intent intent = new Intent(SignUpActivity.this, DashboardActivity.class);
@@ -76,13 +84,16 @@ public class SignUpActivity extends AppCompatActivity {
                                 userData.put("password", password);
                                 db.collection("RegisteredUsers").add(userData)
                                         .addOnSuccessListener(documentReference -> {
-                                            LoginSystem.getLoginSystem(getApplicationContext()).login(email, password, documentReference.getId(), getApplicationContext());
+                                            LoginSystem.getLoginSystem(getApplicationContext())
+                                                    .login(email, password,
+                                                            documentReference.getId(),
+                                                            getApplicationContext());
                                             startActivity(intent);
                                             finish();
                                         });
                             }
                             else {
-                                Toast.makeText(SignUpActivity.this, "Something went wrong :( Check your details.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this, STH_WENT_WRONG, Toast.LENGTH_SHORT).show();
                             }
                         }
                     });
