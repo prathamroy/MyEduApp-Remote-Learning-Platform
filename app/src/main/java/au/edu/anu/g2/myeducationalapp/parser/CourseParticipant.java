@@ -1,9 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.parser;
 
 public class CourseParticipant {
-    private String firstName;
-    private String lastName;
-    private String courseEnrolled;
+    private final String firstName;
+    private final String lastName;
+    private final String courseEnrolled;
 
     public CourseParticipant(String firstName, String lastName, String courseEnrolled) {
         this.firstName = firstName;
