@@ -2,11 +2,12 @@ package au.edu.anu.g2.myeducationalapp.ui.transition;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import android.annotation.SuppressLint;
+
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
+
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.ui.DirectMessageActivity;
 
@@ -14,7 +15,6 @@ public class DirectMessageTransitionActivity extends AppCompatActivity {
     private View msgAnimation;
     private Runnable runnable;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,11 +31,13 @@ public class DirectMessageTransitionActivity extends AppCompatActivity {
         msgAnimation.postDelayed(runnable, 3000);
     }
 
+    // Do not replay the animation when the screen orientation of the phone changes
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
     }
 
+    // When the user quits the splash screen, do not transit into the feature page anymore
     @Override
     public void onBackPressed() {
         super.onBackPressed();

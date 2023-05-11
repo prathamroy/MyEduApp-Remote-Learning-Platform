@@ -20,7 +20,6 @@ public class MainActivity extends AppCompatActivity {
     private Button getStarted;
 
     // Home page of the app to direct to login activity
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,7 +64,10 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    @SuppressLint("MissingInflatedId")
+    /**
+     * Splash screen should not be replayed when the screen orientation is changed.
+     * @param newConfig the new device configuration
+     */
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);

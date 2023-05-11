@@ -38,4 +38,5 @@
     <string name="block_the_user">Block the user</string>
     <string name="unblock_the_user">Unblock the user</string>
     <string name="unable_to_send">Unable to send the message! Retry!</string>
+    <string name="email_not_null_or_invalid">"Please ensure that email is not null and valid (must be a Gmail or ANU address)"</string>
 </resources>
