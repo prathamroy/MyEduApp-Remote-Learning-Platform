@@ -16,7 +16,6 @@ import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class User {
     private String id;
@@ -52,6 +51,11 @@ public class User {
         return tel;
     }
 
+    /**
+     * Retrieve the User object by the ID.
+     * @param id ID of the student
+     * @return the User object corresponding to the ID
+     */
     public static User getUser(String id) {
         final User[] rtn = {null};
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -79,6 +83,10 @@ public class User {
         return rtn[0];
     }
 
+    /**
+     * Obtain a list of all user IDs.
+     * @return a list of all user IDs
+     */
     public static List<String> getAllUserIDs() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         List<String> rtn = new ArrayList<>();
@@ -100,6 +108,10 @@ public class User {
         return rtn;
     }
 
+    /**
+     * List out all users recorded in the database.
+     * @return a list of all users
+     */
     public static List<User> getAllUsers() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         List<User> rtn = new ArrayList<>();
