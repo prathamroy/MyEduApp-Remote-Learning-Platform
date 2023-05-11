@@ -5,15 +5,18 @@ public abstract class TreeNode<T extends Comparable<T>> {
     private TreeNode<T> leftNode;
     private TreeNode<T> rightNode;
 
+    // Instantiate a leaf tree node
     public TreeNode(T value) {
         this.value = value;
     }
 
-    public TreeNode(T value, TreeNode leftNode, TreeNode rightNode) {
+    // Instantiate a tree node with children
+    public TreeNode(T value, TreeNode<T> leftNode, TreeNode<T> rightNode) {
         this.value = value;
         this.leftNode = leftNode;
         this.rightNode = rightNode;
     }
+
     public T getValue() {
         return value;
     }

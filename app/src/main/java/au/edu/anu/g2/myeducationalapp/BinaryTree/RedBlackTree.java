@@ -1,15 +1,22 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
-import au.edu.anu.g2.myeducationalapp.Iterator.Iterator;
 import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
 
 public class RedBlackTree<T extends Comparable<T>> {
-    RedBlackTreeNode root;
+    RedBlackTreeNode<T> root;
 
+    /**
+     * Print the entire tree in the terminal output, starting from the root.
+     */
     public void print() {
         pprint(root, 0);
     }
 
+    /**
+     * Recursive function to print the tree.
+     * @param tree subtree of the red-black tree
+     * @param indent the level of indentation in the output
+     */
     private void pprint(RedBlackTreeNode<T> tree, int indent) {
         if (tree == null) return;
 
@@ -19,20 +26,28 @@ public class RedBlackTree<T extends Comparable<T>> {
         System.out.println("("+tree.getValue() + ") "
                 + ((tree.getColour() == RedBlackColour.RED) ? "R" : "B"));
 
-        pprint( tree.getRightChild(), indent + 1);
+        pprint(tree.getRightChild(), indent + 1);
     }
 
+    /**
+     * Insert an element to the red-black tree.
+     * @param value new node
+     */
     public void insert(T value) {
-        RedBlackTreeNode<T> node = new RedBlackTreeNode(value, RedBlackColour.RED);
+        RedBlackTreeNode<T> node = new RedBlackTreeNode<>(value, RedBlackColour.RED);
         root = insertRecursive(node, root, null);
         fix_insert(node);
     }
 
-    private void fix_insert(RedBlackTreeNode node) {
+    /**
+     * Update the colours of the nodes in the tree upon addition of elements.
+     * @param node new node
+     */
+    private void fix_insert(RedBlackTreeNode<T> node) {
         while (node.getParent() != null && node.getParent().getColour() == RedBlackColour.RED) {
             if (node.getParent() == node.getParent().getParent().getLeftChild()) {
                 // Category 1
-                RedBlackTreeNode uncle = node.getParent().getParent().getRightChild();
+                RedBlackTreeNode<T> uncle = node.getParent().getParent().getRightChild();
 
                 // Case 1
                 if (uncle != null && uncle.getColour() == RedBlackColour.RED) {
@@ -56,7 +71,7 @@ public class RedBlackTree<T extends Comparable<T>> {
                 }
             } else {
                 // Category 2
-                RedBlackTreeNode uncle = node.getParent().getParent().getLeftChild();
+                RedBlackTreeNode<T> uncle = node.getParent().getParent().getLeftChild();
 
                 // Case 1
                 if (uncle != null && uncle.getColour() == RedBlackColour.RED) {
@@ -83,11 +98,15 @@ public class RedBlackTree<T extends Comparable<T>> {
         root.setColour(RedBlackColour.BLACK);
     }
 
-    private void fix_delete(RedBlackTreeNode node) {
+    /**
+     *
+     * @param node
+     */
+    private void fix_delete(RedBlackTreeNode<T> node) {
         while (node != null && root != node && node.getColour() == RedBlackColour.BLACK) {
             if (node == node.getParent().getLeftChild()) {
                 // Category 1
-                RedBlackTreeNode right = node.getParent().getRightChild();
+                RedBlackTreeNode<T> right = node.getParent().getRightChild();
 
                 // Case 1
                 if (right.getColour() == RedBlackColour.RED) {
@@ -119,7 +138,7 @@ public class RedBlackTree<T extends Comparable<T>> {
                 }
             } else {
                 // Category 2
-                RedBlackTreeNode left = node.getParent().getLeftChild();
+                RedBlackTreeNode<T> left = node.getParent().getLeftChild();
 
                 // Case 1
                 if (left.getColour() == RedBlackColour.RED) {
@@ -154,24 +173,28 @@ public class RedBlackTree<T extends Comparable<T>> {
         root.setColour(RedBlackColour.BLACK);
     }
 
-    private RedBlackTreeNode insertRecursive(RedBlackTreeNode node, RedBlackTreeNode current, RedBlackTreeNode parent) {
+    private RedBlackTreeNode<T> insertRecursive(RedBlackTreeNode<T> node,
+                                                RedBlackTreeNode<T> current,
+                                                RedBlackTreeNode<T> parent) {
         if (current == null) {
             node.setParent(parent);
             return node;
         }
-        if (node.getValue().compareTo(current.getValue()) <= 0)
+        if (node.getValue().compareTo(current.getValue()) <= 0) {
             current.setLeftChild(insertRecursive(node, current.getLeftChild(), current));
-        else
+        }
+        else {
             current.setRightChild(insertRecursive(node, current.getRightChild(), current));
+        }
 
         current.updateValues();
 
         return current;
     }
 
-    public RedBlackTreeNode delete(RedBlackTreeNode z) {
-        RedBlackTreeNode y;
-        RedBlackTreeNode x;
+    public RedBlackTreeNode<T> delete(RedBlackTreeNode<T> z) {
+        RedBlackTreeNode<T> y;
+        RedBlackTreeNode<T> x;
         if (z.getLeftChild() == null || z.getRightChild() == null) {
             y = z;
         } else {
@@ -217,14 +240,14 @@ public class RedBlackTree<T extends Comparable<T>> {
     }
 
 
-    public RedBlackTreeNode find(T value) {
+    public RedBlackTreeNode<T> find(T value) {
         if (this.root == null) return null;
         return this.root.findLowerBound(value);
     }
 
 
-    private void leftRotate(RedBlackTreeNode tree) {
-        RedBlackTreeNode y =  tree.getRightChild();
+    private void leftRotate(RedBlackTreeNode<T> tree) {
+        RedBlackTreeNode<T> y =  tree.getRightChild();
         tree.setRightChild( y.getLeftChild());
 
         if (y.getLeftChild() != null)
@@ -247,8 +270,8 @@ public class RedBlackTree<T extends Comparable<T>> {
         y.updateValues();
     }
 
-    private void rightRotate(RedBlackTreeNode tree) {
-        RedBlackTreeNode y = tree.getLeftChild();
+    private void rightRotate(RedBlackTreeNode<T> tree) {
+        RedBlackTreeNode<T> y = tree.getLeftChild();
         tree.setLeftChild(y.getRightChild());
 
         if (y.getRightChild() != null)
