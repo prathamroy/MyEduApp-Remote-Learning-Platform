@@ -3,7 +3,7 @@ package au.edu.anu.g2.myeducationalapp;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
-import android.annotation.SuppressLint;
+
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
         /* loading screen starts */
         welcome = findViewById(R.id.welcome);
         user = findViewById(R.id.my_educational_app);
-        getStarted = findViewById(R.id.getStarted);
+        getStarted = findViewById(R.id.get_started);
         Runnable displayTexts = new Runnable() {
             public void run() {
                 welcome.setVisibility(View.VISIBLE);
