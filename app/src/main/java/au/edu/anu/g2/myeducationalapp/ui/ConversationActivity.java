@@ -8,7 +8,6 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -46,9 +45,9 @@ public class ConversationActivity extends AppCompatActivity {
     private ListenerRegistration listenerRegistration1;
     private ListenerRegistration listenerRegistration2;
     private FirebaseController firebaseController;
-    private boolean infoClicked=false;
-    private static volatile boolean hasBlocked =false;
-    private static volatile boolean isBlocked =false;
+    private boolean infoClicked = false;
+    private static volatile boolean hasBlocked = false;
+    private static volatile boolean isBlocked = false;
 
     @SuppressLint("MissingInflatedId")
     @Override

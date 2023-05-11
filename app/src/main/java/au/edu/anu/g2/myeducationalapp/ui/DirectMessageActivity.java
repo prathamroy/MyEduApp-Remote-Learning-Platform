@@ -10,7 +10,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
-import android.widget.TextView;
 
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -21,12 +20,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class DirectMessageActivity extends AppCompatActivity {
-    private View msgAnimation;
-    private TextView title;
-    private TextView subtitle;
     private ListView userList;
+    private String currentUser;
     private SharedPreferences preferences;
     private static final List<String> users = new ArrayList<>();
     private ArrayAdapter<String> adapter;
@@ -36,10 +34,9 @@ public class DirectMessageActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_direct_message);
-        title = findViewById(R.id.course_title);
-        subtitle = findViewById(R.id.chat_with_peers_subtitle);
         userList = findViewById(R.id.userList);
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+        currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
         getToken();
 
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, users);
@@ -77,7 +74,8 @@ public class DirectMessageActivity extends AppCompatActivity {
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         for (QueryDocumentSnapshot queryDocumentSnapshot : task.getResult()) {
-                            if (users.contains(queryDocumentSnapshot.getString("email"))) {
+                            if (users.contains(queryDocumentSnapshot.getString("email"))
+                                || currentUser.equals(queryDocumentSnapshot.getString("email"))) {
                                 continue;
                             }
                             users.add(queryDocumentSnapshot.getString("email"));
