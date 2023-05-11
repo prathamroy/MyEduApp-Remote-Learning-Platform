@@ -36,7 +36,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
         engine = new TreeSearchEngine();
 
-        for (String course : new String[]{"COMP1100", "COMP1130", "COMP2100", "MATH1115", "MATH1116", "MATH2222", "PSYC1000"}) {
+        for (String course : new String[]{"COMP1100", "COMP1130", "COMP2100", "MATH1115", "MATH1116", "MATH2222", "PSYC1003", "PSYC1004", "PYSC2001"}) {
             engine.insert(course);
         }
 
@@ -69,23 +69,15 @@ public class SearchCourseActivity extends AppCompatActivity {
                 String courseName = getItem(position);
                 textView.setText(courseName);
 
-                deleteButton.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        engine.delete(courseName);
-                        searchResultsArray.remove(position);
-                        notifyDataSetChanged();
-                    }
+                deleteButton.setOnClickListener(v -> {
+                    engine.delete(courseName);
+                    searchResultsArray.remove(position);
+                    notifyDataSetChanged();
                 });
 
                 return convertView;
             }
         };
-        /*adapter =
-                
-                new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, searchResultsArray);
-
-         */
 
         searchResults.setAdapter(adapter);
 
