@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:text="@string/your_profile"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="@dimen/title"
+        android:textSize="@dimen/title_size"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

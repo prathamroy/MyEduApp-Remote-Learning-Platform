@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:text="@string/search_for_users"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="@dimen/title"
+        android:textSize="@dimen/title_size"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_20"
         app:layout_constraintEnd_toEndOf="parent"
