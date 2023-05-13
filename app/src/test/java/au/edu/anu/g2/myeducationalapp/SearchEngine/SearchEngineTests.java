@@ -1,16 +1,16 @@
 package au.edu.anu.g2.myeducationalapp.SearchEngine;
 
-import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTree;
 import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
-import au.edu.anu.g2.myeducationalapp.SearchEngine.TreeSearchEngine;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class SearchEngineTests {
     @Test
     public void testTreeSearch() {
-        TreeSearchEngine engine = new TreeSearchEngine();
+        TreeSearchEngine engine = TreeSearchEngine.getInstance();
 
         engine.insert("Albert");
         engine.insert("Calvin");
@@ -18,16 +18,15 @@ public class SearchEngineTests {
         engine.insert("Courtney");
         engine.insert("Daphne");
 
-        // Find all names starting with c
+        // Find all names starting with C
         RedBlackTreeIterator<String> it = engine.search("C");
         assertEquals(it.next(), "Calvin");
-        assertEquals(it.hasNext(), true);
+        assertTrue(it.hasNext());
         assertEquals(it.next(), "Cormac");
-        assertEquals(it.hasNext(), true);
-        assertEquals(it.hasNext(), true);
-        assertEquals(it.hasNext(), true);
+        assertTrue(it.hasNext());
+        assertTrue(it.hasNext());
+        assertTrue(it.hasNext());
         assertEquals(it.next(), "Courtney");
-        assertEquals(it.hasNext(), false);
-
+        assertFalse(it.hasNext());
     }
 }

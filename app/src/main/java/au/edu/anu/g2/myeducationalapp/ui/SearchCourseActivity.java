@@ -34,9 +34,12 @@ public class SearchCourseActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_course);
 
-        engine = new TreeSearchEngine();
+        engine = TreeSearchEngine.getInstance();
 
-        for (String course : new String[]{"COMP1100", "COMP1130", "COMP2100", "MATH1115", "MATH1116", "MATH2222", "PSYC1003", "PSYC1004", "PYSC2001"}) {
+        for (String course : new String[]{
+                "COMP1100", "COMP1130", "COMP2100",
+                "MATH1115", "MATH1116", "MATH2222",
+                "PSYC1003", "PSYC1004", "PSYC2001"}) {
             engine.insert(course);
         }
 
@@ -55,12 +58,13 @@ public class SearchCourseActivity extends AppCompatActivity {
             searchResultsArray.add(it.next());
         }
 
-        adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, searchResultsArray) {
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, searchResultsArray) {
             @NonNull
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
                 if (convertView == null) {
-                    convertView = LayoutInflater.from(getContext()).inflate(R.layout.list_item_course_search, parent, false);
+                    convertView = LayoutInflater.from(getContext())
+                            .inflate(R.layout.list_item_course_search, parent, false);
                 }
 
                 TextView textView = convertView.findViewById(R.id.list_item_text);

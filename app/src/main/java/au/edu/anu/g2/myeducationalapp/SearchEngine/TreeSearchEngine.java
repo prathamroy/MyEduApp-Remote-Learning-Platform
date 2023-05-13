@@ -32,6 +32,10 @@ public class TreeSearchEngine {
         tree.insert(name);
     }
 
+    /**
+     * Remove an element from the tree.
+     * @param obj String to be removed
+     */
     public void delete(String obj) {
         tree.delete(tree.findExact(obj));
     }
@@ -44,6 +48,6 @@ public class TreeSearchEngine {
     public RedBlackTreeIterator<String> search(String name) {
         RedBlackTreeNode<String> lo = tree.find(name);
         RedBlackTreeNode<String> hi = tree.find(name + "z");
-        return new RedBlackTreeIterator<String>(lo, hi);
+        return new RedBlackTreeIterator<>(lo, hi);
     }
 }

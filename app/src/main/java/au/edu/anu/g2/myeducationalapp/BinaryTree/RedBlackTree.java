@@ -1,9 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
-import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+import static au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackColour.*;
 
-public class RedBlackTree<T extends Comparable<T>> {
-    RedBlackTreeNode<T> root;
+public class RedBlackTree<T extends Comparable<T>> implements Tree<T> {
+    private RedBlackTreeNode<T> root;
 
     /**
      * Print the entire tree in the terminal output, starting from the root.
@@ -24,7 +24,7 @@ public class RedBlackTree<T extends Comparable<T>> {
 
         System.out.print(" ".repeat(indent));
         System.out.println("("+tree.getValue() + ") "
-                + ((tree.getColour() == RedBlackColour.RED) ? "R" : "B"));
+                + ((tree.getColour() == RED) ? "R" : "B"));
 
         pprint(tree.getRightChild(), indent + 1);
     }
@@ -34,26 +34,26 @@ public class RedBlackTree<T extends Comparable<T>> {
      * @param value new node
      */
     public void insert(T value) {
-        RedBlackTreeNode<T> node = new RedBlackTreeNode<>(value, RedBlackColour.RED);
+        RedBlackTreeNode<T> node = new RedBlackTreeNode<>(value, RED);
         root = insertRecursive(node, root, null);
-        fix_insert(node);
+        fixInsert(node);
     }
 
     /**
      * Update the colours of the nodes in the tree upon addition of elements.
-     * @param node new node
+     * @param node starting point of the update
      */
-    private void fix_insert(RedBlackTreeNode<T> node) {
-        while (node.getParent() != null && node.getParent().getColour() == RedBlackColour.RED) {
+    private void fixInsert(RedBlackTreeNode<T> node) {
+        while (node.getParent() != null && node.getParent().getColour() == RED) {
             if (node.getParent() == node.getParent().getParent().getLeftChild()) {
                 // Category 1
                 RedBlackTreeNode<T> uncle = node.getParent().getParent().getRightChild();
 
                 // Case 1
-                if (uncle != null && uncle.getColour() == RedBlackColour.RED) {
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    uncle.setColour(RedBlackColour.BLACK);
-                    node.getParent().getParent().setColour(RedBlackColour.RED);
+                if (uncle != null && uncle.getColour() == RED) {
+                    node.getParent().setColour(BLACK);
+                    uncle.setColour(BLACK);
+                    node.getParent().getParent().setColour(RED);
                     node = node.getParent().getParent();
                 }
 
@@ -65,8 +65,8 @@ public class RedBlackTree<T extends Comparable<T>> {
                     }
 
                     // Case 3
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    node.getParent().getParent().setColour(RedBlackColour.RED);
+                    node.getParent().setColour(BLACK);
+                    node.getParent().getParent().setColour(RED);
                     rightRotate(node.getParent().getParent());
                 }
             } else {
@@ -74,10 +74,10 @@ public class RedBlackTree<T extends Comparable<T>> {
                 RedBlackTreeNode<T> uncle = node.getParent().getParent().getLeftChild();
 
                 // Case 1
-                if (uncle != null && uncle.getColour() == RedBlackColour.RED) {
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    uncle.setColour(RedBlackColour.BLACK);
-                    node.getParent().getParent().setColour(RedBlackColour.RED);
+                if (uncle != null && uncle.getColour() == RED) {
+                    node.getParent().setColour(BLACK);
+                    uncle.setColour(BLACK);
+                    node.getParent().getParent().setColour(RED);
                     node = node.getParent().getParent();
                 }
 
@@ -89,50 +89,52 @@ public class RedBlackTree<T extends Comparable<T>> {
                     }
 
                     // Case 3
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    node.getParent().getParent().setColour(RedBlackColour.RED);
+                    node.getParent().setColour(BLACK);
+                    node.getParent().getParent().setColour(RED);
                     leftRotate(node.getParent().getParent());
                 }
             }
         }
-        root.setColour(RedBlackColour.BLACK);
+        root.setColour(BLACK);
     }
 
     /**
-     *
-     * @param node
+     * Update the colours of the nodes in the tree upon addition of elements.
+     * @param node starting point of the update
      */
-    private void fix_delete(RedBlackTreeNode<T> node) {
-        while (node != null && root != node && node.getColour() == RedBlackColour.BLACK) {
+    private void fixDelete(RedBlackTreeNode<T> node) {
+        while (node != null && root != node && node.getColour() == BLACK) {
             if (node == node.getParent().getLeftChild()) {
                 // Category 1
                 RedBlackTreeNode<T> right = node.getParent().getRightChild();
 
                 // Case 1
-                if (right.getColour() == RedBlackColour.RED) {
-                    right.setColour(RedBlackColour.BLACK);
-                    node.getParent().setColour(RedBlackColour.RED);
+                if (right.getColour() == RED) {
+                    right.setColour(BLACK);
+                    node.getParent().setColour(RED);
                     leftRotate(node.getParent());
                     right = node.getParent().getRightChild();
                 }
 
-                if (right.getLeftChild().getColour() == RedBlackColour.BLACK && right.getRightChild().getColour() == RedBlackColour.BLACK) {
+                if (right.getLeftChild().getColour() == BLACK
+                        && right.getRightChild().getColour() == BLACK) {
                     // Case 2
-                    right.setColour(RedBlackColour.RED);
+                    right.setColour(RED);
                     node = node.getParent();
-                } else {
+                }
+                else {
                     // Case 3
-                    if (right.getRightChild().getColour() == RedBlackColour.BLACK) {
-                        right.getLeftChild().setColour(RedBlackColour.BLACK);
-                        right.setColour(RedBlackColour.RED);
+                    if (right.getRightChild().getColour() == BLACK) {
+                        right.getLeftChild().setColour(BLACK);
+                        right.setColour(RED);
                         rightRotate(right);
                         right = node.getParent().getRightChild();
                     }
 
                     // Case 4
                     right.setColour(node.getParent().getColour());
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    right.getRightChild().setColour(RedBlackColour.BLACK);
+                    node.getParent().setColour(BLACK);
+                    right.getRightChild().setColour(BLACK);
                     leftRotate(node.getParent());
                     node = root;
                 }
@@ -141,38 +143,47 @@ public class RedBlackTree<T extends Comparable<T>> {
                 RedBlackTreeNode<T> left = node.getParent().getLeftChild();
 
                 // Case 1
-                if (left.getColour() == RedBlackColour.RED) {
-                    left.setColour(RedBlackColour.BLACK);
-                    node.getParent().setColour(RedBlackColour.RED);
+                if (left.getColour() == RED) {
+                    left.setColour(BLACK);
+                    node.getParent().setColour(RED);
                     rightRotate(node.getParent());
                     left = node.getParent().getLeftChild();
                 }
 
-                if (left.getLeftChild().getColour() == RedBlackColour.BLACK && left.getRightChild().getColour() == RedBlackColour.BLACK) {
+                if (left.getLeftChild().getColour() == BLACK
+                        && left.getRightChild().getColour() == BLACK) {
                     // Case 2
-                    left.setColour(RedBlackColour.RED);
+                    left.setColour(RED);
                     node = node.getParent();
-                } else {
+                }
+                else {
                     // Case 3
-                    if (left.getLeftChild().getColour() == RedBlackColour.BLACK) {
-                        left.getRightChild().setColour(RedBlackColour.BLACK);
-                        left.setColour(RedBlackColour.RED);
+                    if (left.getLeftChild().getColour() == BLACK) {
+                        left.getRightChild().setColour(BLACK);
+                        left.setColour(RED);
                         leftRotate(left);
                         left = node.getParent().getRightChild();
                     }
 
                     // Case 4
                     left.setColour(node.getParent().getColour());
-                    node.getParent().setColour(RedBlackColour.BLACK);
-                    left.getLeftChild().setColour(RedBlackColour.BLACK);
+                    node.getParent().setColour(BLACK);
+                    left.getLeftChild().setColour(BLACK);
                     rightRotate(node.getParent());
                     node = root;
                 }
             }
         }
-        root.setColour(RedBlackColour.BLACK);
+        root.setColour(BLACK);
     }
 
+    /**
+     * Helper recursive method for inserting nodes into the red-black tree.
+     * @param node the new node to be inserted
+     * @param current the current root node of the recursive subtree
+     * @param parent parent node of current
+     * @return the existing node which becomes the parent of the new node
+     */
     private RedBlackTreeNode<T> insertRecursive(RedBlackTreeNode<T> node,
                                                 RedBlackTreeNode<T> current,
                                                 RedBlackTreeNode<T> parent) {
@@ -192,6 +203,11 @@ public class RedBlackTree<T extends Comparable<T>> {
         return current;
     }
 
+    /**
+     * Red-black tree node deletion.
+     * @param z a node equivalent to the one that should be deleted
+     * @return the actual node in the tree that is removed
+     */
     public RedBlackTreeNode<T> delete(RedBlackTreeNode<T> z) {
         RedBlackTreeNode<T> y;
         RedBlackTreeNode<T> x;
@@ -224,34 +240,33 @@ public class RedBlackTree<T extends Comparable<T>> {
 
         if (root == null) return null;
 
-        if (y.getColour() == RedBlackColour.BLACK) {
-            fix_delete(x);
+        if (y.getColour() == BLACK) {
+            fixDelete(x);
         }
         return y;
     }
-
-    public RedBlackTreeIterator<T> getIterator(T begin, T end) {
-        return null;
-        /*
-        RedBlackTreeNode beginNode = findNode(root, begin);
-        RedBlackTreeNode endNode = findNode(root, end);
-        return new RedBlackTreeIterator<T>(beginNode, endNode);
-         */
-    }
-
-
+    
     public RedBlackTreeNode<T> find(T value) {
         if (this.root == null) return null;
         return this.root.findLowerBound(value);
     }
 
-    public RedBlackTreeNode findExact(T value) {
+    /**
+     * Search for a certain value in the tree. If the element is found, return the node.
+     * @param value the desired value
+     * @return the red-black tree node corresponding to the desired value
+     */
+    public RedBlackTreeNode<T> findExact(T value) {
         if (this.root == null) return null;
-        RedBlackTreeNode val = this.root.findLowerBound(value);
+        RedBlackTreeNode<T> val = this.root.findLowerBound(value);
         if (val.getValue() == value) return val;
         return null;
     }
 
+    /**
+     * Perform left rotation.
+     * @param tree the new tree after rotation
+     */
     private void leftRotate(RedBlackTreeNode<T> tree) {
         RedBlackTreeNode<T> y =  tree.getRightChild();
         tree.setRightChild( y.getLeftChild());
@@ -276,6 +291,10 @@ public class RedBlackTree<T extends Comparable<T>> {
         y.updateValues();
     }
 
+    /**
+     * Perform right rotation.
+     * @param tree the new tree after rotation
+     */
     private void rightRotate(RedBlackTreeNode<T> tree) {
         RedBlackTreeNode<T> y = tree.getLeftChild();
         tree.setLeftChild(y.getRightChild());

@@ -18,7 +18,6 @@ public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T
      */
     public boolean hasNext() {
         if (node == null || node == end) return false;
-
         if (!checkedForNext) {
             succ = node.getNextNode();
             checkedForNext = true;
@@ -34,11 +33,8 @@ public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T
         assert (node != null);
         hasNext();
         checkedForNext = false;
-
-        T val = (T) node.getValue();
-
+        T val = node.getValue();
         node = succ;
-
         return val;
     }
 }

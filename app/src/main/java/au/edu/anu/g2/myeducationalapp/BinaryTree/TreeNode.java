@@ -1,6 +1,6 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
-public abstract class TreeNode<T extends Comparable<T>> {
+public abstract class TreeNode<T extends Comparable<T>> implements Node<T> {
     private T value;
     private TreeNode<T> leftNode;
     private TreeNode<T> rightNode;
