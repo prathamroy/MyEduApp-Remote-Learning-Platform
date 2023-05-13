@@ -27,4 +27,27 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_20"
         app:layout_constraintVertical_bias="0.25" />
+
+    <TextView
+        android:id="@+id/course_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/course_subtitle"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="@dimen/subtitle_size"
+        android:gravity="center"
+        app:layout_constraintWidth_percent="0.8"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/course_title"
+        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_20" />
+
+    <ListView
+        android:id="@+id/enrolled_courses"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/guideline_horizontal_20"
+        app:layout_constraintBottom_toBottomOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

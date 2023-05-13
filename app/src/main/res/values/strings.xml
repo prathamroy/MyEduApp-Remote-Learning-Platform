@@ -46,4 +46,5 @@
     <string name="last_name">Last name</string>
     <string name="role">Role</string>
     <string name="program_enrolment">Program Enrolment</string>
+    <string name="course_subtitle">Check out the enrolled courses in which you have enrolled.</string>
 </resources>
