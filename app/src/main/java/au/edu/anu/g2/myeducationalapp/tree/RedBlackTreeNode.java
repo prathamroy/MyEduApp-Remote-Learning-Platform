@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp.BinaryTree;
+package au.edu.anu.g2.myeducationalapp.tree;
 
 public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
     private RedBlackColour colour;

@@ -1,6 +1,6 @@
-package au.edu.anu.g2.myeducationalapp.Iterator;
+package au.edu.anu.g2.myeducationalapp.iterator;
 
-import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTreeNode;
+import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 
 public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T> {
     private RedBlackTreeNode<T> node;

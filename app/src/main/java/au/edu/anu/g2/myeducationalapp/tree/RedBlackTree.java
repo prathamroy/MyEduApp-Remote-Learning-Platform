@@ -1,6 +1,6 @@
-package au.edu.anu.g2.myeducationalapp.BinaryTree;
+package au.edu.anu.g2.myeducationalapp.tree;
 
-import static au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackColour.*;
+import static au.edu.anu.g2.myeducationalapp.tree.RedBlackColour.*;
 
 public class RedBlackTree<T extends Comparable<T>> implements Tree<T> {
     private RedBlackTreeNode<T> root;

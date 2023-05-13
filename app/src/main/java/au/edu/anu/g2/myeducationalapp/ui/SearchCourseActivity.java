@@ -18,9 +18,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.SearchEngine.TreeSearchEngine;
+import au.edu.anu.g2.myeducationalapp.search.TreeSearchEngine;
 import au.edu.anu.g2.myeducationalapp.data.Course;
 
 public class SearchCourseActivity extends AppCompatActivity {

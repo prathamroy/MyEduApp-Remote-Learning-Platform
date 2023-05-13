@@ -1,8 +1,8 @@
-package au.edu.anu.g2.myeducationalapp.SearchEngine;
+package au.edu.anu.g2.myeducationalapp.search;
 
-import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTree;
-import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTreeNode;
-import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+import au.edu.anu.g2.myeducationalapp.tree.RedBlackTree;
+import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
+import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 
 public class TreeSearchEngine {
     // Singleton instance of the search engine

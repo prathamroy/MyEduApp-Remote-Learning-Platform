@@ -1,6 +1,6 @@
-package au.edu.anu.g2.myeducationalapp.SearchEngine;
+package au.edu.anu.g2.myeducationalapp.search;
 
-import au.edu.anu.g2.myeducationalapp.Iterator.RedBlackTreeIterator;
+import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;

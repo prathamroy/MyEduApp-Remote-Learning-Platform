@@ -12,7 +12,7 @@
         <list>
           <option value=":app:testDebugUnitTest" />
           <option value="--tests" />
-          <option value="&quot;au.edu.anu.g2.myeducationalapp.BinaryTree.TreeTests&quot;" />
+          <option value="&quot;au.edu.anu.g2.myeducationalapp.tree.TreeTests&quot;" />
         </list>
       </option>
       <option name="vmOptions" />

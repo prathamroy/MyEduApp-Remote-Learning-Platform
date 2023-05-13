@@ -1,4 +1,4 @@
-package au.edu.anu.g2.myeducationalapp.BinaryTree;
+package au.edu.anu.g2.myeducationalapp.tree;
 
 import org.junit.Test;
 
