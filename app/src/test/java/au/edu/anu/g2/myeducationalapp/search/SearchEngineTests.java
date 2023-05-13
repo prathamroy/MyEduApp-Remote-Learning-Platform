@@ -10,7 +10,7 @@ import static org.junit.Assert.assertTrue;
 public class SearchEngineTests {
     @Test
     public void testTreeSearch() {
-        TreeSearchEngine engine = TreeSearchEngine.getInstance();
+        TreeSearchEngine engine = CourseSearchEngine.getInstance();
 
         engine.insert("Albert");
         engine.insert("Calvin");

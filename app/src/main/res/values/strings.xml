@@ -63,8 +63,7 @@
         <item>Email address</item>
     </string-array>
     <string-array name="search_course_type">
-        <item>Code</item>
+        <item>Course code</item>
         <item>Name</item>
-        <item>Discipline</item>
     </string-array>
 </resources>

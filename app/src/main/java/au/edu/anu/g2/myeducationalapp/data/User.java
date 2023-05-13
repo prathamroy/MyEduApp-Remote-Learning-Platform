@@ -18,7 +18,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class User implements Serializable {
+public class User implements Comparable<User>, Serializable {
     private String id;
     private final String firstName;
     private final String lastName;
@@ -137,5 +137,14 @@ public class User implements Serializable {
                     }
                 });
         return rtn;
+    }
+
+    public String getFullName() {
+        return getLastName() + getFirstName();
+    }
+
+    @Override
+    public int compareTo(User o) {
+        return this.getFullName().compareTo(o.getFullName());
     }
 }

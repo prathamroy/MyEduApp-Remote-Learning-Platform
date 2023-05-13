@@ -89,6 +89,16 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         };
 
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                User chosenUser = listAdapter.getItem(position);
+                Intent intent = new Intent(SearchUserActivity.this, UserDetailsActivity.class);
+                intent.putExtra("chosen_user", chosenUser);
+                startActivity(intent);
+            }
+        });
+
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

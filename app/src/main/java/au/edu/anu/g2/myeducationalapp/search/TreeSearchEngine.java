@@ -4,24 +4,14 @@ import au.edu.anu.g2.myeducationalapp.tree.RedBlackTree;
 import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 
-public class TreeSearchEngine implements SearchEngine {
+public abstract class TreeSearchEngine implements SearchEngine {
     // Singleton instance of the search engine
-    private static TreeSearchEngine instance;
+
     // Red-black tree containing the data
-    private final RedBlackTree<String> tree;
+    final RedBlackTree<String> tree;
 
-    private TreeSearchEngine() {
+    TreeSearchEngine() {
         tree = new RedBlackTree<>();
-    }
-
-    /**
-     * @return singleton instance of the search engine
-     */
-    public static TreeSearchEngine getInstance() {
-        if (instance == null) {
-            instance = new TreeSearchEngine();
-        }
-        return instance;
     }
 
     /**
@@ -42,7 +32,7 @@ public class TreeSearchEngine implements SearchEngine {
 
     /**
      * Prepare a red-black tree iterator to search for an element in the red-black tree.
-     * @param name target String
+     * @param name target object
      * @return the red-black tree iterator
      */
     @Override

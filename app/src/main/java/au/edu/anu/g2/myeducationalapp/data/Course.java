@@ -19,13 +19,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Course implements Serializable {
+public class Course implements Comparable<Course>, Serializable {
     private final String name;
     private final Discipline discipline;
-    private final int code;
+    private final String code;
     private final int creditPoints;
 
-    public Course(String name, String discipline, int code, int creditPoints) {
+    public Course(String name, String discipline, String code, int creditPoints) {
         this.name = name;
         this.discipline = Discipline.toDiscipline(discipline);
         this.code = code;
@@ -50,7 +50,7 @@ public class Course implements Serializable {
                         rtn[0] = new Course(
                                 document.getString("name"),
                                 document.getString("discipline"),
-                                Objects.requireNonNull(document.getLong("code")).intValue(),
+                                document.getString("code"),
                                 Objects.requireNonNull(document.getLong("creditPoints")).intValue()
                         );
                         callback.onSuccess(rtn[0]);
@@ -108,7 +108,7 @@ public class Course implements Serializable {
                                 rtn.add(new Course(
                                         document.getString("name"),
                                         document.getString("discipline"),
-                                        Objects.requireNonNull(document.getLong("code")).intValue(),
+                                        document.getString("code"),
                                         Objects.requireNonNull(document.getLong("creditPoints")).intValue()
                                 ));
                             }
@@ -128,12 +128,21 @@ public class Course implements Serializable {
         return discipline;
     }
 
-    public int getCode() {
+    public String getCode() {
         return code;
     }
 
     public int getCreditPoints() {
         return creditPoints;
+    }
+
+    public String getFullCode() {
+        return getDiscipline() + getCode();
+    }
+
+    @Override
+    public int compareTo(Course o) {
+        return this.getFullCode().compareTo(o.getFullCode());
     }
 
     public enum Discipline {
