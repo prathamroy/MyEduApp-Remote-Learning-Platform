@@ -6,10 +6,12 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,6 +29,7 @@ public class SearchCourseActivity extends AppCompatActivity {
     private TreeSearchEngine engine;
     private EditText searchPrompt;
     private ListView searchResults;
+    private Spinner searchType;
     private ArrayList<String> searchResultsArray;
     private ArrayAdapter<String> adapter;
 
@@ -34,16 +37,29 @@ public class SearchCourseActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_course);
-
         engine = TreeSearchEngine.getInstance();
+        searchType = findViewById(R.id.search_course_type);
+        final String[] selectedOption = new String[1];
+        
+        ArrayAdapter<CharSequence> typeAdapter = ArrayAdapter.createFromResource(this, R.array.search_course_type, android.R.layout.simple_spinner_item);
+        typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        searchType.setAdapter(typeAdapter);
+        searchType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedOption[0] = parent.getItemAtPosition(position).toString();
+            }
 
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+        
         for (String course : new String[]{
                 "COMP1100", "COMP1130", "COMP2100",
                 "MATH1115", "MATH1116", "MATH2222",
                 "PSYC1003", "PSYC1004", "PSYC2001"}) {
             engine.insert(course);
         }
-
 
         for (String code : Course.getAllCourseCodes()) {
             Course course = Course.getCourse(code, null);

@@ -3,10 +3,13 @@ package au.edu.anu.g2.myeducationalapp.ui;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.MultiAutoCompleteTextView;
+import android.widget.Spinner;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,6 +35,25 @@ public class SearchUserActivity extends AppCompatActivity {
         dataModel = SearchUser.getInstance();
         List<CourseParticipant> results = new ArrayList<>();
 
+        final String[] searchOption = {"Option 1"};
+
+        Spinner dropdownMenu = findViewById(R.id.search_user_type);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        dropdownMenu.setAdapter(adapter);
+        dropdownMenu.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                searchOption[0] = parent.getItemAtPosition(position).toString();
+                // Perform any actions based on the selected option
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Handle case where nothing is selected (optional)
+            }
+        });
+
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -48,8 +70,8 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         });
 
-        ArrayAdapter<CourseParticipant> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results);
-        listView.setAdapter(adapter);
+        ArrayAdapter<CourseParticipant> adapterg = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results);
+        listView.setAdapter(adapterg);
     }
 
     private List<CourseParticipant> performSearch(String queryString) {

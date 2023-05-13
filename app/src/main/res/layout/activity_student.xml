@@ -15,18 +15,11 @@
         app:layout_constraintGuide_percent="0.2" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_horizontal_40"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.4" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_vertical_40"
+        android:id="@+id/guideline_vertical_42"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.4" />
+        app:layout_constraintGuide_percent="0.42" />
 
     <TextView
         android:id="@+id/student_title"
@@ -65,12 +58,12 @@
         android:textSize="@dimen/subsection_title_size"
         android:textStyle="bold"
         android:layout_marginStart="16dp"
-        app:layout_constraintVertical_bias="0.1"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_40"
+        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_42"
         app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40" />
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/student_first_name"
@@ -80,12 +73,12 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="@dimen/subsection_title_size"
         android:layout_marginStart="16dp"
-        app:layout_constraintVertical_bias="0.1"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0"
-        app:layout_constraintStart_toStartOf="@id/guideline_vertical_40"
+        app:layout_constraintStart_toStartOf="@id/guideline_vertical_42"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40" />
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/student_last_name_title"
@@ -97,10 +90,10 @@
         android:textStyle="bold"
         android:layout_marginStart="16dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_40"
-        app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40"
-        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_42"
+        app:layout_constraintTop_toBottomOf="@id/student_first_name_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0" />
 
     <TextView
@@ -111,43 +104,74 @@
         android:textColor="?attr/colorOnBackground"
         android:textSize="@dimen/subsection_title_size"
         android:layout_marginStart="16dp"
-        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0"
-        app:layout_constraintStart_toStartOf="@id/guideline_vertical_40"
+        app:layout_constraintStart_toStartOf="@id/guideline_vertical_42"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40" />
+        app:layout_constraintTop_toBottomOf="@id/student_first_name"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
-        android:id="@+id/student_role_title"
+        android:id="@+id/student_tel_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/role"
+        android:text="@string/phone_number"
         android:textColor="?attr/colorOnBackground"
         android:textSize="@dimen/subsection_title_size"
         android:textStyle="bold"
         android:layout_marginStart="16dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_40"
-        app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40"
-        app:layout_constraintVertical_bias="0.9"
+        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_42"
+        app:layout_constraintTop_toBottomOf="@id/student_last_name_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0" />
 
     <TextView
-        android:id="@+id/student_role"
+        android:id="@+id/student_email"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/role"
+        android:text="@string/email_address"
         android:textColor="?attr/colorOnBackground"
         android:textSize="@dimen/subsection_title_size"
         android:layout_marginStart="16dp"
-        app:layout_constraintVertical_bias="0.9"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintHorizontal_bias="0"
-        app:layout_constraintStart_toStartOf="@id/guideline_vertical_40"
+        app:layout_constraintStart_toStartOf="@id/guideline_vertical_42"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/guideline_horizontal_20"
-        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_40" />
+        app:layout_constraintTop_toBottomOf="@id/student_tel"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/student_email_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/email_address"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="@dimen/subsection_title_size"
+        android:textStyle="bold"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_42"
+        app:layout_constraintTop_toBottomOf="@id/student_tel_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintHorizontal_bias="0" />
+
+    <TextView
+        android:id="@+id/student_tel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/phone_number"
+        android:textColor="?attr/colorOnBackground"
+        android:textSize="@dimen/subsection_title_size"
+        android:layout_marginStart="16dp"
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="@id/guideline_vertical_42"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/student_last_name"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/student_enrolment"
@@ -162,7 +186,7 @@
         app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/guideline_horizontal_40"
+        app:layout_constraintTop_toBottomOf="@id/student_email_title"
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <ListView
