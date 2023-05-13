@@ -1,11 +1,13 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Adapter;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -22,6 +24,7 @@ import java.util.ArrayList;
 
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.search.TreeSearchEngine;
 import au.edu.anu.g2.myeducationalapp.data.Course;
 
@@ -37,6 +40,7 @@ public class SearchCourseActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_course);
+        final LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         engine = TreeSearchEngine.getInstance();
         searchType = findViewById(R.id.search_course_type);
         final String[] selectedOption = new String[1];
@@ -53,7 +57,7 @@ public class SearchCourseActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {}
         });
-        
+
         for (String course : new String[]{
                 "COMP1100", "COMP1130", "COMP2100",
                 "MATH1115", "MATH1116", "MATH2222",
@@ -87,8 +91,22 @@ public class SearchCourseActivity extends AppCompatActivity {
                 TextView textView = convertView.findViewById(R.id.list_item_text);
                 Button deleteButton = convertView.findViewById(R.id.list_item_delete_button);
 
+                // Allow only the admin to remove users
+                deleteButton.setVisibility(View.GONE);
+                if (loginSystem.getCurrentUserID(getApplicationContext()).equals("admin@gmail.com")) {
+                    deleteButton.setVisibility(View.VISIBLE);
+                }
+
                 String courseName = getItem(position);
                 textView.setText(courseName);
+
+                textView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Intent intent = new Intent(SearchCourseActivity.this, CourseDetailsActivity.class);
+                        startActivity(intent);
+                    }
+                });
 
                 deleteButton.setOnClickListener(v -> {
                     engine.delete(courseName);

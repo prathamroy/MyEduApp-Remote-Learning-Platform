@@ -85,6 +85,10 @@ public class DirectMessageActivity extends AppCompatActivity {
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         for (QueryDocumentSnapshot queryDocumentSnapshot : task.getResult()) {
+                            // Maximum 10 users shown to avoid Firebase DDoS attack
+                            if (users.size() >= 10) {
+                                break;
+                            }
                             if (users.contains(queryDocumentSnapshot.getString("email"))
                                 || currentUser.equals(queryDocumentSnapshot.getString("email"))) {
                                 continue;

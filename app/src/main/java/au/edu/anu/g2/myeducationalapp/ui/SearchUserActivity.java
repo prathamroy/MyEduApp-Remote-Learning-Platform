@@ -1,16 +1,22 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.MultiAutoCompleteTextView;
 import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -18,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.parser.CourseParticipant;
+import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 import au.edu.anu.g2.myeducationalapp.parser.Parser;
 import au.edu.anu.g2.myeducationalapp.parser.Parser.*;
@@ -33,9 +39,17 @@ public class SearchUserActivity extends AppCompatActivity {
         EditText searchInput = findViewById(R.id.search_input);
         ListView listView = findViewById(R.id.list_view);
         dataModel = SearchUser.getInstance();
-        List<CourseParticipant> results = new ArrayList<>();
+        final List<User>[] results = new List[]{new ArrayList<>()};
+        final int[] searchOption = new int[1];
 
-        final String[] searchOption = {"Option 1"};
+        List<User> userData = new ArrayList<>();
+        userData.add(new User("Pratham", "Roy", "pratham.roy@anu.edu.au", "123456789"));
+        userData.add(new User("Cormac", "Kikkert", "cormac.kikkert@anu.edu.au", "012345678"));
+        userData.add(new User("Divyam", "Pahuja", "divyam.pahuja@anu.edu.au", "345678901"));
+        userData.add(new User("Frank", "Mao", "frank.mao@anu.edu.au", "3456789012"));
+        userData.add(new User("Alvin", "Tang", "alvin.tang@anu.edu.au", "4567890123"));
+
+        results[0] = new ArrayList<>(userData);
 
         Spinner dropdownMenu = findViewById(R.id.search_user_type);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
@@ -44,7 +58,7 @@ public class SearchUserActivity extends AppCompatActivity {
         dropdownMenu.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                searchOption[0] = parent.getItemAtPosition(position).toString();
+                searchOption[0] = position;
                 // Perform any actions based on the selected option
             }
 
@@ -54,6 +68,27 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         });
 
+        ArrayAdapter<User> listAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results[0]) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                if (convertView == null) {
+                    convertView = LayoutInflater.from(getContext())
+                            .inflate(R.layout.list_item_user_search, parent, false);
+                }
+
+                TextView nameItem = convertView.findViewById(R.id.user_name_item);
+                TextView emailItem = convertView.findViewById(R.id.user_email_item);
+                User user = getItem(position);
+                String fullName = user.getFirstName() + " " + user.getLastName();
+
+                nameItem.setText(fullName);
+                emailItem.setText(user.getEmail());
+
+                return convertView;
+            }
+        };
+
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -62,20 +97,71 @@ public class SearchUserActivity extends AppCompatActivity {
             public void onTextChanged(CharSequence s, int start, int before, int count) {}
 
             @Override
-            public void afterTextChanged(Editable s) {
-                String queryString = "first_name='" + searchInput.getText().toString() + "'";
-                if (Parser.queryIsValid(queryString)) {
-//                    results[0] = performSearch(queryString);
+            public synchronized void afterTextChanged(Editable s) {
+                String queryString;
+
+                switch (searchOption[0]) {
+                    case 0: queryString = "first_name='" + searchInput.getText().toString() + "'"; break;
+                    case 1: queryString = "last_name='" + searchInput.getText().toString() + "'"; break;
+                    case 2: queryString = "phone_number='" + searchInput.getText().toString() + "'"; break;
+                    case 3: queryString = "email_address='" + searchInput.getText().toString() + "'"; break;
+                    default: queryString = null; break;
                 }
+
+                if (Parser.queryIsValid(queryString)) {
+                    listAdapter.clear();
+
+//                  results[0] = performSearch(queryString);
+                    SearchQuery query = Parser.parseSearchQuery(queryString);
+                    dataModel.setData(userData);
+                    List<User> results1 = null;
+
+                    if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
+                        results1 = new ArrayList<>();
+                        for (User participant : userData.toArray(new User[0])) {
+                            if (participant.getFirstName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                                results1.add(participant);
+                            }
+                        }
+                        results[0] = results1;
+                    } else if (query.getSearchTerm() == SearchTerm.LAST_NAME) {
+                        results1 = new ArrayList<>();
+                        for (User participant : userData.toArray(new User[0])) {
+                            if (participant.getLastName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                                results1.add(participant);
+                            }
+                        }
+                        results[0] = results1;
+                    } else if (query.getSearchTerm() == SearchTerm.PHONE_NUMBER) {
+                        results1 = new ArrayList<>();
+                        for (User participant : userData.toArray(new User[0])) {
+                            if (participant.getTel().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                                results1.add(participant);
+                            }
+                        }
+                        Toast.makeText(SearchUserActivity.this, "phone" + results1.size(), Toast.LENGTH_SHORT).show();
+                        results[0] = results1;
+                    } else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
+                        results1 = new ArrayList<>();
+                        for (User participant : userData.toArray(new User[0])) {
+                            if (participant.getEmail().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                                results1.add(participant);
+                            }
+                        }
+                        Toast.makeText(SearchUserActivity.this, "email" + results1.size(), Toast.LENGTH_SHORT).show();
+                        results[0] = results1;
+                    }
+                    listAdapter.addAll(results1);
+                }
+                listAdapter.notifyDataSetChanged();
             }
         });
 
-        ArrayAdapter<CourseParticipant> adapterg = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results);
-        listView.setAdapter(adapterg);
+        listView.setAdapter(listAdapter);
     }
 
-    private List<CourseParticipant> performSearch(String queryString) {
-        List<CourseParticipant> results = new ArrayList<>();
+    private List<User> performSearch(String queryString) {
+        List<User> results = new ArrayList<>();
 
         MultiAutoCompleteTextView.Tokenizer tokenizer = new MultiAutoCompleteTextView.Tokenizer() {
             @Override
@@ -117,13 +203,21 @@ public class SearchUserActivity extends AppCompatActivity {
 
         Parser parser = new Parser(tokenizer);
         SearchQuery query = Parser.parseSearchQuery(queryString);
-        if (query.getSearchTerm().equals("first_name")) {
+        if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
             results = dataModel.searchByFirstName(query.getSearchValue());
-        } else if (query.getSearchTerm().equals("last_name")) {
-            results = dataModel.searchByLastName(query.getSearchValue());
-        } else if (query.getSearchTerm().equals("course_enrolled")) {
-            results = dataModel.searchByCourseEnrolled(query.getSearchValue());
         }
+        else if (query.getSearchTerm() == SearchTerm.LAST_NAME) {
+            results = dataModel.searchByLastName(query.getSearchValue());
+        }
+        else if (query.getSearchTerm() == SearchTerm.PHONE_NUMBER) {
+            results = dataModel.searchByPhoneNumber(query.getSearchValue());
+        }
+        else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
+            results = dataModel.searchByEmailAddress(query.getSearchValue());
+        }
+//        else if (query.getSearchTerm().equals("course_enrolled")) {
+//            results = dataModel.searchByCourseEnrolled(query.getSearchValue());
+//        }
         return results;
     }
 }

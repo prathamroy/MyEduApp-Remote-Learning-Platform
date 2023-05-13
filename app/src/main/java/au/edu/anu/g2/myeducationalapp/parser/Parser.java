@@ -14,15 +14,15 @@ public class Parser {
     }
 
     public static class SearchQuery {
-        private String searchTerm;
+        private int searchTerm;
         private String searchValue;
 
         public SearchQuery(int searchTerm, String searchValue) {
-            this.searchTerm = String.valueOf(searchTerm);
+            this.searchTerm = searchTerm;
             this.searchValue = searchValue;
         }
 
-        public String getSearchTerm() {
+        public int getSearchTerm() {
             return searchTerm;
         }
 
@@ -34,10 +34,11 @@ public class Parser {
     public static class SearchTerm {
         public static final int FIRST_NAME = 0;
         public static final int LAST_NAME = 1;
-        public static final int COURSE_ENROLLED = 2;
+        public static final int PHONE_NUMBER = 2;
+        public static final int EMAIL_ADDRESS = 3;
     }
 
-    private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|course_enrolled)='([a-zA-Z0-9 ]+)'";
+    private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|phone_number|email_address)='([a-zA-Z0-9]+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 
     public static boolean queryIsValid(String queryString) {
@@ -59,8 +60,11 @@ public class Parser {
             case "last_name":
                 searchTerm = SearchTerm.LAST_NAME;
                 break;
-            case "course_enrolled":
-                searchTerm = SearchTerm.COURSE_ENROLLED;
+            case "phone_number":
+                searchTerm = SearchTerm.PHONE_NUMBER;
+                break;
+            case "email_address":
+                searchTerm = SearchTerm.EMAIL_ADDRESS;
                 break;
             default:
                 throw new ParseException("Invalid search term: " + matcher.group(1));

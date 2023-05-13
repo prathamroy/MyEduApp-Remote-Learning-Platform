@@ -55,6 +55,7 @@
     <string name="user_details_title">User Details</string>
     <string name="user_details_subtitle">Check out the information of the user, common course enrolments and contact them through peer-to-peer messaging.</string>
     <string name="enrolled_programs">Enrolled programs</string>
+    <string name="delete">delete</string>
     <string-array name="search_user_type">
         <item>First name</item>
         <item>Last name</item>
