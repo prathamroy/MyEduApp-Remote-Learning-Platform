@@ -1,6 +1,6 @@
 package au.edu.anu.g2.myeducationalapp.parser;
 import android.net.ParseException;
-import android.widget.MultiAutoCompleteTextView;
+import android.widget.MultiAutoCompleteTextView.Tokenizer;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -8,7 +8,10 @@ import java.util.regex.Pattern;
 import au.edu.anu.g2.myeducationalapp.ui.SearchUserActivity;
 
 public class Parser {
-    public Parser(MultiAutoCompleteTextView.Tokenizer tokenizer) {
+    private final Tokenizer tokenizer;
+
+    public Parser(Tokenizer tokenizer) {
+        this.tokenizer = tokenizer;
     }
 
     public class SearchTerm {
@@ -16,6 +19,7 @@ public class Parser {
         public static final int LAST_NAME = 1;
         public static final int COURSE_ENROLLED = 2;
     }
+
     private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|course_enrolled)='([a-zA-Z0-9 ]+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 

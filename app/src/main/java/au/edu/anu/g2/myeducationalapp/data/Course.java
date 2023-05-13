@@ -31,6 +31,11 @@ public class Course {
         this.creditPoints = creditPoints;
     }
 
+    /**
+     * Given a course code, return the Course object with corresponding name and discipline data.
+     * @param code course code
+     * @return Course object corresponding to the course code
+     */
     public static Course getCourse(String code) {
         final Course[] rtn = {null};
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -58,7 +63,11 @@ public class Course {
         return rtn[0];
     }
 
-    public static List<String> getAllCourseCodes(){
+    /**
+     * Retrieve a list of all course codes recorded in the database.
+     * @return a list of all course codes
+     */
+    public static List<String> getAllCourseCodes() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         List<String> rtn = new ArrayList<>();
         db.collection("Courses")
@@ -78,7 +87,11 @@ public class Course {
         return rtn;
     }
 
-    public static List<Course> getAllCourses(){
+    /**
+     * Retrieve a list of all courses (as Course instances) recorded in the database.
+     * @return a list of Course objects
+     */
+    public static List<Course> getAllCourses() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         List<Course> rtn = new ArrayList<>();
         db.collection("Courses")
@@ -120,7 +133,14 @@ public class Course {
     }
 
     public enum Discipline {
-        MEDN, POPH, HIND, ECON, SCRN, EMDV, LATN, INFS, MUSI, MUSC, SKRT, WARS, MGMT, BUSN, MKTG, SCNC, DEMO, STST, INTR, DESN, MEAS, ITAL, ARAB, POGO, ANTH, PERS, JPNS, EMSC, VCPG, CLAS, BURM, INDN, ECHI, LING, ARTS, CRIM, TIBN, POLS, MATH, ANCH, ASTR, TURK, DIPL, HIST, SPAN, PPEI, STAT, BAPA, PASI, GERM, NSPO, NEUR, PHYS, HLTH, TOKP, COMP, MEDI, HUMN, CHIN, BUSI, ANIP, CRWF, POPM, SCOM, SOCY, LANG, PSYC, ARTV, ACST, BIOL, CHMD, CHST, INDG, KORE, VIET, PORT, FREN, ARCH, MNGL, BIAN, THES, ENVS, PHIL, GEND, REGN, CHEM, ENGL, MMIB, ASIA, RUSS, EURO, CECS, VCUG, HONS, TETM, CBEA, LAWS, EXTN, BPHB, GREK, THAI, SOCR, FINM, EMET, ENGN, IDEC, ARTH;
+        MEDN, POPH, HIND, ECON, SCRN, EMDV, LATN, INFS, MUSI, MUSC, SKRT, WARS, MGMT, BUSN, MKTG,
+        SCNC, DEMO, STST, INTR, DESN, MEAS, ITAL, ARAB, POGO, ANTH, PERS, JPNS, EMSC, VCPG, CLAS,
+        BURM, INDN, ECHI, LING, ARTS, CRIM, TIBN, POLS, MATH, ANCH, ASTR, TURK, DIPL, HIST, SPAN,
+        PPEI, STAT, BAPA, PASI, GERM, NSPO, NEUR, PHYS, HLTH, TOKP, COMP, MEDI, HUMN, CHIN, BUSI,
+        ANIP, CRWF, POPM, SCOM, SOCY, LANG, PSYC, ARTV, ACST, BIOL, CHMD, CHST, INDG, KORE, VIET,
+        PORT, FREN, ARCH, MNGL, BIAN, THES, ENVS, PHIL, GEND, REGN, CHEM, ENGL, MMIB, ASIA, RUSS,
+        EURO, CECS, VCUG, HONS, TETM, CBEA, LAWS, EXTN, BPHB, GREK, THAI, SOCR, FINM, EMET, ENGN,
+        IDEC, ARTH;
 
         public static Discipline toDiscipline(String str) {
             switch (str) {

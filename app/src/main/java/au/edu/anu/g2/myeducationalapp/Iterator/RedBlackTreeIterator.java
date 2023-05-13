@@ -2,17 +2,20 @@ package au.edu.anu.g2.myeducationalapp.Iterator;
 
 import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackTreeNode;
 
-public class RedBlackTreeIterator<T> implements Iterator<T>{
-    private RedBlackTreeNode node;
-    private RedBlackTreeNode end;
+public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T> {
+    private RedBlackTreeNode<T> node;
+    private RedBlackTreeNode<T> end;
     boolean checkedForNext = false; // Required to make it O(1)
-    private RedBlackTreeNode succ;
+    private RedBlackTreeNode<T> succ;
 
-    public RedBlackTreeIterator(RedBlackTreeNode start, RedBlackTreeNode end) {
+    public RedBlackTreeIterator(RedBlackTreeNode<T> start, RedBlackTreeNode<T> end) {
         this.node = start;
         this.end = end;
     }
 
+    /**
+     * @return whether a successor exists
+     */
     public boolean hasNext() {
         if (node == null || node == end) return false;
 
@@ -24,6 +27,9 @@ public class RedBlackTreeIterator<T> implements Iterator<T>{
         return (succ != null);
     }
 
+    /**
+     * @return the current element
+     */
     public T next() {
         assert (node != null);
         hasNext();

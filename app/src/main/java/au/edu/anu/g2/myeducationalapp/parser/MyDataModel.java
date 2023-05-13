@@ -5,7 +5,7 @@ import java.util.List;
 
 public class MyDataModel {
     private static MyDataModel instance;
-    private List<CourseParticipant> courseParticipants;
+    private final List<CourseParticipant> courseParticipants;
 
     public MyDataModel() {
         courseParticipants = new ArrayList<>();
@@ -17,6 +17,12 @@ public class MyDataModel {
         }
         return instance;
     }
+
+    /**
+     * Search for course participants by their first name.
+     * @param firstName first name of the person to be queried
+     * @return a list of people with matching first names
+     */
     public List<CourseParticipant> searchByFirstName(String firstName) {
         List<CourseParticipant> results = new ArrayList<>();
         for (CourseParticipant participant : courseParticipants) {
@@ -27,6 +33,11 @@ public class MyDataModel {
         return results;
     }
 
+    /**
+     * Search for course participants by their last name.
+     * @param lastName last name of the person to be queried
+     * @return a list of people with matching last names
+     */
     public List<CourseParticipant> searchByLastName(String lastName) {
         List<CourseParticipant> results = new ArrayList<>();
         for (CourseParticipant participant : courseParticipants) {
@@ -37,6 +48,11 @@ public class MyDataModel {
         return results;
     }
 
+    /**
+     * Search for course participants by the course code
+     * @param course course code to be queried
+     * @return a list of people enrolled in the course
+     */
     public List<CourseParticipant> searchByCourseEnrolled(String course) {
         List<CourseParticipant> results = new ArrayList<>();
         for (CourseParticipant participant : courseParticipants) {

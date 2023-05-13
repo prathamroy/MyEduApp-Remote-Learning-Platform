@@ -1,31 +1,29 @@
 package au.edu.anu.g2.myeducationalapp.BinaryTree;
 
-import au.edu.anu.g2.myeducationalapp.BinaryTree.RedBlackColour;
-import au.edu.anu.g2.myeducationalapp.BinaryTree.TreeNode;
-
-import java.sql.SQLOutput;
-
 public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
     private RedBlackColour colour;
-    private RedBlackTreeNode parent;
-    private RedBlackTreeNode leftChild;
-    private RedBlackTreeNode rightChild;
+    private RedBlackTreeNode<T> parent;
+    private RedBlackTreeNode<T> leftChild;
+    private RedBlackTreeNode<T> rightChild;
 
-    public RedBlackTreeNode(T val, RedBlackColour color,
-               RedBlackTreeNode parent, RedBlackTreeNode leftChild, RedBlackTreeNode rightChild) {
+    // Instantiate a leaf red-black tree node
+    public RedBlackTreeNode(T val, RedBlackColour colour,
+                            RedBlackTreeNode<T> parent,
+                            RedBlackTreeNode<T> leftChild, RedBlackTreeNode<T> rightChild) {
         super(val, leftChild, rightChild);
-        this.colour = color;
+        this.colour = colour;
         this.parent = parent;
     }
-    public RedBlackTreeNode(T val, RedBlackColour color) {
+
+    // Instantiate a tree red-black node with children
+    public RedBlackTreeNode(T val, RedBlackColour colour) {
         super(val);
-        this.colour = color;
+        this.colour = colour;
         this.parent = null;
     }
 
     void updateValues() {
-        // Incase we store something more complicated
-
+        // In case we store something more complicated
     }
 
     public RedBlackColour getColour() {
@@ -36,11 +34,11 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         this.colour = colour;
     }
 
-    public void setRightChild(RedBlackTreeNode rightChild) {
+    public void setRightChild(RedBlackTreeNode<T> rightChild) {
         this.rightChild = rightChild;
     }
 
-    public void setLeftChild(RedBlackTreeNode leftChild) {
+    public void setLeftChild(RedBlackTreeNode<T> leftChild) {
         this.leftChild = leftChild;
     }
 
@@ -48,12 +46,18 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         return !(rightChild == null && parent == null);
     }
 
-    public RedBlackTreeNode getMinimum() {
+    /**
+     * @return the minimum value in the tree
+     */
+    public RedBlackTreeNode<T> getMinimum() {
         if (leftChild == null) return this;
         return leftChild.getMinimum();
     }
 
-    public RedBlackTreeNode getNextNode() {
+    /**
+     * @return the small value of a node with greater value than the current one
+     */
+    public RedBlackTreeNode<T> getNextNode() {
         if (rightChild != null) return rightChild.getMinimum();
         RedBlackTreeNode<T> cur = this;
         while ((cur.parent != null) && (cur.parent.leftChild != cur)) {
@@ -63,12 +67,11 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         return cur.parent;
     }
 
-
-    public RedBlackTreeNode getParent() {
+    public RedBlackTreeNode<T> getParent() {
         return this.parent;
     }
 
-    public void setParent(RedBlackTreeNode parent) {
+    public void setParent(RedBlackTreeNode<T> parent) {
         this.parent = parent;
     }
 
@@ -79,12 +82,12 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         return this.rightChild;
     }
 
-    public RedBlackTreeNode findLowerBound(T search) {
+    public RedBlackTreeNode<T> findLowerBound(T search) {
         // Like std::lower_bound, find first element >= search
         if (getValue().compareTo(search) < 0) {
             return (rightChild == null) ? null : rightChild.findLowerBound(search);
         } else {
-            RedBlackTreeNode other = (leftChild == null) ? null : leftChild.findLowerBound(search);
+            RedBlackTreeNode<T> other = (leftChild == null) ? null : leftChild.findLowerBound(search);
             return (other == null) ? this : other;
         }
     }

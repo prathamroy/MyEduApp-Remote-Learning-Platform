@@ -15,11 +15,11 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.List;
 
 public class Class {
-    String name;
-    Course course;
-    List<User> students;
-    List<User> tutors;
-    List<User> convenors;
+    private final String name;
+    private final Course course;
+    private final List<User> students;
+    private final List<User> tutors;
+    private final List<User> convenors;
 
     public Class(String name, Course course, List<User> students, List<User> tutors, List<User> convenors) {
         this.name = name;
@@ -29,6 +29,11 @@ public class Class {
         this.convenors = convenors;
     }
 
+    /**
+     * Retrive the Class object corresponding to the class name.
+     * @param className name of the class
+     * @return Class object corresponding the class name
+     */
     public static Class getClass(String className) {
         final Class[] rtn = {null};
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -57,7 +62,6 @@ public class Class {
                 }
             }
         });
-
         return rtn[0];
     }
 }
