@@ -6,7 +6,9 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 
+import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.login.exception.NullFirebaseException;
+import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 
 public class LoginSystem {
     // Instance of the central login system
@@ -130,7 +132,7 @@ public class LoginSystem {
      */
     public String getCurrentUser() {
         if (isLoggedIn() && auth.getCurrentUser() != null) {
-                return auth.getCurrentUser().getEmail();
+            return auth.getCurrentUser().getEmail();
         }
         else {
             return null;

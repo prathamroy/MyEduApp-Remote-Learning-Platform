@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
@@ -124,18 +125,8 @@ public class SearchCourseActivity extends AppCompatActivity {
                 courseCodeText.setText(courseCode);
                 courseNameText.setText(course.getName());
 
-                courseCodeText.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Course chosenCourse = adapter.getItem(position);
-                        Intent intent = new Intent(SearchCourseActivity.this, CourseDetailsActivity.class);
-                        intent.putExtra("chosen_course", chosenCourse);
-                        startActivity(intent);
-                    }
-                });
-
                 deleteButton.setOnClickListener(v -> {
-                    engine.delete(String.valueOf(course.getDiscipline()) + course.getCode());
+                    engine.delete(course.getDiscipline() + course.getCode());
                     searchResultsArray.remove(position);
                     notifyDataSetChanged();
                 });
@@ -143,6 +134,16 @@ public class SearchCourseActivity extends AppCompatActivity {
                 return convertView;
             }
         };
+
+        searchResults.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Course chosenCourse = adapter.getItem(position);
+                Intent intent = new Intent(SearchCourseActivity.this, CourseDetailsActivity.class);
+                intent.putExtra("chosen_course", chosenCourse);
+                startActivity(intent);
+            }
+        });
 
         searchResults.setAdapter(adapter);
 
