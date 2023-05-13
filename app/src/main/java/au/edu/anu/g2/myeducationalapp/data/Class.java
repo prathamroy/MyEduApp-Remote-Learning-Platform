@@ -47,7 +47,7 @@ public class Class {
                     if (document.exists()) {
                         rtn[0] = new Class(
                                 className,
-                                Course.getCourse(document.getReference().getId()),
+                                Course.getCourse(document.getReference().getId(), null),
                                 document.get("students", List.class),
                                 document.get("tutors", List.class),
                                 document.get("convenors", List.class)

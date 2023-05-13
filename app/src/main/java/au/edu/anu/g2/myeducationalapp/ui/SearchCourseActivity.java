@@ -46,7 +46,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
 
         for (String code : Course.getAllCourseCodes()) {
-            Course course = Course.getCourse(code);
+            Course course = Course.getCourse(code, null);
             engine.insert(course.getName());
         }
 

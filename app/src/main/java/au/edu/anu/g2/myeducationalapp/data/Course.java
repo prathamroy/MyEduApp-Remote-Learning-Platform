@@ -36,7 +36,7 @@ public class Course {
      * @param code course code
      * @return Course object corresponding to the course code
      */
-    public static Course getCourse(String code) {
+    public static Course getCourse(String code, Callback callback) {
         final Course[] rtn = {null};
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         DocumentReference docRef = db.collection("Courses").document(code);
@@ -52,11 +52,14 @@ public class Course {
                                 Objects.requireNonNull(document.getLong("code")).intValue(),
                                 Objects.requireNonNull(document.getLong("creditPoints")).intValue()
                         );
+                        callback.onSuccess(rtn[0]);
                     } else {
                         Log.d(TAG, "No such document");
+                        callback.onFailure(new RuntimeException("Document not found"));
                     }
                 } else {
                     Log.d(TAG, "get failed with ", task.getException());
+                    callback.onFailure(task.getException());
                 }
             }
         });
