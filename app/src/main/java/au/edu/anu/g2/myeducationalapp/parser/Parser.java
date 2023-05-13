@@ -1,11 +1,10 @@
 package au.edu.anu.g2.myeducationalapp.parser;
+
 import android.net.ParseException;
 import android.widget.MultiAutoCompleteTextView.Tokenizer;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import au.edu.anu.g2.myeducationalapp.ui.SearchUserActivity;
 
 public class Parser {
     private final Tokenizer tokenizer;
@@ -14,7 +13,25 @@ public class Parser {
         this.tokenizer = tokenizer;
     }
 
-    public class SearchTerm {
+    public static class SearchQuery {
+        private String searchTerm;
+        private String searchValue;
+
+        public SearchQuery(int searchTerm, String searchValue) {
+            this.searchTerm = String.valueOf(searchTerm);
+            this.searchValue = searchValue;
+        }
+
+        public String getSearchTerm() {
+            return searchTerm;
+        }
+
+        public String getSearchValue() {
+            return searchValue;
+        }
+    }
+
+    public static class SearchTerm {
         public static final int FIRST_NAME = 0;
         public static final int LAST_NAME = 1;
         public static final int COURSE_ENROLLED = 2;
@@ -23,7 +40,12 @@ public class Parser {
     private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|course_enrolled)='([a-zA-Z0-9 ]+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 
-    public static SearchUserActivity.SearchQuery parseSearchQuery(String queryString) throws ParseException {
+    public static boolean queryIsValid(String queryString) {
+        Matcher matcher = SEARCH_QUERY_PATTERN.matcher(queryString);
+        return matcher.matches();
+    }
+
+    public static SearchQuery parseSearchQuery(String queryString) throws ParseException {
         Matcher matcher = SEARCH_QUERY_PATTERN.matcher(queryString);
         if (!matcher.matches()) {
             throw new ParseException("Invalid search query: " + queryString);
@@ -46,6 +68,6 @@ public class Parser {
 
         String searchValue = matcher.group(2);
 
-        return new SearchUserActivity.SearchQuery(searchTerm, searchValue);
+        return new SearchQuery(searchTerm, searchValue);
     }
 }

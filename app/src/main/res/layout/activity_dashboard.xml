@@ -73,8 +73,8 @@
 
     <ImageButton
         android:id="@+id/p2p_button"
-        android:layout_width="123dp"
-        android:layout_height="118dp"
+        android:layout_width="@dimen/button_size"
+        android:layout_height="@dimen/button_size"
         android:contentDescription="@string/chat_with_peers"
         android:scaleType="centerCrop"
         android:backgroundTint="?attr/backgroundColor"
@@ -91,7 +91,7 @@
         android:layout_height="wrap_content"
         android:text="@string/chat_with_peers"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="18sp"
+        android:textSize="@dimen/button_text_size"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="@id/p2p_button"
         app:layout_constraintEnd_toEndOf="@id/p2p_button"
@@ -99,8 +99,8 @@
 
     <ImageButton
         android:id="@+id/search_button"
-        android:layout_width="123dp"
-        android:layout_height="118dp"
+        android:layout_width="@dimen/button_size"
+        android:layout_height="@dimen/button_size"
         android:contentDescription="@string/search"
         android:scaleType="centerCrop"
         android:backgroundTint="?attr/backgroundColor"
@@ -118,7 +118,7 @@
         android:layout_height="wrap_content"
         android:text="@string/search"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="18sp"
+        android:textSize="@dimen/button_text_size"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="@id/search_button"
         app:layout_constraintEnd_toEndOf="@id/search_button"
@@ -126,8 +126,8 @@
 
     <ImageButton
         android:id="@+id/course_button"
-        android:layout_width="123dp"
-        android:layout_height="118dp"
+        android:layout_width="@dimen/button_size"
+        android:layout_height="@dimen/button_size"
         android:layout_marginTop="24dp"
         android:backgroundTint="?attr/backgroundColor"
         android:contentDescription="@string/course_info"
@@ -144,7 +144,7 @@
         android:layout_height="wrap_content"
         android:text="@string/course_info"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="18sp"
+        android:textSize="@dimen/button_text_size"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="@id/course_button"
         app:layout_constraintEnd_toEndOf="@id/course_button"
@@ -156,7 +156,7 @@
         android:layout_height="wrap_content"
         android:text="@string/your_profile"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="18sp"
+        android:textSize="@dimen/button_text_size"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="@id/student_button"
         app:layout_constraintEnd_toEndOf="@id/student_button"
@@ -164,8 +164,8 @@
 
     <ImageButton
         android:id="@+id/student_button"
-        android:layout_width="123dp"
-        android:layout_height="118dp"
+        android:layout_width="@dimen/button_size"
+        android:layout_height="@dimen/button_size"
         android:backgroundTint="?attr/backgroundColor"
         android:contentDescription="@string/your_profile"
         android:scaleType="centerCrop"

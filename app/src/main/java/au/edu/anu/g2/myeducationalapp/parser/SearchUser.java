@@ -3,17 +3,18 @@ package au.edu.anu.g2.myeducationalapp.parser;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MyDataModel {
-    private static MyDataModel instance;
+public class SearchUser {
+    private static SearchUser instance;
     private final List<CourseParticipant> courseParticipants;
 
-    public MyDataModel() {
+    private SearchUser() {
+        // TODO: load user data from Firebase
         courseParticipants = new ArrayList<>();
     }
 
-    public static synchronized MyDataModel getInstance() {
+    public static synchronized SearchUser getInstance() {
         if (instance == null) {
-            instance = new MyDataModel();
+            instance = new SearchUser();
         }
         return instance;
     }

@@ -1,6 +1,8 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -14,38 +16,38 @@ import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.parser.CourseParticipant;
-import au.edu.anu.g2.myeducationalapp.parser.MyDataModel;
+import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 import au.edu.anu.g2.myeducationalapp.parser.Parser;
+import au.edu.anu.g2.myeducationalapp.parser.Parser.*;
 
 public class SearchUserActivity extends AppCompatActivity {
-    public static class SearchQuery {
-        private String searchTerm;
-        private String searchValue;
-
-        public SearchQuery(int searchTerm, String searchValue) {
-            this.searchTerm = String.valueOf(searchTerm);
-            this.searchValue = searchValue;
-        }
-
-        public String getSearchTerm() {
-            return searchTerm;
-        }
-
-        public String getSearchValue() {
-            return searchValue;
-        }
-    }
-    private MyDataModel dataModel;
+    private SearchUser dataModel;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_user);
         EditText searchInput = findViewById(R.id.search_input);
-        dataModel = new MyDataModel();
-        String queryString = "first_name='" + searchInput.getText().toString() + "'";
-        List<CourseParticipant> results = performSearch(queryString);
         ListView listView = findViewById(R.id.list_view);
+        dataModel = SearchUser.getInstance();
+        List<CourseParticipant> results = new ArrayList<>();
+
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String queryString = "first_name='" + searchInput.getText().toString() + "'";
+                if (Parser.queryIsValid(queryString)) {
+//                    results[0] = performSearch(queryString);
+                }
+            }
+        });
+
         ArrayAdapter<CourseParticipant> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results);
         listView.setAdapter(adapter);
     }
@@ -92,7 +94,7 @@ public class SearchUserActivity extends AppCompatActivity {
         };
 
         Parser parser = new Parser(tokenizer);
-        SearchQuery query = parser.parseSearchQuery(queryString);
+        SearchQuery query = Parser.parseSearchQuery(queryString);
         if (query.getSearchTerm().equals("first_name")) {
             results = dataModel.searchByFirstName(query.getSearchValue());
         } else if (query.getSearchTerm().equals("last_name")) {

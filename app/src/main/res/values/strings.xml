@@ -39,4 +39,11 @@
     <string name="unblock_the_user">Unblock the user</string>
     <string name="unable_to_send">Unable to send the message! Retry!</string>
     <string name="email_not_null_or_invalid">"Please ensure that email is not null and valid (must be a Gmail or ANU address)"</string>
+    <string name="search_user_description">Find students and staff members by names or roles.</string>
+    <string name="search_course_description">Find courses by the course code, name or category.</string>
+    <string name="your_profile_subtitle">Check your personal information on record and program enrolment details here.</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="role">Role</string>
+    <string name="program_enrolment">Program Enrolment</string>
 </resources>
