@@ -29,6 +29,7 @@ public class SearchCourseActivity extends AppCompatActivity {
     private ListView searchResults;
     private ArrayList<String> searchResultsArray;
     private ArrayAdapter<String> adapter;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

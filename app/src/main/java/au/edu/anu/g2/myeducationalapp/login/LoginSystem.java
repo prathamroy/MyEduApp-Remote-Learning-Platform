@@ -6,6 +6,8 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 
+import au.edu.anu.g2.myeducationalapp.login.exception.NullFirebaseException;
+
 public class LoginSystem {
     // Instance of the central login system
     private static LoginSystem loginSystem;
@@ -31,7 +33,7 @@ public class LoginSystem {
     private LoginSystem(FirebaseAuth auth, @NonNull Context context) {
         LoginSystem.auth = auth;
 
-        // loads the saved login session, if any
+        // Loads the saved login session, if any
         SharedPreferences prefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
         String email = null, password = null, user = null, userID = null;
@@ -41,16 +43,21 @@ public class LoginSystem {
             userID = prefs.getString("userID", null);
         }
 
-        // If FirebaseAuth has the logged in session, update the state
-        if (auth != null) {
-            if (auth.getCurrentUser() != null) {
-                loginState = new LoggedInState(context);
-            } else {
-                loginState = new LoggedOutState(context);
+        // Load the Firebase API
+        try {
+            if (auth != null) {
+                if (auth.getCurrentUser() != null) {
+                    loginState = new LoggedInState(context);
+                }
+                else {
+                    loginState = new LoggedOutState(context);
+                }
             }
-        }
-        else {
-            throw new RuntimeException("LoginSystem: Firebase API is null");
+            else {
+                throw new NullFirebaseException();
+            }
+        } catch (NullFirebaseException e) {
+            e.printStackTrace();
         }
 
         // If FirebaseAuth does not have a current user but there is a saved session, log in

@@ -15,7 +15,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-public class FirebaseController  {
+public class FirebaseController {
     private List<Chat> chats = new ArrayList<>();
     private CustomChatAdapter chatAdapter;
     private RecyclerView recyclerView;

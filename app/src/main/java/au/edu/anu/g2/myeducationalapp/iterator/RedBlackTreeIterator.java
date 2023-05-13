@@ -16,6 +16,7 @@ public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T
     /**
      * @return whether a successor exists
      */
+    @Override
     public boolean hasNext() {
         if (node == null || node == end) return false;
         if (!checkedForNext) {
@@ -29,6 +30,7 @@ public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T
     /**
      * @return the current element
      */
+    @Override
     public T next() {
         assert (node != null);
         hasNext();

@@ -4,7 +4,7 @@ import au.edu.anu.g2.myeducationalapp.tree.RedBlackTree;
 import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 
-public class TreeSearchEngine {
+public class TreeSearchEngine implements SearchEngine {
     // Singleton instance of the search engine
     private static TreeSearchEngine instance;
     // Red-black tree containing the data
@@ -45,7 +45,9 @@ public class TreeSearchEngine {
      * @param name target String
      * @return the red-black tree iterator
      */
+    @Override
     public RedBlackTreeIterator<String> search(String name) {
+        name = name.toUpperCase();
         RedBlackTreeNode<String> lo = tree.find(name);
         RedBlackTreeNode<String> hi = tree.find(name + "z");
         return new RedBlackTreeIterator<>(lo, hi);

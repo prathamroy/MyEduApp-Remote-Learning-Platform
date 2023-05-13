@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Adapter;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -253,7 +254,7 @@ public class ConversationActivity extends AppCompatActivity {
      * Given an email address of the recipient, retrieve their corresponding ID on Firebase.
      * This helps with initialising message listeners for real-time updates of the conversation.
      */
-    void getReceiverId() {
+    private void getReceiverId() {
         db.collection("RegisteredUsers")
                 .whereEqualTo("email", receivingUser)
                 .get()
@@ -269,7 +270,7 @@ public class ConversationActivity extends AppCompatActivity {
     /**
      * Send the message and clear the input text box.
      */
-    void sendChat() {
+    private void sendChat() {
         sender.sendingMessage(sentMessage.getText().toString());
         sentMessage.setText(null);
     }
