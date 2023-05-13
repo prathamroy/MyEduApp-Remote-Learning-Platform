@@ -49,6 +49,7 @@
     <string name="course_subtitle">Check out the enrolled courses in which you have enrolled.</string>
     <string name="email_address">Email address</string>
     <string name="phone_number">Phone number</string>
+    <string name="find_user">Find user</string>
     <string-array name="search_user_type">
         <item>First name</item>
         <item>Last name</item>
