@@ -5,7 +5,7 @@
 
 ## Meeting Minutes
 
-## Major Issues in the Code Integration
+### Major Issues in the Code Integration
 
 Though we have all of our code combined in the `SearchIntegration` branch,
 a few aspects of our work didn't seem to integrate well with these issues:
@@ -21,13 +21,13 @@ a few aspects of our work didn't seem to integrate well with these issues:
 - The top priority prior to this meeting is to get Firebase working well with
   all parts of the app project.
 
-## Response for Better Integration
+#### Response for Better Integration
 
 A review of all packages and classes in the projects helped with better
 integration while having all these methods visualised for the user interface
 frontend facilitates finalisation of the final product.
 
-## Refactoring of Code
+#### Refactoring of Code
 
 - Some names in Java classes and XML files are refactored to follow
   the conventions:
@@ -41,10 +41,26 @@ frontend facilitates finalisation of the final product.
 - Javadocs comments as well as the `Node` and `Tree` interfaces to better
   organise the hierarchy for the red-black tree package.
 
-## Features
+### Features
 
 - UI frontend for search functionality finalised.
 - Delete button in "Search for Courses" (red-black tree deletion) is now
   designed to be shown for the administrator, currently _admin@gmail.com_.
   It's like providing the administrator but not ordinary users a way to remove
   accounts during system maintenance.
+
+## Features implemented so far
+
+Feature           | Difficulty | Description                                      | Main contributor(s)
+------------------|------------|--------------------------------------------------|--------------------
+Basic feature 1   | Easy       | Log in                                           | Divyam, Alvin
+Basic feature 2   | Easy       | 2500 valid data instances                        | Frank
+Basic feature 3   | Medium     | Load and visualise data                          | Everyone
+Basic feature 4   | Medium     | Search for information with tokeniser and parser | Pratham
+[UI-Layout]       | Easy       | portrait and landscape layout variants           | Alvin
+[UI-Test]         | Hard       | Espresso integration tests                       | Alvin
+[Data-Deletion]   | Hard       | Red-black tree                                   | Cormac
+[P2P-DM]          | Hard       | message each other directly in private           | Divyam
+[P2P-Block]       | Medium     | Block others from messaging the user             | Divyam
+[FB-Auth]         | Easy       | Firebase for user authentication                 | Divyam
+[FB-Persist]      | Medium     | Data persistence with Firebase                   | Frank
