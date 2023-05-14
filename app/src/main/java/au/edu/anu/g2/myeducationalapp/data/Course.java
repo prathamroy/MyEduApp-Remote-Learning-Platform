@@ -2,6 +2,7 @@ package au.edu.anu.g2.myeducationalapp.data;
 
 import static android.content.ContentValues.TAG;
 
+import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -14,8 +15,16 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
@@ -24,6 +33,8 @@ public class Course implements Comparable<Course>, Serializable {
     private final Discipline discipline;
     private final String code;
     private final int creditPoints;
+    private  List<User> students;
+    private  List<User> staffs;
 
     public Course(String name, String discipline, String code, int creditPoints) {
         this.name = name;
@@ -34,91 +45,55 @@ public class Course implements Comparable<Course>, Serializable {
 
     /**
      * Given a course code, return the Course object with corresponding name and discipline data.
-     * @param code course code
+     * @param courseCode course code
      * @return Course object corresponding to the course code
      */
-    public static Course getCourse(String code, Callback callback) {
-        final Course[] rtn = {null};
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        DocumentReference docRef = db.collection("Courses").document(code);
-        docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                if (task.isSuccessful()) {
-                    DocumentSnapshot document = task.getResult();
-                    if (document.exists()) {
-                        rtn[0] = new Course(
-                                document.getString("name"),
-                                document.getString("discipline"),
-                                document.getString("code"),
-                                Objects.requireNonNull(document.getLong("creditPoints")).intValue()
-                        );
-                        callback.onSuccess(rtn[0]);
-                    } else {
-                        Log.d(TAG, "No such document");
-                        callback.onFailure(new RuntimeException("Document not found"));
-                    }
-                } else {
-                    Log.d(TAG, "get failed with ", task.getException());
-                    callback.onFailure(task.getException());
-                }
+    public static Course getCourse(String courseCode, Context context) throws IOException, JSONException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(context.openFileInput("courseData.json")));
+        String line;
+        StringBuilder stringBuilder = new StringBuilder();
+        while ((line = reader.readLine()) != null) {
+            stringBuilder.append(line);
+        }
+        reader.close();
+        String jsonString = stringBuilder.toString();
+        JSONArray jsonArray = new JSONArray(jsonString);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject course = jsonArray.getJSONObject(i);
+            if (course.getString("code").equals(courseCode)) {
+                return new Course(
+                        course.getString("title"),
+                        courseCode.substring(0, 4),
+                        courseCode.substring(4),
+                        6
+                );
             }
-        });
-        return rtn[0];
+        }
+        return null;
     }
 
     /**
      * Retrieve a list of all course codes recorded in the database.
      * @return a list of all course codes
      */
-    public static List<String> getAllCourseCodes() {
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        List<String> rtn = new ArrayList<>();
-        db.collection("Courses")
-                .get()
-                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if (task.isSuccessful()) {
-                            for (QueryDocumentSnapshot document : task.getResult()) {
-                                rtn.add(document.getId());
-                            }
-                        } else {
-                            Log.d(TAG, "Error getting documents: ", task.getException());
-                        }
-                    }
-                });
+    public static List<String> getAllCourseCodes(Context context) throws IOException, JSONException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(context.openFileInput("courseData.json")));
+        String line;
+        StringBuilder stringBuilder = new StringBuilder();
+        while ((line = reader.readLine()) != null) {
+            stringBuilder.append(line);
+        }
+        reader.close();
+        String jsonString = stringBuilder.toString();
+        JSONArray jsonArray = new JSONArray(jsonString);
+        LinkedList<String> rtn = new LinkedList<>();
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject course = jsonArray.getJSONObject(i);
+            rtn.add(course.getString("code"));
+        }
         return rtn;
     }
 
-    /**
-     * Retrieve a list of all courses (as Course instances) recorded in the database.
-     * @return a list of Course objects
-     */
-    public static List<Course> getAllCourses() {
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        List<Course> rtn = new ArrayList<>();
-        db.collection("Courses")
-                .get()
-                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if (task.isSuccessful()) {
-                            for (QueryDocumentSnapshot document : task.getResult()) {
-                                rtn.add(new Course(
-                                        document.getString("name"),
-                                        document.getString("discipline"),
-                                        document.getString("code"),
-                                        Objects.requireNonNull(document.getLong("creditPoints")).intValue()
-                                ));
-                            }
-                        } else {
-                            Log.d(TAG, "Error getting documents: ", task.getException());
-                        }
-                    }
-                });
-        return rtn;
-    }
 
     public String getName() {
         return name;

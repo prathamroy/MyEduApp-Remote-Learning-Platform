@@ -11,6 +11,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import com.google.firebase.auth.FirebaseAuth;
+
+import au.edu.anu.g2.myeducationalapp.data.DataManager;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.ui.DashboardActivity;
 import au.edu.anu.g2.myeducationalapp.ui.LoginActivity;
@@ -30,6 +32,8 @@ public class MainActivity extends AppCompatActivity {
             throw new RuntimeException(e);
         }
         setContentView(R.layout.activity_main);
+        // Initialize the data manager
+        DataManager.getDataManager(getApplicationContext());
 
         /* loading screen starts */
         welcome = findViewById(R.id.welcome);

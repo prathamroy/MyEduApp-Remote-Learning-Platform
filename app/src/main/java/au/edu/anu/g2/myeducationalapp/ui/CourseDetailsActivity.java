@@ -15,13 +15,13 @@ public class CourseDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_course_details);
 
-        Course course = getIntent().getSerializableExtra("chosen_course", Course.class);
-        TextView courseCode = findViewById(R.id.course_code);
-        TextView courseName = findViewById(R.id.course_name);
-        TextView discipline = findViewById(R.id.discipline);
-
-        courseCode.setText(course.getCode());
-        courseName.setText(course.getName());
-        discipline.setText(String.valueOf(course.getDiscipline()));
+//        Course course = getIntent().getSerializableExtra("chosen_course", Course.class);
+//        TextView courseCode = findViewById(R.id.course_code);
+//        TextView courseName = findViewById(R.id.course_name);
+//        TextView discipline = findViewById(R.id.discipline);
+//
+//        courseCode.setText(course.getCode());
+//        courseName.setText(course.getName());
+//        discipline.setText(String.valueOf(course.getDiscipline()));
     }
 }
