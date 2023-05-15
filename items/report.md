@@ -1,4 +1,4 @@
-# [Team Name] Report
+# Group 2 Report
 
 ## Table of Contents
 
@@ -14,13 +14,13 @@
 10. [Team Meetings](#team-meetings)
 
 ## Team Members and Roles
-
 | UID | Name | Role |
 | :--- | :----: | ---: |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| u7447218 | Alvin Tang | [role] |
+| u7467739 | Divyam Pahuja | [role] |
+| u7416833 | Yiran Mao | [role] |
+| [uid] | Cormac Kikkert | [role] |
+| u7442650 | Pratham Roy | [role] |
 
 ## Summary of Individual Contributions
 
@@ -48,19 +48,19 @@
 *[Miscellaneous contributions. You are welcome to provide anything that you consider as a contribution to the project or team.]*
 
 ## Conflict Resolution Protocol
-
-*To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
+To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
 
 Initially, a meeting was held to discuss the project's scope, objectives, and deliverables. Each member expressed their preferences, and tasks were assigned accordingly. To ensure effective communication and coordination, weekly meetings were scheduled, but their frequency was conditional on the group's agreement. In the meantime, a group chat was established to keep everyone updated on ongoing progress and discussions.
 To address potential conflicts or disagreements within the group, an open communication policy was adopted. In case of conflicting opinions, discussions were encouraged to ensure a common understanding. If necessary, a standard voting process was implemented to resolve disagreements.
 The group established a conflict resolution protocol in various scenarios. If someone fell behind in their tasks, the group agreed to work together to support and help that individual, while being understanding and not taking over their responsibilities. Aggressive checkpoints were put in place to ensure timely progress, but the group also acknowledged the importance of prioritizing health, and if someone fell ill, they were encouraged to seek medical attention and receive necessary rest, with other members willing to fill in where needed.
 To work effectively in the same repository, the group followed a structured approach. Initially, we created a code base together to establish a common understanding. For the general and basic features, each member worked independently on their assigned tasks in separate branches, using a naming convention that included the task name. Once the task was completed, a merge request was created to combine the changes into the main code base.
-Overall, the group adopted a collaborative and understanding approach, emphasizing effective communication, flexibility, and teamwork to ensure the successful implementation of the MyEduApp.*
+Overall, the group adopted a collaborative and understanding approach, emphasizing effective communication, flexibility, and teamwork to ensure the successful implementation of the MyEduApp.
 
 
 ## Application Description
-
-*[What is your application, what does it do? Include photos or diagrams if necessary]*
+The MyEduApp is a mobile application designed to facilitate remote learning for students. In today's digital era, traditional learning methods are being augmented and transformed by technology, and our app aims to provide a comprehensive platform that encompasses various features to enhance the educational experience.
+This project serves as an opportunity to apply the concepts and skills learned throughout the software construction course. It involves the complete software development life cycle, from design and specification to documentation, implementation, and testing. By undertaking this project, practical experience is gained in developing a graphical user interface (GUI) application using Java and essential development tools such as Android Studio and Git. The application aims to offer a unique and innovative approach by incorporating our very own creative ideas and features.
+While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
 *Here is a pet specific application example*
 
@@ -183,8 +183,19 @@ Production Rules:
 *Please provide some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
 
 ## Implemented Features
-
-*[What features have you implemented?]*
+Feature           | Difficulty | Description                                      | Main contributor(s)
+------------------|------------|--------------------------------------------------|--------------------
+Basic feature 1   | Easy       | Log in                                           | Divyam, Alvin
+Basic feature 2   | Easy       | 2500 valid data instances                        | Frank
+Basic feature 3   | Medium     | Load and visualise data                          | Everyone
+Basic feature 4   | Medium     | Search for information with tokeniser and parser | Pratham
+[UI-Layout]       | Easy       | portrait and landscape layout variants           | Alvin
+[UI-Test]         | Hard       | Espresso integration tests                       | Alvin
+[Data-Deletion]   | Hard       | Red-black tree                                   | Cormac
+[P2P-DM]          | Hard       | message each other directly in private           | Divyam
+[P2P-Block]       | Medium     | Block others from messaging the user             | Divyam
+[FB-Auth]         | Easy       | Firebase for user authentication                 | Divyam
+[FB-Persist]      | Medium     | Data persistence with Firebase                   | Frank
 
 ### Basic App
 1. [Login]. Description of the feature and your implementation (easy)
