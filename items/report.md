@@ -189,10 +189,10 @@ Basic feature 1   | Easy       | Log in                                         
 Basic feature 2   | Easy       | 2500 valid data instances                        | Frank
 Basic feature 3   | Medium     | Load and visualise data                          | Everyone
 Basic feature 4   | Medium     | Search for information with tokeniser and parser | Pratham
-[UI-Layout]       | Easy       | portrait and landscape layout variants           | Alvin
+[UI-Layout]       | Easy       | Portrait and landscape layout variants           | Alvin
 [UI-Test]         | Hard       | Espresso integration tests                       | Alvin
 [Data-Deletion]   | Hard       | Red-black tree                                   | Cormac
-[P2P-DM]          | Hard       | message each other directly in private           | Divyam
+[P2P-DM]          | Hard       | Message each other directly in private           | Divyam
 [P2P-Block]       | Medium     | Block others from messaging the user             | Divyam
 [FB-Auth]         | Easy       | Firebase for user authentication                 | Divyam
 [FB-Persist]      | Medium     | Data persistence with Firebase                   | Frank
@@ -225,8 +225,8 @@ Feature Category: Firebase Integration <br>
 
 ## Team Meetings
 
-- *[Team Meeting 1](./meeting1.md)*
-- *[Team Meeting 2](./meeting2.md)*
-- *[Team Meeting 3](./meeting3.md)*
-- *[Team Meeting 4](./meeting4.md)*
-- *[Team Meeting 5](./meeting5.md)*
+- [Team Meeting 1](./meeting1.md)
+- [Team Meeting 2](./meeting2.md)
+- [Team Meeting 3](./meeting3.md)
+- [Team Meeting 4](./meeting4.md)
+- [Team Meeting 5](./meeting5.md)
