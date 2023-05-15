@@ -153,18 +153,11 @@ Production Rules:
 *[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
 
 ## Testing Summary
-
-*[What features have you tested? What is your testing coverage?]*
-
-*Here is an example:*
-
-- *Number of test cases: ...*
-
-- *Code coverage: ...*
-
-- *Types of tests created: ...*
-
-*Please provide some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
+The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
+For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilized in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
+The purpose of these unit tests is two-fold. Firstly, they aim to ensure that every method within each class functions as expected, verifying the correctness of the implementation. Secondly, they check if the states in the state design pattern integrate well with the LoginSystem class, validating the overall behavior and interaction of the components.
+The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
+In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
 ## Implemented Features
 Feature           | Difficulty | Description                                      | Main contributor(s)
