@@ -1,19 +1,5 @@
 # [Team Name] Report
 
-The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
-
-*Here are some tips to write a good report:*
-
-* *Try to summarise and list the `bullet points` of your project as many as possible rather than give long, tedious paragraphs that mix up everything together.*
-
-* *Try to create `diagrams` instead of text descriptions, which are more straightforward and explanatory.*
-
-* *Try to make your report `well structured`, which is easier for the reviewers to capture the necessary information.*
-
-*We give instructions enclosed in square brackets [...] and examples for each sections to demonstrate what are expected for your project report.*
-
-*Please remove the instructions or examples in `italic` in your final report.*
-
 ## Table of Contents
 
 1. [Team Members and Roles](#team-members-and-roles)
@@ -63,8 +49,13 @@ The following is a report template to help your team successfully provide all th
 
 ## Conflict Resolution Protocol
 
-*[Write a well defined protocol your team can use to handle conflicts. That is, if your group has problems, what is the procedure for reaching consensus or solving a problem?
-(If you choose to make this an external document, link to it here)]*
+*To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
+
+Initially, a meeting was held to discuss the project's scope, objectives, and deliverables. Each member expressed their preferences, and tasks were assigned accordingly. To ensure effective communication and coordination, weekly meetings were scheduled, but their frequency was conditional on the group's agreement. In the meantime, a group chat was established to keep everyone updated on ongoing progress and discussions.
+To address potential conflicts or disagreements within the group, an open communication policy was adopted. In case of conflicting opinions, discussions were encouraged to ensure a common understanding. If necessary, a standard voting process was implemented to resolve disagreements.
+The group established a conflict resolution protocol in various scenarios. If someone fell behind in their tasks, the group agreed to work together to support and help that individual, while being understanding and not taking over their responsibilities. Aggressive checkpoints were put in place to ensure timely progress, but the group also acknowledged the importance of prioritizing health, and if someone fell ill, they were encouraged to seek medical attention and receive necessary rest, with other members willing to fill in where needed.
+To work effectively in the same repository, the group followed a structured approach. Initially, we created a code base together to establish a common understanding. For the general and basic features, each member worked independently on their assigned tasks in separate branches, using a naming convention that included the task name. Once the task was completed, a merge request was created to combine the changes into the main code base.
+Overall, the group adopted a collaborative and understanding approach, emphasizing effective communication, flexibility, and teamwork to ensure the successful implementation of the MyEduApp.*
 
 
 ## Application Description
@@ -223,12 +214,8 @@ Feature Category: Firebase Integration <br>
 
 ## Team Meetings
 
-*Here is an example (you could start numbering your meetings from 1):*
-
 - *[Team Meeting 1](./meeting1.md)*
-- ...
-
-* Link to the minutes of your meetings as above. There must be at least 4 team meetings. 
-Note that you must commit your minute meetings shortly after your meeting has taken place (e.g., within 24h), otherwise your meeting minute will not be accepted.
-Your meetings (and each member's commits) should also have a reasonable date span across Week 6 to 11.*
- 
+- *[Team Meeting 2](./meeting2.md)*
+- *[Team Meeting 3](./meeting3.md)*
+- *[Team Meeting 4](./meeting4.md)*
+- *[Team Meeting 5](./meeting5.md)*
