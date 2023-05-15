@@ -16,11 +16,11 @@
 ## Team Members and Roles
 | UID | Name | Role |
 | :--- | :----: | ---: |
-| u7447218 | Alvin Tang | [role] |
-| u7467739 | Divyam Pahuja | [role] |
-| u7416833 | Yiran Mao | [role] |
-| [uid] | Cormac Kikkert | [role] |
-| u7442650 | Pratham Roy | [role] |
+| u7447218 | Alvin Tang | Login, UI Design and Testing |
+| u7467739 | Divyam Pahuja | Login, Peer to Peer Messaging, Firebase |
+| u7416833 | Yiran Mao | Firebase |
+| [uid] | Cormac Kikkert | Search, Red-black tree data structure |
+| u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
 
