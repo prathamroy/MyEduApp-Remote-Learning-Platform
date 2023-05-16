@@ -69,7 +69,7 @@ The login page where users can sign up with their names and phone number, or log
 After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
 ![Dashboard](./images/Dashboard.jpeg) <br>
 
-By clicking on the *Search* icon, we come across the search functionality which implements a search for users and a search for courses.
+By clicking on the **Search** icon, we come across the search functionality which implements a search for users and a search for courses.
 ![Search](./images/Search.jpeg) <br>
 
 The search for courses functionality is integrated with more than 3000 data instances and the search for users method is ported to the Firebase RegisteredUsers collection.
@@ -83,15 +83,18 @@ A user can view the details of the courses from the local JSON database and enro
 Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
 ![User details](./images/User details.jpeg) <br>
 
-By clicking on the *Your Profile* icon, a user can view their own personal information with the courses in which they have enrolled.
+By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
 ![Your profile](./images/Your profile.jpeg) <br>
 
-By clicking on the *Course Info* icon, a user can view the courses in which they have enrolled.
+By clicking on the **Course Info** icon, a user can view the courses in which they have enrolled.
 ![Course info](./images/Course info.jpeg) <br>
 
-By clicking on the *Chat with Peers* icon, a user can access the functionality of directly messaging with staff members and their peers.
+By clicking on the **Chat with Peers** icon, a user can access the functionality of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
 ![Messaging](./images/Messaging.jpeg) <br>
+
+The app also supports the landscape layout variant for the UI.
+![Search horizontal](./images/Search horizontal.jpeg) <br>
 
 ## Application UML
 
