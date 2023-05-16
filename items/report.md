@@ -160,45 +160,19 @@ The LoginSystemTest class specifically includes both valid and invalid cases for
 In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
 ## Implemented Features
-Feature           | Difficulty | Description                                      | Main contributor(s)
-------------------|------------|--------------------------------------------------|--------------------
-Basic feature 1   | Easy       | Log in                                           | Divyam, Alvin
-Basic feature 2   | Easy       | 2500 valid data instances                        | Frank
-Basic feature 3   | Medium     | Load and visualise data                          | Everyone
-Basic feature 4   | Medium     | Search for information with tokeniser and parser | Pratham
-[UI-Layout]       | Easy       | Portrait and landscape layout variants           | Alvin
-[UI-Test]         | Hard       | Espresso integration tests                       | Alvin
-[Data-Deletion]   | Hard       | Red-black tree                                   | Cormac
-[P2P-DM]          | Hard       | Message each other directly in private           | Divyam
-[P2P-Block]       | Medium     | Block others from messaging the user             | Divyam
-[FB-Auth]         | Easy       | Firebase for user authentication                 | Divyam
-[FB-Persist]      | Medium     | Data persistence with Firebase                   | Frank
-
-### Basic App
-1. [Login]. Description of the feature and your implementation (easy)
-    * Class X, methods Z, Y, Lines of code: 10-100
-    * Additional description: ...
-      <br>
-2. [Data Visualization]. Description  ... ...
-<br><br>
-
-### General Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature and your implementation (easy)
-   * Class X, methods Z, Y, Lines of code: 10-100
-   * Class Y, methods K, L, M, Lines of code: 35-150
-   * Additional description: ...
-<br>
-2. [Privacy-Block]. Description ... ... (medium)
-    * ... ...
-<br>
-
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature and your implementation (easy)
-   * Class A: methods A, B, C, lines of code: whole file
-   * …
-
-*List all features you have completed in their separate categories with their difficulty classification. If they are features that are suggested and approved, please state this somewhere as well.*
+Feature                             | Difficulty | Description                                                        | Main contributor(s)
+------------------------------------|------------|--------------------------------------------------------------------|--------------------
+Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                           | Divyam, Alvin
+Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream | Frank
+Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                            | Everyone
+Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                   | Pratham
+General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes                             | Alvin
+General feature 2 [UI-Test]         | Hard       | Espresso integration tests ofr UI                                  | Alvin
+General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
+General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
+General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
+General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                     | Divyam
+General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                     | Frank
 
 ## Conclusion
 The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
