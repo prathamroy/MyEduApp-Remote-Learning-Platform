@@ -63,12 +63,35 @@ This project serves as an opportunity to apply the concepts and skills learned t
 While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
 The login page where users can sign up with their names and phone number, or login, incase they already have an account.
-![Login](./images/Login.jpeg) ![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
+![Login](./images/Login.jpeg) <br>
+![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
 
 After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
 ![Dashboard](./images/Dashboard.jpeg) <br>
 
+By clicking on the *Search* icon, we come across the search functionality which implements a search for users and a search for courses.
+![Search](./images/Search.jpeg) <br>
 
+The search for courses functionality is integrated with more than 3000 data instances and the search for users method is ported to the Firebase RegisteredUsers collection.
+![Search courses](./images/Search courses.jpeg) <br>
+![Search Users](./images/Search Users.jpeg) <br>
+
+A user can view the details of the courses from the local JSON database and enrol in the course for themselves. Additionaly, once enrolled, the user is also able to withdraw from the course for themselves.
+![Course details](./images/Course details.jpeg) <br>
+![Course withdrawal](./images/Course withdrawal.jpeg) <br>
+
+Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
+![User details](./images/User details.jpeg) <br>
+
+By clicking on the *Your Profile* icon, a user can view their own personal information with the courses in which they have enrolled.
+![Your profile](./images/Your profile.jpeg) <br>
+
+By clicking on the *Course Info* icon, a user can view the courses in which they have enrolled.
+![Course info](./images/Course info.jpeg) <br>
+
+By clicking on the *Chat with Peers* icon, a user can access the functionality of directly messaging with staff members and their peers.
+The search for user function is also available for this feature.
+![Messaging](./images/Messaging.jpeg) <br>
 
 ## Application UML
 
