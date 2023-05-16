@@ -33,9 +33,9 @@ public class CourseActivity extends AppCompatActivity {
         setContentView(R.layout.activity_course);
 
         ListView enrolledCourses = findViewById(R.id.enrolled_courses);
-        final List<String>[] enrolledCoursesList = new List[]{new ArrayList<>()};
+        final List<Course>[] enrolledCoursesList = new List[]{new ArrayList<>()};
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]);
+        ArrayAdapter<Course> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]);
         enrolledCourses.setAdapter(adapter);
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -48,14 +48,28 @@ public class CourseActivity extends AppCompatActivity {
                             List<String> courses = (List<String>) d.get("enrolledCourses");
                             if (courses != null) {
                                 Collections.sort(courses);
-                                if (courses.isEmpty()) {
-                                    enrolledCoursesList[0].add("No active enrolments");
-                                }
-                                else {
-                                    enrolledCoursesList[0].addAll(courses);
+                                if (!courses.isEmpty()) {
+                                    for (String c : courses) {
+                                        db.collection("Courses").document(c).get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+                                            @Override
+                                            public synchronized void onSuccess(DocumentSnapshot documentSnapshot) {
+                                                String name = documentSnapshot.getString("name");
+                                                String discipline = documentSnapshot.getString("discipline");
+                                                Long creditPoints = documentSnapshot.getLong("creditPoints");
+                                                int creditPointsValue = -1;
+                                                if (creditPoints != null) {
+                                                    creditPointsValue = creditPoints.intValue();
+                                                }
+                                                String code = documentSnapshot.getString("code");
+                                                Course course = new Course(name, discipline, code, null, creditPointsValue,
+                                                        null, null, null);
+                                                enrolledCoursesList[0].add(course);
+                                                adapter.notifyDataSetChanged();
+                                            }
+                                        });
+                                    }
                                 }
                             }
-                            adapter.notifyDataSetChanged();
                             break;
                         }
                     }
