@@ -1,8 +1,13 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -35,7 +40,32 @@ public class CourseActivity extends AppCompatActivity {
         ListView enrolledCourses = findViewById(R.id.enrolled_courses);
         final List<Course>[] enrolledCoursesList = new List[]{new ArrayList<>()};
 
-        ArrayAdapter<Course> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]);
+        ArrayAdapter<Course> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                if (convertView == null) {
+                    convertView = LayoutInflater.from(getContext())
+                            .inflate(R.layout.list_item_course_info, parent, false);
+                }
+
+                TextView courseCode = convertView.findViewById(R.id.course_info_code);
+                TextView courseName = convertView.findViewById(R.id.course_info_name);
+                TextView courseCredit = convertView.findViewById(R.id.course_info_credit);
+
+                Course course = getItem(position);
+                String courseCodeString = "Course code: " + course.getFullCode();
+                String courseNameString = "Course name: " + course.getName();
+                String courseCreditString = "Course credit: " + course.getCreditPoints();
+
+                courseCode.setText(courseCodeString);
+                courseName.setText(courseNameString);
+                courseCredit.setText(courseCreditString);
+
+                return convertView;
+            }
+        };
+
         enrolledCourses.setAdapter(adapter);
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
