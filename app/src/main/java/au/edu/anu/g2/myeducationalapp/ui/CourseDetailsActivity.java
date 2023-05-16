@@ -9,6 +9,7 @@ import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.data.Course;
 
 public class CourseDetailsActivity extends AppCompatActivity {
+    private TextView courseCode, courseName, discipline, creditPoints, term, offeredBy, convener, url;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,12 +17,30 @@ public class CourseDetailsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_course_details);
 
         Course course = getIntent().getSerializableExtra("chosen_course", Course.class);
-        TextView courseCode = findViewById(R.id.course_code);
-        TextView courseName = findViewById(R.id.course_name);
-        TextView discipline = findViewById(R.id.discipline);
+        courseCode = findViewById(R.id.course_code);
+        courseName = findViewById(R.id.course_name);
+        discipline = findViewById(R.id.discipline);
+        creditPoints = findViewById(R.id.credit_points);
+        term = findViewById(R.id.term);
+        offeredBy = findViewById(R.id.offered_by);
+        convener = findViewById(R.id.convener);
+        url = findViewById(R.id.url);
 
-        courseCode.setText(course.getCode());
-        courseName.setText(course.getName());
-        discipline.setText(String.valueOf(course.getDiscipline()));
+        setInfo(courseCode, course.getCode());
+        setInfo(courseName, course.getName());
+        setInfo(discipline, String.valueOf(course.getDiscipline()));
+        setInfo(creditPoints, String.valueOf(course.getCreditPoints()));
+        setInfo(term, course.getTerm());
+        setInfo(offeredBy, course.getCollege());
+        setInfo(convener, course.getCourseConvener());
+        setInfo(url, course.getUrl());
+    }
+
+    private void setInfo(TextView view, String item) {
+        try {
+            view.setText(item);
+        } catch (Exception e) {
+            view.setText("");
+        }
     }
 }

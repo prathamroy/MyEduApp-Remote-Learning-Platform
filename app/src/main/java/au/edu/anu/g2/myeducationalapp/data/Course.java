@@ -61,8 +61,8 @@ public class Course implements Comparable<Course>, Serializable {
                         course.getString("offered by"),
                         Integer.parseInt(course.getString("units")),
                         course.getString("terms offered"),
-                        course.getString("convener"),
-                        course.getString("url")
+                        course.getString("url"),
+                        course.getString("convener")
                 );
             }
         }
@@ -110,6 +110,22 @@ public class Course implements Comparable<Course>, Serializable {
 
     public String getFullCode() {
         return getDiscipline() + getCode();
+    }
+
+    public String getCollege() {
+        return college;
+    }
+
+    public String getCourseConvener() {
+        return courseConvener;
+    }
+
+    public String getTerm() {
+        return term;
+    }
+
+    public String getUrl() {
+        return url;
     }
 
     @Override
