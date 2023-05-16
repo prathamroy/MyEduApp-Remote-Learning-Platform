@@ -20,6 +20,7 @@ import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -72,6 +73,7 @@ public class StudentActivity extends AppCompatActivity {
                 for (DocumentSnapshot d : queryDocumentSnapshots) {
                     List<String> courses = (List<String>) d.get("enrolledCourses");
                     if (courses != null) {
+                        Collections.sort(courses);
                         if (courses.isEmpty()) {
                             finalCourses.add("No active enrolments");
                         }

@@ -3,11 +3,23 @@ package au.edu.anu.g2.myeducationalapp.ui;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
+import android.widget.ListView;
 import android.widget.TextView;
+
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.data.User;
+import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class UserDetailsActivity extends AppCompatActivity {
     @Override
@@ -19,10 +31,37 @@ public class UserDetailsActivity extends AppCompatActivity {
         TextView firstNameText = findViewById(R.id.student_first_name);
         TextView lastNameText = findViewById(R.id.student_last_name);
         TextView emailAddress = findViewById(R.id.student_email);
+        ListView enrolledPrograms = findViewById(R.id.user_details_enrolment_list);
         ImageButton msgButton = findViewById(R.id.p2p_user_button);
 
         firstNameText.setText(user.getFirstName());
         lastNameText.setText(user.getLastName());
         emailAddress.setText(user.getEmail());
+
+        final List<String> finalCourses = new ArrayList<>();
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalCourses);
+        enrolledPrograms.setAdapter(adapter);
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("RegisteredUsers").whereEqualTo("email", user.getEmail())
+                .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                        for (DocumentSnapshot d : queryDocumentSnapshots) {
+                            List<String> courses = (List<String>) d.get("enrolledCourses");
+                            if (courses != null) {
+                                Collections.sort(courses);
+                                if (courses.isEmpty()) {
+                                    finalCourses.add("No active enrolments");
+                                }
+                                else {
+                                    finalCourses.addAll(courses);
+                                }
+                            }
+                            adapter.notifyDataSetChanged();
+                            break;
+                        }
+                    }
+                });
     }
 }
