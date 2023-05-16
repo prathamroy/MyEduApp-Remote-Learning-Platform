@@ -62,37 +62,14 @@ The MyEduApp is a mobile application designed to facilitate remote learning for 
 This project serves as an opportunity to apply the concepts and skills learned throughout the software construction course. It involves the complete software development life cycle, from design and specification to documentation, implementation, and testing. By undertaking this project, practical experience is gained in developing a graphical user interface (GUI) application using Java and essential development tools such as Android Studio and Git. The application aims to offer a unique and innovative approach by incorporating our very own creative ideas and features.
 While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
-*Here is a pet specific application example*
+The login page where users can sign up with their names and phone number, or login, incase they already have an account.
+![Login](./images/Login.jpeg) <br>
+![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
 
-*PetBook is a social media application specifically targetting pet owners... it provides... certified practitioners, such as veterians are indicated by a label next to their profile...*
+After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
+![Dashboard](./images/Dashboard.jpeg) <br>
 
-**Application Use Cases and or Examples**
 
-*[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
-
-*Here is a pet training application example*
-
-*Molly wants to inquiry about her cat, McPurr's recent troublesome behaviour*
-1. *Molly notices that McPurr has been hostile since...*
-2. *She makes a post about... with the tag...*
-3. *Lachlan, a vet, writes a reply to Molly's post...*
-4. ...
-5. *Molly gives Lachlan's reply a 'tick' response*
-
-*Here is a map navigation application example*
-
-*Targets Users: Drivers*
-
-* *Users can use it to navigate in order to reach the destinations.*
-* *Users can learn the traffic conditions*
-* ...
-
-*Target Users: Those who want to find some good restaurants*
-
-* *Users can find nearby restaurants and the application can give recommendations*
-* ...
-
-*List all the use cases in text descriptions or create use case diagrams. Please refer to https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-use-case-diagram/ for use case diagram.*
 
 ## Application UML
 
