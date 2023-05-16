@@ -21,6 +21,5 @@ public class FirebaseTests {
     public void testGetAll() throws IOException, JSONException {
 //        assertFalse(Course.getAllCourseCodes().isEmpty());
 //        assertFalse(Course.getAllCourses().isEmpty());
-
     }
 }

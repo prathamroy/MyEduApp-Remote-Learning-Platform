@@ -55,7 +55,7 @@ public class SearchUser {
     public List<User> searchByLastName(String lastName) {
         List<User> results = new ArrayList<>();
         for (User participant : users) {
-            if (participant.getLastName().equalsIgnoreCase(lastName)) {
+            if (participant.getLastName().toLowerCase().startsWith(lastName.toLowerCase())) {
                 results.add(participant);
             }
         }
@@ -63,14 +63,14 @@ public class SearchUser {
     }
 
     /**
-     * Search for course participants by their last name.
-     * @param lastName last name of the person to be queried
+     * Search for course participants by their phone number.
+     * @param phoneNumber last name of the person to be queried
      * @return a list of people with matching last names
      */
-    public List<User> searchByPhoneNumber(String lastName) {
+    public List<User> searchByPhoneNumber(String phoneNumber) {
         List<User> results = new ArrayList<>();
         for (User participant : users) {
-            if (participant.getTel().equalsIgnoreCase(lastName)) {
+            if (participant.getTel().toLowerCase().startsWith(phoneNumber.toLowerCase())) {
                 results.add(participant);
             }
         }
@@ -78,14 +78,14 @@ public class SearchUser {
     }
 
     /**
-     * Search for course participants by their last name.
-     * @param lastName last name of the person to be queried
+     * Search for course participants by their email address.
+     * @param emailAddress last name of the person to be queried
      * @return a list of people with matching last names
      */
-    public List<User> searchByEmailAddress(String lastName) {
+    public List<User> searchByEmailAddress(String emailAddress) {
         List<User> results = new ArrayList<>();
         for (User participant : users) {
-            if (participant.getEmail().equalsIgnoreCase(lastName)) {
+            if (participant.getEmail().toLowerCase().startsWith(emailAddress.toLowerCase())) {
                 results.add(participant);
             }
         }
@@ -100,7 +100,7 @@ public class SearchUser {
 //    public List<User> searchByCourseEnrolled(String course) {
 //        List<User> results = new ArrayList<>();
 //        for (User participant : courseParticipants) {
-//            if (participant.getCourseEnrolled().equalsIgnoreCase(course)) {
+//            if (participant.getCourseEnrolled().toLowerCase().startsWith(getCourseEnrolled.toLowerCase())) {
 //                results.add(participant);
 //            }
 //        }

@@ -38,7 +38,7 @@ public class Parser {
         public static final int EMAIL_ADDRESS = 3;
     }
 
-    private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|phone_number|email_address)='([a-zA-Z0-9]+)'";
+    private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|phone_number|email_address)='([a-zA-Z0-9@.]+|\\d+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 
     public static boolean queryIsValid(String queryString) {
