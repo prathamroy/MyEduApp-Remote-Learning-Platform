@@ -1,6 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.os.Bundle;
+import android.widget.Adapter;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -8,11 +11,17 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
@@ -28,6 +37,7 @@ public class StudentActivity extends AppCompatActivity {
         TextView lastName = findViewById(R.id.student_last_name);
         TextView phoneNumber = findViewById(R.id.student_tel);
         TextView emailAddress = findViewById(R.id.student_email);
+        ListView programEnrolment = findViewById(R.id.enrolment_list);
 
         Query query = FirebaseFirestore.getInstance()
                 .collection("RegisteredUsers")
@@ -45,6 +55,30 @@ public class StudentActivity extends AppCompatActivity {
                         phoneNumber.setText(documents.getString("phoneNumber"));
                         emailAddress.setText(loginSystem.getCurrentUser());
                     }
+                }
+            }
+        });
+
+        final List<String> finalCourses = new ArrayList<>();
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalCourses);
+        programEnrolment.setAdapter(adapter);
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
+        db.collection("RegisteredUsers").whereEqualTo("email", currentUser)
+                .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+            @Override
+            public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                for (DocumentSnapshot d : queryDocumentSnapshots) {
+                    List<String> courses = (List<String>) d.get("enrolledCourses");
+                    if (courses.isEmpty()) {
+                        finalCourses.add("No active enrolments");
+                    }
+                    if (courses != null) {
+                        finalCourses.addAll(courses);
+                    }
+                    adapter.notifyDataSetChanged();
+                    break;
                 }
             }
         });
