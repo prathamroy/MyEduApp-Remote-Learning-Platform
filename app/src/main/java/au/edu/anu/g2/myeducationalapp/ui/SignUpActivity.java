@@ -19,6 +19,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import au.edu.anu.g2.myeducationalapp.R;
@@ -110,6 +111,7 @@ public class SignUpActivity extends AppCompatActivity {
                                 userData.put("firstName", firstName);
                                 userData.put("lastName", lastName);
                                 userData.put("phoneNumber", finalTel);
+                                userData.put("enrolledCourses", new ArrayList<>());
                                 db.collection("RegisteredUsers").add(userData)
                                         .addOnSuccessListener(documentReference -> {
                                             LoginSystem.getLoginSystem(getApplicationContext())

@@ -1,17 +1,21 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -19,6 +23,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.ktx.Firebase;
@@ -64,6 +69,69 @@ public class CourseActivity extends AppCompatActivity {
             }
         };
 
+        enrolledCourses.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                    Course course = adapter.getItem(position);
+                    AlertDialog.Builder builder = new AlertDialog.Builder(CourseActivity.this);
+                    View dialogueView = getLayoutInflater().inflate(R.layout.dialogue_withdrawal, null);
+                    TextView dialogueText = dialogueView.findViewById(R.id.withdraw_text);
+                    Button cancelButton = dialogueView.findViewById(R.id.cancel_button);
+                    Button withdrawButton = dialogueView.findViewById(R.id.withdraw_button);
+                    builder.setView(dialogueView);
+                    AlertDialog dialogue = builder.create();
+
+                    String newDialogueText = getString(R.string.are_you_sure) + "\n Course: " + course.getFullCode();
+                    dialogueText.setText(newDialogueText);
+
+                    cancelButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            dialogue.dismiss();
+                        }
+                    });
+
+                    withdrawButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            FirebaseFirestore db = FirebaseFirestore.getInstance();
+                            String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
+                            db.collection("RegisteredUsers").whereEqualTo("email", currentUser)
+                                            .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                                        @Override
+                                        public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                                            if (!queryDocumentSnapshots.isEmpty()) {
+                                                for (DocumentSnapshot ds : queryDocumentSnapshots.getDocuments()) {
+                                                    DocumentReference df = ds.getReference();
+                                                    df.update("enrolledCourses",
+                                                            FieldValue.arrayRemove(course.getFullCode())).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                                        @Override
+                                                        public void onComplete(@NonNull Task<Void> task) {
+                                                            if (task.isSuccessful()) {
+                                                                Toast.makeText(getApplicationContext(), "Successfully withdrawn from the course", Toast.LENGTH_SHORT).show();
+                                                                dialogue.dismiss();
+                                                                enrolledCoursesList[0].remove(position);
+                                                                adapter.notifyDataSetChanged();
+                                                            }
+                                                            else {
+                                                                Toast.makeText(getApplicationContext(), "Fail to withdraw", Toast.LENGTH_SHORT).show();
+                                                            }
+                                                        }
+                                                    });
+                                                }
+                                            }
+                                        }
+                                    });
+                        }
+                    });
+
+                    if (dialogue.getWindow() != null) {
+                        dialogue.getWindow().setBackgroundDrawable(new ColorDrawable(0));
+                    }
+                    dialogue.show();
+            }
+        });
+
         enrolledCourses.setAdapter(adapter);
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -102,5 +170,9 @@ public class CourseActivity extends AppCompatActivity {
                         }
                     }
                 });
+    }
+
+    private void withdrawFromCourse(String courseFullCode) {
+
     }
 }
