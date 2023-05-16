@@ -123,13 +123,5 @@ public class DashboardActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-        Button test = findViewById(R.id.test_button);
-        test.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(DashboardActivity.this, ClassTestActivity.class));
-            }
-        });
     }
 }

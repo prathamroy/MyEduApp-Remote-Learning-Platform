@@ -54,12 +54,10 @@ public class CourseActivity extends AppCompatActivity {
                 TextView courseCredit = convertView.findViewById(R.id.course_info_credit);
 
                 Course course = getItem(position);
-                String courseCodeString = "Course code: " + course.getFullCode();
-                String courseNameString = "Course name: " + course.getName();
                 String courseCreditString = "Course credit: " + course.getCreditPoints();
 
-                courseCode.setText(courseCodeString);
-                courseName.setText(courseNameString);
+                courseCode.setText(course.getFullCode());
+                courseName.setText(course.getName());
                 courseCredit.setText(courseCreditString);
 
                 return convertView;

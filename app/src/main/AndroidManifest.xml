@@ -10,10 +10,6 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyEducationalApp">
-        <activity android:name=".ui.ClassTestActivity"
-            android:exported="false">
-
-        </activity>
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize"
