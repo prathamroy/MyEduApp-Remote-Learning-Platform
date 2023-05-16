@@ -17,70 +17,115 @@
         app:cardCornerRadius="30dp"
         app:cardElevation="20dp">
 
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_gravity="center_horizontal"
-            android:padding="24dp"
-            android:backgroundTint="?attr/colorBackgroundFloating"
-            android:background="@drawable/custom_edittext">
+            android:layout_height="match_parent">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/sign_up"
-                android:textAlignment="center"
-                android:textColor="?attr/colorOnBackground"
-                android:textSize="@dimen/login_title_size"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:layout_gravity="center_horizontal"
+                android:padding="24dp"
+                android:backgroundTint="?attr/colorBackgroundFloating"
+                android:background="@drawable/custom_edittext">
 
-            <EditText
-                android:id="@+id/signup_email"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="40dp"
-                android:background="@drawable/custom_edittext"
-                android:drawablePadding="8dp"
-                android:inputType="textEmailAddress"
-                android:hint="@string/email"
-                android:padding="8dp"
-                android:autofillHints="emailAddress"
-                android:textColor="?attr/colorOnBackground" />
+                <TextView
+                    android:id="@+id/signup_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sign_up"
+                    android:textAlignment="center"
+                    android:textColor="?attr/colorOnBackground"
+                    android:textSize="@dimen/login_title_size"
+                    android:textStyle="bold" />
 
-            <EditText
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:id="@+id/signup_password"
-                android:background="@drawable/custom_edittext"
-                android:layout_marginTop="20dp"
-                android:padding="8dp"
-                android:inputType="textPassword"
-                android:hint="@string/password"
-                android:drawablePadding="8dp"
-                android:autofillHints="password"
-                android:textColor="?attr/colorOnBackground"/>
+                <EditText
+                    android:id="@+id/signup_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="40dp"
+                    android:background="@drawable/custom_edittext"
+                    android:drawablePadding="8dp"
+                    android:inputType="textEmailAddress"
+                    android:hint="@string/email"
+                    android:padding="8dp"
+                    android:autofillHints="emailAddress"
+                    android:textColor="?attr/colorOnBackground" />
 
-            <Button
-                android:id="@+id/signup_button"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="30dp"
-                android:backgroundTint="?attr/colorPrimary"
-                android:text="@string/sign_up"
-                android:textSize="@dimen/login_text_size_larger"
-                app:cornerRadius="20dp" />
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:id="@+id/signup_password"
+                    android:background="@drawable/custom_edittext"
+                    android:layout_marginTop="20dp"
+                    android:padding="8dp"
+                    android:inputType="textPassword"
+                    android:hint="@string/password"
+                    android:drawablePadding="8dp"
+                    android:autofillHints="password"
+                    android:textColor="?attr/colorOnBackground"/>
 
-            <TextView
-                android:id="@+id/login_redirect_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="10dp"
-                android:padding="8dp"
-                android:text="@string/have_an_account_already_login"
-                android:textColor="?attr/colorOnBackground"
-                android:textSize="@dimen/login_text_size_larger" />
-        </LinearLayout>
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:id="@+id/signup_first_name"
+                    android:background="@drawable/custom_edittext"
+                    android:layout_marginTop="20dp"
+                    android:padding="8dp"
+                    android:inputType="textPersonName"
+                    android:hint="@string/first_name"
+                    android:drawablePadding="8dp"
+                    android:autofillHints="name"
+                    android:textColor="?attr/colorOnBackground"/>
+
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:id="@+id/signup_last_name"
+                    android:background="@drawable/custom_edittext"
+                    android:layout_marginTop="20dp"
+                    android:padding="8dp"
+                    android:inputType="textPersonName"
+                    android:hint="@string/last_name"
+                    android:drawablePadding="8dp"
+                    android:autofillHints="name"
+                    android:textColor="?attr/colorOnBackground"/>
+
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:id="@+id/signup_tel"
+                    android:background="@drawable/custom_edittext"
+                    android:layout_marginTop="20dp"
+                    android:padding="8dp"
+                    android:inputType="phone"
+                    android:hint="@string/phone_number"
+                    android:drawablePadding="8dp"
+                    android:autofillHints="phone"
+                    android:textColor="?attr/colorOnBackground"/>
+
+                <Button
+                    android:id="@+id/signup_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="30dp"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:text="@string/sign_up"
+                    android:textSize="@dimen/login_text_size_larger"
+                    app:cornerRadius="20dp" />
+
+                <TextView
+                    android:id="@+id/login_redirect_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="10dp"
+                    android:padding="8dp"
+                    android:text="@string/have_an_account_already_login"
+                    android:textColor="?attr/colorOnBackground"
+                    android:textSize="@dimen/login_text_size_larger" />
+            </LinearLayout>
+        </ScrollView>
     </androidx.cardview.widget.CardView>
 </LinearLayout>
