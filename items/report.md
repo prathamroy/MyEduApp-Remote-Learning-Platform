@@ -19,7 +19,7 @@
 | u7447218 | Alvin Tang | Login, UI Design and Testing |
 | u7467739 | Divyam Pahuja | Login, Peer to Peer Messaging, Firebase |
 | u7416833 | Yiran Mao | Firebase |
-| [uid] | Cormac Kikkert | Search, Red-black tree data structure |
+| u6427001 | Cormac Kikkert | Search, Red-black tree data structure |
 | u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
@@ -167,7 +167,7 @@ Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid dat
 Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                            | Everyone
 Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                   | Pratham
 General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes                             | Alvin
-General feature 2 [UI-Test]         | Hard       | Espresso integration tests ofr UI                                  | Alvin
+General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                  | Alvin
 General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
 General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
 General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
