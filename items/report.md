@@ -161,6 +161,8 @@ The purpose of these unit tests is two-fold. Firstly, they aim to ensure that ev
 The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
 In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
+![Testing1](./images/Testing1.jpeg) <br>
+![Testing2](./images/Testing2.jpeg) <br>
 ## Implemented Features
 Feature                             | Difficulty | Description                                                        | Main contributor(s)
 ------------------------------------|------------|--------------------------------------------------------------------|--------------------
