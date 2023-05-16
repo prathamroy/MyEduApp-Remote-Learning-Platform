@@ -49,11 +49,6 @@ public class SearchUserActivity extends AppCompatActivity {
         final int[] searchOption = new int[1];
 
         List<User> userData = new ArrayList<>();
-//        userData.add(new User("Pratham", "Roy", "pratham.roy@anu.edu.au", "123456789"));
-//        userData.add(new User("Cormac", "Kikkert", "cormac.kikkert@anu.edu.au", "012345678"));
-//        userData.add(new User("Divyam", "Pahuja", "divyam.pahuja@anu.edu.au", "345678901"));
-//        userData.add(new User("Frank", "Mao", "frank.mao@anu.edu.au", "3456789012"));
-//        userData.add(new User("Alvin", "Tang", "alvin.tang@anu.edu.au", "4567890123"));
 
         Spinner dropdownMenu = findViewById(R.id.search_user_type);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
@@ -137,6 +132,7 @@ public class SearchUserActivity extends AppCompatActivity {
                 String queryString;
 
                 if (s.toString().trim().isEmpty()) {
+                    listAdapter.clear();
                     listAdapter.addAll(userData);
                 }
 

@@ -71,11 +71,13 @@ public class StudentActivity extends AppCompatActivity {
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 for (DocumentSnapshot d : queryDocumentSnapshots) {
                     List<String> courses = (List<String>) d.get("enrolledCourses");
-                    if (courses.isEmpty()) {
-                        finalCourses.add("No active enrolments");
-                    }
                     if (courses != null) {
-                        finalCourses.addAll(courses);
+                        if (courses.isEmpty()) {
+                            finalCourses.add("No active enrolments");
+                        }
+                        else {
+                            finalCourses.addAll(courses);
+                        }
                     }
                     adapter.notifyDataSetChanged();
                     break;

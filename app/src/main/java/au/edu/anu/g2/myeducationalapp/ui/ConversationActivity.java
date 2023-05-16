@@ -23,12 +23,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.p2p.FirebaseController;
 import au.edu.anu.g2.myeducationalapp.p2p.Sender;
 
 public class ConversationActivity extends AppCompatActivity {
-    private String receivingUser; // email
+    private User receivingUser;
     private TextView receiverEmail;
     private SharedPreferences preferences;
     private Sender sender;
@@ -59,13 +60,13 @@ public class ConversationActivity extends AppCompatActivity {
         unblockButton = findViewById(R.id.unblock_user);
 
         // Determine which user is chosen for the conversation
-        receivingUser = getIntent().getStringExtra("clicked_user");
+        receivingUser = getIntent().getSerializableExtra("clicked_user", User.class);
         // Set the header text for the screen
-        String header = "To: " + receivingUser;
+        String header = "To: " + receivingUser.getFirstName() + " " + receivingUser.getLastName();
         receiverEmail.setText(header);
         loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         sender = new Sender(loginSystem.getCurrentUserID(getApplicationContext()));
-        sender.setReceivingUserEmail(receivingUser);
+        sender.setReceivingUserEmail(receivingUser.getEmail());
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
         // Load the conversation
@@ -256,7 +257,7 @@ public class ConversationActivity extends AppCompatActivity {
      */
     private void getReceiverId() {
         db.collection("RegisteredUsers")
-                .whereEqualTo("email", receivingUser)
+                .whereEqualTo("email", receivingUser.getEmail())
                 .get()
                 .addOnCompleteListener(task1 -> {
                     DocumentSnapshot ds = task1.getResult().getDocuments().get(0);
