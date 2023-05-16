@@ -1,14 +1,20 @@
 package au.edu.anu.g2.myeducationalapp.p2p;
 
+import android.util.Log;
+
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
@@ -19,9 +25,12 @@ public class Sender implements Subject{
     private String currentMessage;
     private final String senderId;
     private String receivingUserEmail;
+    private ArrayList<String> enrolledCourses;
 
     public Sender(String senderId) {
         this.senderId = senderId;
+        enrolledCourses = new ArrayList<>();
+        setEnrollments();
     }
 
     /**
@@ -161,5 +170,108 @@ public class Sender implements Subject{
      */
     public String getSenderId() {
         return senderId;
+    }
+
+    void setEnrollments(){
+        db.collection("RegisteredUsers")
+                .document(senderId)
+                .get()
+                .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+                    @Override
+                    public void onSuccess(DocumentSnapshot documentSnapshot) {
+                        if (documentSnapshot.exists()) {
+                            List<String> courses = (List<String>) documentSnapshot.get("enrolledCourses");
+                            if (courses != null) {
+                                Collections.sort(courses);
+                                if (courses.isEmpty()) {
+                                    enrolledCourses.add("No active enrolments");
+                                } else {
+                                    enrolledCourses.addAll(courses);
+                                }
+                            }
+                        } else {
+                            Log.d("TAG", "Document does not exist");
+                        }
+                    }
+                });
+    }
+
+    public boolean checkAnyCommonEnrollment() throws ExecutionException, InterruptedException {
+        setEnrollments();
+        Task<Boolean> task = db.collection("RegisteredUsers")
+                .document(currentReceiver)
+                .get()
+                .continueWith(task1 -> {
+                    if (task1.isSuccessful()) {
+                        DocumentSnapshot documentSnapshot = task1.getResult();
+                        if (documentSnapshot.exists()) {
+                            List<String> courses = (List<String>) documentSnapshot.get("enrolledCourses");
+                            if (courses != null) {
+                                Collections.sort(courses);
+                                ArrayList<String> receiverEnrollment = new ArrayList<>();
+                                if (courses.isEmpty()) {
+                                    receiverEnrollment.add("No active enrolments");
+                                } else {
+                                    receiverEnrollment.addAll(courses);
+                                }
+                                for (String course : enrolledCourses) {
+                                    if (receiverEnrollment.contains(course)) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        } else {
+                            Log.d("TAG", "Document does not exist");
+                        }
+                    } else {
+                        throw Objects.requireNonNull(task1.getException());
+                    }
+                    return false;
+                });
+
+        return Tasks.await(task);
+    }
+    public boolean hasEnabledRestriction() throws ExecutionException, InterruptedException {
+        Task<Boolean> task = db.collection("RegisteredUsers")
+                .document(senderId)
+                .get()
+                .continueWith(task1 -> {
+                    if (task1.isSuccessful()) {
+                        DocumentSnapshot documentSnapshot = task1.getResult();
+                        if (documentSnapshot.exists()) {
+                            String restrictionEnabled = (String) documentSnapshot.get("restrictionEnabled");
+                            return Boolean.parseBoolean(restrictionEnabled);
+
+                        } else {
+                            Log.d("TAG", "Document does not exist");
+                        }
+                    } else {
+                        throw Objects.requireNonNull(task1.getException());
+                    }
+                    return null;
+                });
+        return Tasks.await(task);
+    }
+
+    public boolean hasReceiverEnabledRestriction(String receiverId) throws ExecutionException, InterruptedException {
+        Task<Boolean> task = db.collection("RegisteredUsers")
+                .document(receiverId)
+                .get()
+                .continueWith(task1 -> {
+                    if (task1.isSuccessful()) {
+                        DocumentSnapshot documentSnapshot = task1.getResult();
+                        if (documentSnapshot.exists()) {
+                            String restrictionEnabled = (String) documentSnapshot.get("restrictionEnabled");
+                            return Boolean.parseBoolean(restrictionEnabled);
+
+                        } else {
+                            Log.d("TAG", "Document does not exist");
+                        }
+                    } else {
+                        throw Objects.requireNonNull(task1.getException());
+                    }
+                    return null;
+                });
+        return Tasks.await(task);
     }
 }

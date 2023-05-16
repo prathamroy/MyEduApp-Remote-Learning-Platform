@@ -3,7 +3,9 @@ package au.edu.anu.g2.myeducationalapp.ui;
 import android.os.Bundle;
 import android.widget.Adapter;
 import android.widget.ArrayAdapter;
+import android.widget.CompoundButton;
 import android.widget.ListView;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -14,6 +16,7 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentChange;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
@@ -39,6 +42,7 @@ public class StudentActivity extends AppCompatActivity {
         TextView phoneNumber = findViewById(R.id.student_tel);
         TextView emailAddress = findViewById(R.id.student_email);
         ListView programEnrolment = findViewById(R.id.enrolment_list);
+        Switch switchButton = findViewById(R.id.p2pRestrictSwitch);
 
         Query query = FirebaseFirestore.getInstance()
                 .collection("RegisteredUsers")
@@ -50,11 +54,11 @@ public class StudentActivity extends AppCompatActivity {
                     QuerySnapshot querySnapshot = task.getResult();
                     if (querySnapshot != null) {
                         DocumentSnapshot documents = querySnapshot.getDocuments().get(0);
-
                         firstName.setText(documents.getString("firstName"));
                         lastName.setText(documents.getString("lastName"));
                         phoneNumber.setText(documents.getString("phoneNumber"));
                         emailAddress.setText(loginSystem.getCurrentUser());
+                        switchButton.setChecked(Boolean.parseBoolean(documents.getString("restrictionEnabled")));
                     }
                 }
             }
@@ -86,5 +90,19 @@ public class StudentActivity extends AppCompatActivity {
                 }
             }
         });
+            switchButton.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    if (isChecked) {
+                        DocumentReference documentReference = db.collection("RegisteredUsers")
+                                .document(loginSystem.getCurrentUserID(getApplicationContext()));
+                        documentReference.update("restrictionEnabled", "true");
+                    } else {
+                        DocumentReference documentReference = db.collection("RegisteredUsers")
+                                .document(loginSystem.getCurrentUserID(getApplicationContext()));
+                        documentReference.update("restrictionEnabled", "false");
+                    }
+                }
+            });
     }
 }

@@ -4,13 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Adapter;
 import android.widget.ImageButton;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -46,7 +47,11 @@ public class ConversationActivity extends AppCompatActivity {
     private FirebaseController firebaseController;
     private boolean infoClicked = false;
     private static volatile boolean hasBlocked, isBlocked = false;
-
+    private Switch switchButton;
+    private boolean hasSenderEnabledRestriction;
+    private boolean haveCommonEnrollment;
+    private boolean hasReceiverEnabledRestriction;
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -77,10 +82,11 @@ public class ConversationActivity extends AppCompatActivity {
                 this,
                 recyclerView
         );
-
         // Continuously check if the user has blocked or is blocked by the recipient
         startCheckingHasBlocked.start();
         startCheckingIsBlocked.start();
+        startCheckingHasEnabledRestrictions.start();
+        startCheckingCommonEnrollment.start();
 
         // Determine whether to send the message, no blocking or empty input
         sendButton.setOnClickListener(new View.OnClickListener() {
@@ -89,8 +95,10 @@ public class ConversationActivity extends AppCompatActivity {
                 if (hasBlocked || isBlocked) {
                     sentMessage.setText(R.string.unable_to_send);
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
-                }
-                else if (sentMessage.getText().toString().trim().isEmpty()) {
+                } else if ((hasSenderEnabledRestriction || hasReceiverEnabledRestriction) && !haveCommonEnrollment) {
+                    sentMessage.setText(R.string.restriction_enabled);
+                    sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.red));
+                } else if (sentMessage.getText().toString().trim().isEmpty()) {
                     sentMessage.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
                 }
                 else {
@@ -136,6 +144,35 @@ public class ConversationActivity extends AppCompatActivity {
         }
     });
 
+    private final Thread startCheckingHasEnabledRestrictions = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            while (true) {
+                hasSenderEnabledRestriction();
+                hasReceiverEnabledRestriction();
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    });
+
+    private final Thread startCheckingCommonEnrollment = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            while (true) {
+                checkSenderReceiverCommonEnrollment();
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    });
+
     /**
      * Check whether the sender has blocked the recipient.
      */
@@ -169,6 +206,46 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
+    private void checkSenderReceiverCommonEnrollment() {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                return sender.checkAnyCommonEnrollment();
+            } catch (ExecutionException | InterruptedException e) {
+                return false;
+            }
+        }, executor).thenAccept(result -> {
+            haveCommonEnrollment = result;
+            executor.shutdown();
+        });
+    }
+    private void hasSenderEnabledRestriction() {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                return sender.hasEnabledRestriction();
+            } catch (ExecutionException | InterruptedException e) {
+                return false;
+            }
+        }, executor).thenAccept(result -> {
+            hasSenderEnabledRestriction = result;
+            executor.shutdown();
+        });
+    }
+    private void hasReceiverEnabledRestriction() {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                return sender.hasReceiverEnabledRestriction(receiverId);
+            } catch (ExecutionException | InterruptedException e) {
+                return false;
+            }
+        }, executor).thenAccept(result -> {
+            this.hasReceiverEnabledRestriction = result;
+            executor.shutdown();
+        });
+    }
+
 
     /**
      * When the info button at the top-right corner is pressed, provide the option to block

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">My Educational App</string>
     <string name="welcome_to_myeduapp">Welcome to MyEduApp</string>
     <string name="log_out">Log out</string>
@@ -38,6 +38,7 @@
     <string name="block_the_user">Block the user</string>
     <string name="unblock_the_user">Unblock the user</string>
     <string name="unable_to_send">Unable to send the message! Retry!</string>
+    <string name="restriction_enabled">You don\'t share any common enrollments!</string>
     <string name="email_not_null_or_invalid">"Please ensure that email is not null and valid (must be a Gmail or ANU address)"</string>
     <string name="search_user_description">Find students and staff members by names or roles.</string>
     <string name="search_course_description">Find courses by the course code, name or category.</string>
@@ -79,4 +80,5 @@
     <string name="withdraw_from_the_course">Withdraw from the course?</string>
     <string name="yes">Yes</string>
     <string name="are_you_sure">Are you sure you would like to withdraw from the course?</string>
+    <string name="restriction_enabled_by_receiver">You have no common enrollments with user!</string>
 </resources>
