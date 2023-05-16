@@ -63,8 +63,7 @@ This project serves as an opportunity to apply the concepts and skills learned t
 While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
 The login page where users can sign up with their names and phone number, or login, incase they already have an account.
-![Login](./images/Login.jpeg) <br>
-![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
+![Login](./images/Login.jpeg) <br> ![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
 
 After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
 ![Dashboard](./images/Dashboard.jpeg) <br>
