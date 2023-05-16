@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -230,10 +231,19 @@ public class ConversationActivity extends AppCompatActivity {
      */
     @Override
     public void onBackPressed() {
+        ComponentName callingActivity = getCallingActivity();
+
+        if (callingActivity != null && callingActivity.getClassName().equals("UserDetailsActivity")) {
+            Intent intent = new Intent(getApplicationContext(), UserDetailsActivity.class);
+            startActivity(intent);
+            finish();
+        }
+        else {
+            Intent intent = new Intent(getApplicationContext(), DirectMessageActivity.class);
+            startActivity(intent);
+            finish();
+        }
         super.onBackPressed();
-        Intent intent = new Intent(getApplicationContext(), DirectMessageActivity.class);
-        startActivity(intent);
-        finish();
     }
 
     /**
