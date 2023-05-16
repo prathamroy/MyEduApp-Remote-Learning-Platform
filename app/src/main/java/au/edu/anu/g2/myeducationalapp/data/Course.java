@@ -1,19 +1,6 @@
 package au.edu.anu.g2.myeducationalapp.data;
 
-import static android.content.ContentValues.TAG;
-
 import android.content.Context;
-import android.util.Log;
-
-import androidx.annotation.NonNull;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.firestore.DocumentReference;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -23,24 +10,30 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 
 public class Course implements Comparable<Course>, Serializable {
     private final String name;
     private final Discipline discipline;
     private final String code;
     private final int creditPoints;
-    private  List<User> students;
-    private  List<User> staffs;
+    private final String college;
+    private final String term;
+    private final String url;
+    private final String courseConvener;
 
-    public Course(String name, String discipline, String code, int creditPoints) {
+    public Course(String name, String discipline, String code,
+                  String college, int creditPoints, String term,
+                  String url, String courseConvener) {
         this.name = name;
         this.discipline = Discipline.toDiscipline(discipline);
         this.code = code;
+        this.college = college;
         this.creditPoints = creditPoints;
+        this.term = term;
+        this.url = url;
+        this.courseConvener = courseConvener;
     }
 
     /**
@@ -49,7 +42,7 @@ public class Course implements Comparable<Course>, Serializable {
      * @return Course object corresponding to the course code
      */
     public static Course getCourse(String courseCode, Context context) throws IOException, JSONException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(context.openFileInput("courseData.json")));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(context.getAssets().open("courseData.json")));
         String line;
         StringBuilder stringBuilder = new StringBuilder();
         while ((line = reader.readLine()) != null) {
@@ -65,7 +58,11 @@ public class Course implements Comparable<Course>, Serializable {
                         course.getString("title"),
                         courseCode.substring(0, 4),
                         courseCode.substring(4),
-                        6
+                        course.getString("offered by"),
+                        Integer.parseInt(course.getString("units")),
+                        course.getString("terms offered"),
+                        course.getString("convener"),
+                        course.getString("url")
                 );
             }
         }
@@ -77,7 +74,7 @@ public class Course implements Comparable<Course>, Serializable {
      * @return a list of all course codes
      */
     public static List<String> getAllCourseCodes(Context context) throws IOException, JSONException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(context.openFileInput("courseData.json")));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(context.getAssets().open("courseData.json")));
         String line;
         StringBuilder stringBuilder = new StringBuilder();
         while ((line = reader.readLine()) != null) {

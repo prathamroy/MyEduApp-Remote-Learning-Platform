@@ -5,6 +5,7 @@ import static android.content.ContentValues.TAG;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -19,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class User implements Comparable<User>, Serializable {
-    private String id;
     private final String firstName;
     private final String lastName;
     private final String email;
@@ -146,5 +146,20 @@ public class User implements Comparable<User>, Serializable {
     @Override
     public int compareTo(User o) {
         return this.getFullName().compareTo(o.getFullName());
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (obj instanceof User) {
+            return email.equals(((User) obj).email);
+        }
+        else {
+            return false;
+        }
+    }
+
+    @Override
+    public int hashCode() {
+        return email.hashCode();
     }
 }

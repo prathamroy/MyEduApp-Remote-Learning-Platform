@@ -19,6 +19,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONException;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,7 +39,6 @@ public class SearchCourseActivity extends AppCompatActivity {
     private CourseSearchEngine engine;
     private EditText searchPrompt;
     private ListView searchResults;
-//    private Spinner searchType;
     private ArrayList<Course> searchResultsArray;
     private ArrayAdapter<Course> adapter;
 
@@ -46,30 +48,33 @@ public class SearchCourseActivity extends AppCompatActivity {
         setContentView(R.layout.activity_search_course);
         final LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         engine = CourseSearchEngine.getInstance();
-//        searchType = findViewById(R.id.search_course_type);
-        final String[] selectedOption = new String[1];
-        
-        ArrayAdapter<CharSequence> typeAdapter = ArrayAdapter.createFromResource(this, R.array.search_course_type, android.R.layout.simple_spinner_item);
-        typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-//        searchType.setAdapter(typeAdapter);
-//        searchType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-//            @Override
-//            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-//                selectedOption[0] = parent.getItemAtPosition(position).toString();
-//            }
-//
-//            @Override
-//            public void onNothingSelected(AdapterView<?> parent) {}
-//        });
 
         List<Course> courses = new ArrayList<>();
-        courses.add(new Course("Software Design Methodologies", "COMP", "2100", 6));
-        courses.add(new Course("Computer Organisation and Program Execution", "COMP", "2300", 6));
-        courses.add(new Course("Data Management, Analysis and Security", "COMP", "2420", 6));
-        courses.add(new Course("Statistical Machine Learning", "COMP", "4670", 6));
-        courses.add(new Course("Discrete Mathematical Models", "MATH", "1005", 6));
-        courses.add(new Course("Advanced Mathematical and Applications 1", "MATH", "1116", 6));
-        courses.add(new Course("Social Psychology", "PSYC", "2001", 6));
+        List<String> courseCodes;
+        try {
+             courseCodes = Course.getAllCourseCodes(getApplicationContext());
+        } catch (IOException | JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+        for (String courseCode : courseCodes) {
+            try {
+                courses.add(Course.getCourse(courseCode, getApplicationContext()));
+            } catch (IOException | JSONException e) {
+                throw new RuntimeException(e);
+            }
+            if (courses.size() >= 20) {
+                break;
+            }
+        }
+
+//        courses.add(new Course("Software Design Methodologies", "COMP", "2100", 6));
+//        courses.add(new Course("Computer Organisation and Program Execution", "COMP", "2300", 6));
+//        courses.add(new Course("Data Management, Analysis and Security", "COMP", "2420", 6));
+//        courses.add(new Course("Statistical Machine Learning", "COMP", "4670", 6));
+//        courses.add(new Course("Discrete Mathematical Models", "MATH", "1005", 6));
+//        courses.add(new Course("Advanced Mathematical and Applications 1", "MATH", "1116", 6));
+//        courses.add(new Course("Social Psychology", "PSYC", "2001", 6));
         engine.reset();
 
         Map<String, Course> courseMap = new HashMap<>();
@@ -78,7 +83,6 @@ public class SearchCourseActivity extends AppCompatActivity {
             courseMap.put(key, c);
             engine.insert(key);
         }
-
 
 //        for (String course : new String[]{
 //                "COMP1100", "COMP1130", "COMP2100",
