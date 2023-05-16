@@ -20,6 +20,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,13 +49,11 @@ public class SearchUserActivity extends AppCompatActivity {
         final int[] searchOption = new int[1];
 
         List<User> userData = new ArrayList<>();
-        userData.add(new User("Pratham", "Roy", "pratham.roy@anu.edu.au", "123456789"));
-        userData.add(new User("Cormac", "Kikkert", "cormac.kikkert@anu.edu.au", "012345678"));
-        userData.add(new User("Divyam", "Pahuja", "divyam.pahuja@anu.edu.au", "345678901"));
-        userData.add(new User("Frank", "Mao", "frank.mao@anu.edu.au", "3456789012"));
-        userData.add(new User("Alvin", "Tang", "alvin.tang@anu.edu.au", "4567890123"));
-
-        results[0] = new ArrayList<>(userData);
+//        userData.add(new User("Pratham", "Roy", "pratham.roy@anu.edu.au", "123456789"));
+//        userData.add(new User("Cormac", "Kikkert", "cormac.kikkert@anu.edu.au", "012345678"));
+//        userData.add(new User("Divyam", "Pahuja", "divyam.pahuja@anu.edu.au", "345678901"));
+//        userData.add(new User("Frank", "Mao", "frank.mao@anu.edu.au", "3456789012"));
+//        userData.add(new User("Alvin", "Tang", "alvin.tang@anu.edu.au", "4567890123"));
 
         Spinner dropdownMenu = findViewById(R.id.search_user_type);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
@@ -89,6 +93,28 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         };
 
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("RegisteredUsers").get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()) {
+                            for (QueryDocumentSnapshot queryDocumentSnapshot : task.getResult()) {
+                                String firstName = queryDocumentSnapshot.getString("firstName");
+                                String lastName = queryDocumentSnapshot.getString("lastName");
+                                String email = queryDocumentSnapshot.getString("email");
+                                String tel = queryDocumentSnapshot.getString("phoneNumber");
+                                User user = new User(firstName, lastName, email, tel);
+                                userData.add(user);
+                            }
+                            listAdapter.addAll(userData);
+                            listAdapter.notifyDataSetChanged();
+                        }
+                    }
+                });
+
+        results[0] = new ArrayList<>(userData);
+
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -110,18 +136,22 @@ public class SearchUserActivity extends AppCompatActivity {
             public synchronized void afterTextChanged(Editable s) {
                 String queryString;
 
+                if (s.toString().trim().isEmpty()) {
+                    listAdapter.addAll(userData);
+                }
+
+                String searchInputString = searchInput.getText().toString().trim();
                 switch (searchOption[0]) {
-                    case 0: queryString = "first_name='" + searchInput.getText().toString() + "'"; break;
-                    case 1: queryString = "last_name='" + searchInput.getText().toString() + "'"; break;
-                    case 2: queryString = "phone_number='" + searchInput.getText().toString() + "'"; break;
-                    case 3: queryString = "email_address='" + searchInput.getText().toString() + "'"; break;
+                    case 0: queryString = "first_name='" + searchInputString + "'"; break;
+                    case 1: queryString = "last_name='" + searchInputString + "'"; break;
+                    case 2: queryString = "phone_number='" + searchInputString + "'"; break;
+                    case 3: queryString = "email_address='" + searchInputString + "'"; break;
                     default: queryString = null; break;
                 }
 
                 if (Parser.queryIsValid(queryString)) {
                     listAdapter.clear();
 
-//                  results[0] = performSearch(queryString);
                     SearchQuery query = Parser.parseSearchQuery(queryString);
                     dataModel.setData(userData);
                     List<User> results1 = null;
@@ -211,7 +241,6 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         };
 
-        Parser parser = new Parser(tokenizer);
         SearchQuery query = Parser.parseSearchQuery(queryString);
         if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
             results = dataModel.searchByFirstName(query.getSearchValue());
@@ -225,9 +254,6 @@ public class SearchUserActivity extends AppCompatActivity {
         else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
             results = dataModel.searchByEmailAddress(query.getSearchValue());
         }
-//        else if (query.getSearchTerm().equals("course_enrolled")) {
-//            results = dataModel.searchByCourseEnrolled(query.getSearchValue());
-//        }
         return results;
     }
 }

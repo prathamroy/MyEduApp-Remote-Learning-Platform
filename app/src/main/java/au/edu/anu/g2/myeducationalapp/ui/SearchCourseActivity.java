@@ -68,13 +68,6 @@ public class SearchCourseActivity extends AppCompatActivity {
             }
         }
 
-//        courses.add(new Course("Software Design Methodologies", "COMP", "2100", 6));
-//        courses.add(new Course("Computer Organisation and Program Execution", "COMP", "2300", 6));
-//        courses.add(new Course("Data Management, Analysis and Security", "COMP", "2420", 6));
-//        courses.add(new Course("Statistical Machine Learning", "COMP", "4670", 6));
-//        courses.add(new Course("Discrete Mathematical Models", "MATH", "1005", 6));
-//        courses.add(new Course("Advanced Mathematical and Applications 1", "MATH", "1116", 6));
-//        courses.add(new Course("Social Psychology", "PSYC", "2001", 6));
         engine.reset();
 
         Map<String, Course> courseMap = new HashMap<>();
@@ -83,18 +76,6 @@ public class SearchCourseActivity extends AppCompatActivity {
             courseMap.put(key, c);
             engine.insert(key);
         }
-
-//        for (String course : new String[]{
-//                "COMP1100", "COMP1130", "COMP2100",
-//                "MATH1115", "MATH1116", "MATH2222",
-//                "PSYC1003", "PSYC1004", "PSYC2001"}) {
-//            engine.insert(course);
-//        }
-
-//        for (String code : Course.getAllCourseCodes()) {
-//            Course course = Course.getCourse(code, null);
-//            engine.insert(course.getName());
-//        }
 
         searchPrompt = findViewById(R.id.search_prompt);
         searchResults = findViewById(R.id.search_results);
