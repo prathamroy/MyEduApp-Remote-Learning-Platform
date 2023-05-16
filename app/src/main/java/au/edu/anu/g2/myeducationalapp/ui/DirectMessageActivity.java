@@ -95,8 +95,8 @@ public class DirectMessageActivity extends AppCompatActivity {
         };
 
         userList.setAdapter(adapter);
+
         showUsers();
-        adapter.notifyDataSetChanged();
 
         EditText searchInput = findViewById(R.id.chat_with_peers_input);
         searchInput.addTextChangedListener(new TextWatcher() {
@@ -104,10 +104,7 @@ public class DirectMessageActivity extends AppCompatActivity {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
-
-            @Override
-            public void afterTextChanged(Editable s) {
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
                 SearchUser dataModel = SearchUser.getInstance();
                 String queryString;
 
@@ -169,6 +166,11 @@ public class DirectMessageActivity extends AppCompatActivity {
                 }
                 adapter.notifyDataSetChanged();
             }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
         });
 
         // Switch to the conversation with the specified user when an element in the list is clicked
@@ -225,6 +227,7 @@ public class DirectMessageActivity extends AppCompatActivity {
                             User user = new User(firstName, lastName, email, tel);
                             users.add(user);
                         }
+                        adapter.addAll(users);
                         adapter.notifyDataSetChanged();
                     }
                 });
