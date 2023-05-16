@@ -103,26 +103,6 @@ The app also supports the landscape layout variant for the UI.
 
 ## Application Design and Decisions
 
-*Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design. Here is an example for the subsection `Data Structures`:*
-
-*I used the following data structures in my project:*
-
-1. *LinkedList*
-
-   * *Objective: It is used for storing xxxx for xxx feature.*
-
-   * *Locations: line xxx in XXX.java, ..., etc.*
-
-   * *Reasons:*
-
-     * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
-
-     * *We don't need to access the item by index for this feature*
-
-2. ...
-
-3. ...
-
 **Data Structures**
 
 *[What data structures did your team utilise? Where and why?]*
@@ -131,28 +111,54 @@ The app also supports the landscape layout variant for the UI.
 
 *[What design patterns did your team utilise? Where and why?]*
 
-**Grammar(s)**
+**Search**
+
+A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
+
+**Red-Black Tree data structure for search**
+
+Specifically we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions.
+
+In the interest of code simplification we made the red black tree object as Tree-like as possible, and created a separate RedBlackTreeIterator class that implements an Iterator design pattern, allowing us to create a simple interface for the more complex tree traversal algorithm, while also giving us the flexibility to use different backend data structures / traversal algorithms in the future.
+Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
+Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
+
+**Grammar(s)/Tokenizer and Parsers**
 
 Production Rules:
-    
-    <Non-Terminal> ::= <some output>
-    <Non-Terminal> ::= <some output>
 
-*[How do you design the grammar? What are the advantages of your designs?]*
+    <search_term> ::= "first_name" | "last_name" | "course_enrolled"
+    <search_value> ::= <string_literal>
+    <string_literal> ::= "'" <alphanumeric_string> "'"
+    <alphanumeric_string> ::= <letter> | <digit> | <alphanumeric_string> <letter> | <alphanumeric_string> <digit>
+    <letter> ::= "a" | "b" | ... | "z" | "A" | "B" | ... | "Z"
+    <digit> ::= "0" | "1" | ... | "9"
 
-*If there are several grammars, list them all under this section and what they relate to.*
+In this grammar, <search_query> is the main rule, which is composed of a <search_term> followed by a <search_value>. The <search_term> specifies the search criterion, which can be "first_name", "last_name", or "course_enrolled". The <search_value> is a string literal enclosed in single quotes, which can be any alphanumeric string.
 
-**Tokenizer and Parsers**
+To parse the user input using this grammar, a tokenizer is used to break up the input into tokens and a parser is then used to analyze the tokens' structure according to the grammar rules. 
 
-*[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
+This design for search brings several benefits to the application such as:
+
+- By using a formal grammar, there is the flexibility to define a wide range of search queries and criteria. 
+- The tokenizer and parser ensure that the user input follows a specific structure defined by the grammar. This helps to validate the input and prevent invalid queries from being executed. 
+- The formal grammar provides a clear and consistent syntax for constructing search queries. Users can follow a predefined pattern to input their search criteria, enhancing usability and reducing ambiguity.
+- The use of a tokenizer and parser allows for a clear separation of concerns between input parsing and actual query execution, which helps in maintaining code clarity and modularity.
+
+**Peer to Peer Messaging**
+
+The p2p messaging system is designed using the observer design pattern and model-view-controller(MVC) architecture. Here “Sender” acts as the “model” since it contains all the logic for our p2p functionality such as sending messages, blocking and unblocking users. The “ConversationActivity.java” acts as the view as it contains the UI that the user interacts with and “FirebaseController” as the controller since it implements the firebase listeners that update the UI with the latest changes such as receiving a new message.
+
+Whenever a user signs up in our app, their info is stored in a firebase document collection called “RegisteredUsers”, where each entry is automatically assigned a unique id that we use as the user id(senderId/receiverId). For simulating a direct messaging functionality, we maintain a document collection called “AllChats”, where a message is stored with three attributes namely senderId, receiverId, the message body and the time when it was sent. To keep things simpler, we have decided not to encrypt the stored messages. Firebase firestore facilitates real-time updates for data changes, which means that any updates to the chat between two users can be immediately propagated. Being a NoSQL document-oriented database, it is also easier to use and integrate.
+
+For the UI, we use a recycler view because it is best suited for a chat messaging use case as it provides the feature of smooth scrolling, is highly customizable and uses less memory due to the limited number of view holders present at a single time. We have designed the UI to have a different appearance for chat messages to differentiate between senders and receiver’s messages on the messaging UI.
+Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initializes this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
+
+Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
 
 **Surprise Item**
 
 *[If you implement the surprise item, explain how your solution addresses the surprise task. What decisions do your team make in addressing the problem?]*
-
-**Other**
-
-*[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
 
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
