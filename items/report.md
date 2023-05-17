@@ -180,6 +180,7 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 
 ![Testing1](./images/Testing1.jpeg) <br>
 ![Testing2](./images/Testing2.jpeg) <br>
+![Espresso test](./images/Espresso test.jpg) <br>
 ## Implemented Features
 Feature                             | Difficulty | Description                                                        | Main contributor(s)
 ------------------------------------|------------|--------------------------------------------------------------------|--------------------
