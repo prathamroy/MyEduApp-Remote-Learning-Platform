@@ -9,7 +9,6 @@ import android.view.View;
 import au.edu.anu.g2.myeducationalapp.R;
 
 public class SearchActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

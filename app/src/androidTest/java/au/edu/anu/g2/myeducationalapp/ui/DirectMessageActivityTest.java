@@ -12,6 +12,7 @@ import static org.junit.Assert.assertThrows;
 
 import android.content.pm.ActivityInfo;
 
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.espresso.NoMatchingViewException;
@@ -48,10 +49,10 @@ public class DirectMessageActivityTest {
         onView(withId(R.id.login_email)).perform(replaceText("comp2100@anu.edu.au"));
         onView(withId(R.id.login_password)).perform(replaceText("comp2100"));
         onView(withId(R.id.login_button)).perform(click());
+
         // Enter the direct message UI frontend
-        onView(withText("Chat with Peers")).check(matches(isDisplayed()));
-        onView(withId(R.id.p2p_button)).perform(click());
-        Thread.sleep(4000);
+        ActivityScenario.launch(DashboardActivity.class);
+        ActivityScenario.launch(DirectMessageActivity.class);
     }
 
     // Ensure all desired elements are displayed on the screen

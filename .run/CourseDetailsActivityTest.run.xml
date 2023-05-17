@@ -1,9 +1,9 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="FirebaseTests" type="AndroidTestRunConfigurationType" factoryName="Android Instrumented Tests" nameIsGenerated="true">
+  <configuration default="false" name="CourseDetailsActivityTest" type="AndroidTestRunConfigurationType" factoryName="Android Instrumented Tests" nameIsGenerated="true">
     <module name="My_Educational_App.app.androidTest" />
     <option name="TESTING_TYPE" value="2" />
     <option name="METHOD_NAME" value="" />
-    <option name="CLASS_NAME" value="au.edu.anu.g2.myeducationalapp.data.FirebaseTests" />
+    <option name="CLASS_NAME" value="au.edu.anu.g2.myeducationalapp.ui.CourseDetailsActivityTest" />
     <option name="PACKAGE_NAME" value="" />
     <option name="TEST_NAME_REGEX" value="" />
     <option name="INSTRUMENTATION_RUNNER_CLASS" value="" />

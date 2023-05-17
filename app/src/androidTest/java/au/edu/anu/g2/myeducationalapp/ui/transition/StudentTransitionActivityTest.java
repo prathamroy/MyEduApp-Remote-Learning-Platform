@@ -8,6 +8,8 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
+import android.content.pm.ActivityInfo;
+
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
@@ -20,30 +22,12 @@ import org.junit.runner.RunWith;
 
 import au.edu.anu.g2.myeducationalapp.MainActivity;
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.ui.DashboardActivity;
 
 @RunWith(AndroidJUnit4.class)
 public class StudentTransitionActivityTest {
     @Rule
-    public ActivityScenarioRule<MainActivity> scenario = new ActivityScenarioRule<>(MainActivity.class);
-
-    @Before
-    public void setup() throws InterruptedException {
-        // If the app has a logged-in session, log out for a fresh start
-        try {
-            Thread.sleep(8400);
-            onView(ViewMatchers.withId(R.id.get_started)).check(matches(isDisplayed()));
-        } catch (NoMatchingViewException e) {
-            onView(withId(R.id.logout_button)).perform(click());
-            Thread.sleep(8400);
-        }
-        // Launch the login screen
-        onView(withId(R.id.get_started)).perform(click());
-        // Login with COMP2100 account credentials
-        onView(withId(R.id.login_email)).perform(replaceText("comp2100@anu.edu.au"));
-        onView(withId(R.id.login_password)).perform(replaceText("comp2100"));
-        // Get to the dashboard
-        onView(withId(R.id.login_button)).perform(click());
-    }
+    public ActivityScenarioRule<DashboardActivity> scenario = new ActivityScenarioRule<>(DashboardActivity.class);
 
     // Ensure that the splash screen animation is displayed
     @Test
@@ -56,11 +40,17 @@ public class StudentTransitionActivityTest {
     @Test
     public void testAutoTransitionToActivity() throws InterruptedException {
         testTransitionDisplayed();
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        });
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        });
         Thread.sleep(5000);
         onView(withId(R.id.student_title)).check(matches(isDisplayed()));
     }
 
-    // When the user clicks back, return to DashboardActivity and not to DirectMessageActivity
+    // When the user clicks back, return to DashboardActivity and not to StudentActivity
     @Test
     public void testReturnToDashboard() throws InterruptedException {
         testTransitionDisplayed();

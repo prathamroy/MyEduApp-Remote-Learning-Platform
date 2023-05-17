@@ -15,12 +15,12 @@ public class SearchUserTest {
     public void setUp() {
         searchUser = SearchUser.getInstance();
         List<User> users = new ArrayList<>();
-        users.add(new User("Pratham", "Roy", "0412345678", "pratham.roy@anu.edu.au"));
-        users.add(new User("Cormac", "Kikkert", "0423456789", "cormac.kikkert@anu.edu.au"));
-        users.add(new User("Divyam", "Pahuja", "0434567890", "divyam.pahuja@anu.edu.au"));
-        users.add(new User("Frank", "Mao", "0434678901", "frank.mao@anu.edu.au"));
-        users.add(new User("Alvin", "Tang", "0423456788", "alvin.tang@anu.edu.au"));
-        users.add(new User("David", "Robertson", "0467945321", "david.robertson@gmail.com"));
+        users.add(new User("Pratham", "Roy", "pratham.roy@anu.edu.au", "0412345678"));
+        users.add(new User("Cormac", "Kikkert", "cormac.kikkert@anu.edu.au", "0423456789"));
+        users.add(new User("Divyam", "Pahuja", "divyam.pahuja@anu.edu.au", "0434567890"));
+        users.add(new User("Frank", "Mao", "frank.mao@anu.edu.au", "0434678901"));
+        users.add(new User("Alvin", "Tang", "alvin.tang@anu.edu.au", "0423456788"));
+        users.add(new User("David", "Robertson", "david.robertson@gmail.com", "0467945321"));
         searchUser.setData(users);
     }
 
@@ -44,5 +44,21 @@ public class SearchUserTest {
         List<User> results = searchUser.searchByLastName("Mao");
         assertEquals(1, results.size());
         assertEquals("Frank", results.get(0).getFirstName());
+    }
+
+    @Test
+    public void testSearchByEmailAddress() {
+        List<User> results = searchUser.searchByEmailAddress("d");
+        assertEquals(2, results.size());
+        assertEquals("Divyam", results.get(0).getFirstName());
+        assertEquals("David", results.get(1).getFirstName());
+    }
+
+    @Test
+    public void testSearchByPhoneNumber() {
+        List<User> results = searchUser.searchByPhoneNumber("043");
+        assertEquals(2, results.size());
+        assertEquals("Divyam", results.get(0).getFirstName());
+        assertEquals("Frank", results.get(1).getFirstName());
     }
 }

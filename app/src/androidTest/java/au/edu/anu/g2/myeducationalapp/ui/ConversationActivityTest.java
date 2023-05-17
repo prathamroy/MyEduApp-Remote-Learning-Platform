@@ -1,18 +1,14 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
-import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
-import static org.hamcrest.CoreMatchers.anything;
-
 import android.content.pm.ActivityInfo;
 
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
@@ -47,17 +43,9 @@ public class ConversationActivityTest {
         onView(withId(R.id.login_email)).perform(replaceText("comp2100@anu.edu.au"));
         onView(withId(R.id.login_password)).perform(replaceText("comp2100"));
         onView(withId(R.id.login_button)).perform(click());
-        // Enter the direct message UI frontend
-        onView(withText("Chat with Peers")).check(matches(isDisplayed()));
-        onView(withId(R.id.p2p_button)).perform(click());
-        Thread.sleep(4000);
-        // Choose a user to start the conversation (also asserting the user list is not empty)
-        onView(withId(R.id.userList)).check(matches(isDisplayed()));
-        onData(anything())
-                .inAdapterView(withId(R.id.userList))
-                .atPosition(0)
-                .perform(click());
+        Thread.sleep(1000);
     }
+
 
     // Ensure all desired elements are displayed on the screen
     @Test

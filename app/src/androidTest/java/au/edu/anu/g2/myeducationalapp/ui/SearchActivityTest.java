@@ -26,33 +26,25 @@ import au.edu.anu.g2.myeducationalapp.R;
 @RunWith(AndroidJUnit4.class)
 public class SearchActivityTest {
     @Rule
-    public ActivityScenarioRule<MainActivity> scenario = new ActivityScenarioRule<>(MainActivity.class);
+    public ActivityScenarioRule<DashboardActivity> scenario = new ActivityScenarioRule<>(DashboardActivity.class);
 
     @Before
     public void setup() throws InterruptedException {
-        // If the app has a logged-in session, log out for a fresh start
-        try {
-            Thread.sleep(8400);
-            onView(ViewMatchers.withId(R.id.get_started)).check(matches(isDisplayed()));
-        } catch (NoMatchingViewException e) {
-            onView(withId(R.id.logout_button)).perform(click());
-            Thread.sleep(8400);
-        }
-        // Launch the login screen
-        onView(withId(R.id.get_started)).perform(click());
-        // Login with COMP2100 account credentials
-        onView(withId(R.id.login_email)).perform(replaceText("comp2100@anu.edu.au"));
-        onView(withId(R.id.login_password)).perform(replaceText("comp2100"));
-        onView(withId(R.id.login_button)).perform(click());
-        // Enter the direct message UI frontend
-        onView(withId(R.id.course_button)).perform(click());
-        Thread.sleep(4000);
+        onView(withId(R.id.search_button)).perform(click());
+        Thread.sleep(5000);
     }
 
     // Ensure all desired elements are displayed on the screen
     @Test
     public void testAllElementsDisplayed() {
-        onView(withId(R.id.course_title)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_title)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_subtitle)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_user_description)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_user_button)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_user_text)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_course_description)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_course_button)).check(matches(isDisplayed()));
+        onView(withId(R.id.search_course_text)).check(matches(isDisplayed()));
     }
 
     // Ensure all desired elements are displayed on the screen in horizontal view

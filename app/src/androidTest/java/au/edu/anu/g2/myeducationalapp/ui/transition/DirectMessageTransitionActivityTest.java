@@ -26,30 +26,12 @@ import org.junit.runner.RunWith;
 
 import au.edu.anu.g2.myeducationalapp.MainActivity;
 import au.edu.anu.g2.myeducationalapp.R;
+import au.edu.anu.g2.myeducationalapp.ui.DashboardActivity;
 
 @RunWith(AndroidJUnit4.class)
 public class DirectMessageTransitionActivityTest {
     @Rule
-    public ActivityScenarioRule<MainActivity> scenario = new ActivityScenarioRule<>(MainActivity.class);
-
-    @Before
-    public void setup() throws InterruptedException {
-        // If the app has a logged-in session, log out for a fresh start
-        try {
-            Thread.sleep(8400);
-            onView(ViewMatchers.withId(R.id.get_started)).check(matches(isDisplayed()));
-        } catch (NoMatchingViewException e) {
-            onView(withId(R.id.logout_button)).perform(click());
-            Thread.sleep(8400);
-        }
-        // Launch the login screen
-        onView(withId(R.id.get_started)).perform(click());
-        // Login with COMP2100 account credentials
-        onView(withId(R.id.login_email)).perform(replaceText("comp2100@anu.edu.au"));
-        onView(withId(R.id.login_password)).perform(replaceText("comp2100"));
-        // Get to the dashboard
-        onView(withId(R.id.login_button)).perform(click());
-    }
+    public ActivityScenarioRule<DashboardActivity> scenario = new ActivityScenarioRule<>(DashboardActivity.class);
 
     // Ensure that the splash screen animation is displayed
     @Test
@@ -62,6 +44,12 @@ public class DirectMessageTransitionActivityTest {
     @Test
     public void testAutoTransitionToActivity() throws InterruptedException {
         testTransitionDisplayed();
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        });
+        scenario.getScenario().onActivity(activity -> {
+            activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        });
         Thread.sleep(5000);
         onView(withId(R.id.chat_with_peers_title)).check(matches(isDisplayed()));
     }
