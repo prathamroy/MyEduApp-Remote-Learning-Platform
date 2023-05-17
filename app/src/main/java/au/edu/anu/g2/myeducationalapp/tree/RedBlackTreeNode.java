@@ -1,5 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.tree;
 
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search) and red-black tree
+ */
 public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
     private RedBlackColour colour;
     private RedBlackTreeNode<T> parent;

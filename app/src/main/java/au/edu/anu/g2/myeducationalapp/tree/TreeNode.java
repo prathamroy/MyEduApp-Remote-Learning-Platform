@@ -1,5 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.tree;
 
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search) and red-black tree
+ */
 public abstract class TreeNode<T extends Comparable<T>> implements Node<T> {
     private T value;
     private TreeNode<T> leftNode;

@@ -7,6 +7,10 @@ import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 import au.edu.anu.g2.myeducationalapp.login.exception.NullFirebaseException;
 
+/**
+ * @author Alvin
+ * @feature Basic feature 1 (login), [FB-Auth]
+ */
 public class LoginSystem {
     // Instance of the central login system
     private static LoginSystem loginSystem;

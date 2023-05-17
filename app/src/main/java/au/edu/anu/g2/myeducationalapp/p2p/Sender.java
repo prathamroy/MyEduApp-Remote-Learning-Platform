@@ -18,6 +18,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
+/**
+ * @author Divyam
+ * @feature [P2P-DM], [P2P-Block], [P2P-Restrict]
+ */
 public class Sender implements Subject{
     private final ArrayList<String> receivers = new ArrayList<>();
     private String currentReceiver;

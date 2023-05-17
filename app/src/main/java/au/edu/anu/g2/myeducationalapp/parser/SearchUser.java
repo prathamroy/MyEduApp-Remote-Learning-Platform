@@ -5,6 +5,10 @@ import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.data.User;
 
+/**
+ * @author Pratham
+ * @feature Basic feature 4 (tokeniser and parser)
+ */
 public class SearchUser {
     private static SearchUser instance;
     private static List<User> users;

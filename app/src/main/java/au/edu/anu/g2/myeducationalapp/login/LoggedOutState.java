@@ -4,6 +4,10 @@ import static android.content.Context.MODE_PRIVATE;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+/**
+ * @author Alvin
+ * @feature Basic feature 1 (login)
+ */
 public class LoggedOutState implements LoginState {
     private final Context context;
 

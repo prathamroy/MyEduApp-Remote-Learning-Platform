@@ -15,6 +15,10 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * @author Divyam
+ * @feature [P2P-DM]
+ */
 public class FirebaseController {
     private final List<Chat> chats = new ArrayList<>();
     private CustomChatAdapter chatAdapter;

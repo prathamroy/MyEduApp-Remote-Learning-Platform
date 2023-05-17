@@ -11,6 +11,10 @@ import java.util.List;
 import au.edu.anu.g2.myeducationalapp.databinding.ReceivedMessageBinding;
 import au.edu.anu.g2.myeducationalapp.databinding.SentMessageBinding;
 
+/**
+ * @author Divyam
+ * @feature [P2P-DM]
+ */
 public class CustomChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final List<Chat> messages;
     private final String senderId;

@@ -19,6 +19,10 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @author Frank
+ * @feature Basic feature 2 (data persistence)
+ */
 public class User implements Comparable<User>, Serializable {
     private final String firstName;
     private final String lastName;

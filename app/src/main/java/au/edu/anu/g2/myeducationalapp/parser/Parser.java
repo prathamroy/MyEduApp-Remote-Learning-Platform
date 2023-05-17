@@ -7,6 +7,10 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * @author Pratham
+ * @feature Basic feature 4 (tokeniser and parser)
+ */
 public class Parser {
     private final Tokenizer tokenizer;
 

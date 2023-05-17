@@ -13,6 +13,10 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * @author Frank
+ * @feature Basic feature 2 (data persistence)
+ */
 public class Course implements Comparable<Course>, Serializable {
     private final String name;
     private final Discipline discipline;

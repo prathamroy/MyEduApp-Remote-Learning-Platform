@@ -5,6 +5,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * @author Alvin
+ * @feature Basic feature 1 (login)
+ */
 public class LoggedInState implements LoginState {
     private final Context context;
 

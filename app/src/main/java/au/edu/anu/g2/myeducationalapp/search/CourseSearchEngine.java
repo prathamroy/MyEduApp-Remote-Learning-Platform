@@ -1,5 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.search;
 
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search)
+ */
 public class CourseSearchEngine extends TreeSearchEngine {
     private static CourseSearchEngine instance;
 

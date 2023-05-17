@@ -2,6 +2,10 @@ package au.edu.anu.g2.myeducationalapp.tree;
 
 import static au.edu.anu.g2.myeducationalapp.tree.RedBlackColour.*;
 
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search), red-black tree and [Data-Deletion]
+ */
 public class RedBlackTree<T extends Comparable<T>> implements Tree<T> {
     private RedBlackTreeNode<T> root;
 

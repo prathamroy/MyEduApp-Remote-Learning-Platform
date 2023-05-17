@@ -2,6 +2,10 @@ package au.edu.anu.g2.myeducationalapp.p2p;
 
 import java.util.Date;
 
+/**
+ * @author Divyam
+ * @feature [P2P-DM]
+ */
 public class Chat implements Comparable<Chat> {
     private final String message;
     private final String senderID;
