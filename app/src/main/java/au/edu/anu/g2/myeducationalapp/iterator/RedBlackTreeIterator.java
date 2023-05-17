@@ -2,9 +2,13 @@ package au.edu.anu.g2.myeducationalapp.iterator;
 
 import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search) and red-black tree
+ */
 public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T> {
     private RedBlackTreeNode<T> node;
-    private RedBlackTreeNode<T> end;
+    private final RedBlackTreeNode<T> end;
     boolean checkedForNext = false; // Required to make it O(1)
     private RedBlackTreeNode<T> succ;
 

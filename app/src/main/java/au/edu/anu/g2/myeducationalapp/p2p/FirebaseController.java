@@ -15,18 +15,20 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * @author Divyam
+ * @feature [P2P-DM]
+ */
 public class FirebaseController {
-    private List<Chat> chats = new ArrayList<>();
+    private final List<Chat> chats = new ArrayList<>();
     private CustomChatAdapter chatAdapter;
     private RecyclerView recyclerView;
-    private LinearLayoutManager layoutManager;
-    private String senderId;
 
-    public FirebaseController(String senderId, Context conversationContext, RecyclerView recyclerView) {
-        this.senderId = senderId;
-        this.chatAdapter = new CustomChatAdapter(chats, this.senderId);
+    public FirebaseController(String senderId, Context conversationContext,
+                              RecyclerView recyclerView) {
+        this.chatAdapter = new CustomChatAdapter(chats, senderId);
         this.recyclerView = recyclerView;
-        this.layoutManager = new LinearLayoutManager(conversationContext);
+        LinearLayoutManager layoutManager = new LinearLayoutManager(conversationContext);
         this.recyclerView.setLayoutManager(layoutManager);
         this.recyclerView.setAdapter(chatAdapter);
     }

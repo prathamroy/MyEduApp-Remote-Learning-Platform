@@ -25,24 +25,8 @@ import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class LoginActivity extends AppCompatActivity {
-    static final String EMAIL_VALID =
-            "Please ensure that email is not null and valid (must be a Gmail or ANU address)";
-    private static final String LOGIN_SUCCESSFUL =
-            "Login Successful!";
-    private static final String ENTER_EMAIL =
-            "Please enter your registered email address";
-    static final String STH_WENT_WRONG =
-            "Something went wrong :( Check your details.";
-    private static final String FORGOT_PASSWD_MSG =
-            "If the email address is registered, a password reset email will be sent shortly.";
-    private static final String PASSWD_VALID =
-            "Please enter your password";
-
     private EditText loginEmail, loginPassword;
-    private TextView signupRedirectText;
-    private Button loginButton;
     private FirebaseAuth auth;
-    private TextView forgotPassword;
     private SharedPreferences preferences;
 
     @Override
@@ -53,9 +37,9 @@ public class LoginActivity extends AppCompatActivity {
 
         loginEmail = findViewById(R.id.login_email);
         loginPassword = findViewById(R.id.login_password);
-        loginButton = findViewById(R.id.login_button);
-        signupRedirectText = findViewById(R.id.sign_up_redirect_text);
-        forgotPassword = findViewById(R.id.forgot_password);
+        Button loginButton = findViewById(R.id.login_button);
+        TextView signupRedirectText = findViewById(R.id.sign_up_redirect_text);
+        TextView forgotPassword = findViewById(R.id.forgot_password);
 
         auth = FirebaseAuth.getInstance();
 
@@ -70,10 +54,10 @@ public class LoginActivity extends AppCompatActivity {
                 if (email.isEmpty()
                         || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
                         || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    loginEmail.setError(EMAIL_VALID);
+                    loginEmail.setError(getString(R.string.email_valid));
                 }
                 else if (password.isEmpty()) {
-                    loginPassword.setError(PASSWD_VALID);
+                    loginPassword.setError(getString(R.string.passwd_valid));
                 }
                 else {
                     signIn(email, password);
@@ -109,18 +93,18 @@ public class LoginActivity extends AppCompatActivity {
 
                         // check for email validity
                         if (TextUtils.isEmpty(userEmail) && !Patterns.EMAIL_ADDRESS.matcher(userEmail).matches()){
-                            Toast.makeText(LoginActivity.this, ENTER_EMAIL, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.enter_email), Toast.LENGTH_SHORT).show();
                             return;
                         }
                         else if (!userEmail.endsWith("anu.edu.au") && !userEmail.endsWith("gmail.com")) {
-                            Toast.makeText(LoginActivity.this, EMAIL_VALID, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.email_valid), Toast.LENGTH_SHORT).show();
                             return;
                         }
                         FirebaseAuth.getInstance().sendPasswordResetEmail(userEmail)
                                 .addOnCompleteListener(new OnCompleteListener<Void>() {
                             @Override
                             public void onComplete(@NonNull Task<Void> task) {
-                                Toast.makeText(LoginActivity.this, FORGOT_PASSWD_MSG, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(LoginActivity.this, getString(R.string.forgot_passwd_msg), Toast.LENGTH_SHORT).show();
                                 dialog.dismiss();
                             }
                         });
@@ -154,7 +138,7 @@ public class LoginActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            Toast.makeText(LoginActivity.this, LOGIN_SUCCESSFUL, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.login_successful), Toast.LENGTH_SHORT).show();
                             FirebaseUser user = auth.getCurrentUser();
                             Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -176,7 +160,7 @@ public class LoginActivity extends AppCompatActivity {
                                     });
                         }
                         else {
-                            Toast.makeText(LoginActivity.this, STH_WENT_WRONG, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.sth_went_wrong), Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

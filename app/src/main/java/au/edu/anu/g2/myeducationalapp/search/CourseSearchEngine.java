@@ -1,8 +1,9 @@
 package au.edu.anu.g2.myeducationalapp.search;
 
-import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
-import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
-
+/**
+ * @author Cormac
+ * @feature Basic feature 4 (search)
+ */
 public class CourseSearchEngine extends TreeSearchEngine {
     private static CourseSearchEngine instance;
 
@@ -20,6 +21,9 @@ public class CourseSearchEngine extends TreeSearchEngine {
         return instance;
     }
 
+    /**
+     * Reset the search engine.
+     */
     public void reset() {
         instance = new CourseSearchEngine();
     }

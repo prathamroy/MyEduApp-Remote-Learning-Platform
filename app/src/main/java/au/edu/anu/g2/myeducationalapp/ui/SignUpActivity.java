@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.telephony.PhoneNumberUtils;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
@@ -24,20 +23,8 @@ import java.util.HashMap;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
-import static au.edu.anu.g2.myeducationalapp.ui.LoginActivity.*;
 
 public class SignUpActivity extends AppCompatActivity {
-    private static final String PASSWD_VALID =
-            "Please ensure that the password is not empty and is at least 8 characters long";
-    private static final String REG_SUCCESSFUL =
-            "Successfully Registered! Welcome to myEduApp";
-    private static final String FIRST_NAME_VALID =
-            "Please enter your first name";
-    private static final String LAST_NAME_VALID =
-            "Please enter your last name";
-    private static final String TEL_VALID =
-            "Please enter a valid Australian mobile phone number, starting with +614 or 04";
-
     private FirebaseAuth auth;
     private EditText signupEmail, signupPassword, signupFirstName, signUpLastName, signUpTel;
 
@@ -68,19 +55,19 @@ public class SignUpActivity extends AppCompatActivity {
                 if (email.isEmpty()
                         || (!email.endsWith("gmail.com") && !email.endsWith("anu.edu.au"))
                         || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    signupEmail.setError(EMAIL_VALID);
+                    signupEmail.setError(getString(R.string.email_valid));
                 }
                 else if (password.isEmpty() || password.length() < 8) {
-                    signupPassword.setError(PASSWD_VALID);
+                    signupPassword.setError(getString(R.string.passwd_valid_signup));
                 }
                 else if (firstName.isEmpty()) {
-                    signupFirstName.setError(FIRST_NAME_VALID);
+                    signupFirstName.setError(getString(R.string.first_name_valid));
                 }
                 else if (lastName.isEmpty()) {
-                    signUpLastName.setError(LAST_NAME_VALID);
+                    signUpLastName.setError(getString(R.string.last_name_valid));
                 }
                 else if (tel.isEmpty() || !telIsValid(tel)) {
-                    signUpTel.setError(TEL_VALID);
+                    signUpTel.setError(getString(R.string.tel_valid));
                 }
                 else {
                     // Convert the phone number into Australian national format
@@ -94,7 +81,7 @@ public class SignUpActivity extends AppCompatActivity {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
-                                Toast.makeText(SignUpActivity.this, REG_SUCCESSFUL,
+                                Toast.makeText(SignUpActivity.this, getString(R.string.reg_successful),
                                         Toast.LENGTH_SHORT).show();
                                 FirebaseUser user = auth.getCurrentUser();
                                 Intent intent = new Intent(SignUpActivity.this, DashboardActivity.class);
@@ -123,7 +110,7 @@ public class SignUpActivity extends AppCompatActivity {
                                         });
                             }
                             else {
-                                Toast.makeText(SignUpActivity.this, STH_WENT_WRONG, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this, getString(R.string.sth_went_wrong), Toast.LENGTH_SHORT).show();
                             }
                         }
                     });

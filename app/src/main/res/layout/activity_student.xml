@@ -194,18 +194,19 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
+        android:layout_marginBottom="64dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/student_enrolment"
         app:layout_constraintBottom_toBottomOf="parent" />
 
-    <Switch
-        android:id="@+id/p2pRestrictSwitch"
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/p2p_restrict_switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="p2p restrict"
-        tools:layout_editor_absoluteX="307dp"
-        tools:layout_editor_absoluteY="23dp"
-        tools:ignore="MissingConstraints" />
-
+        android:text="@string/restrict_p2p_messaging"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enrolment_list"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

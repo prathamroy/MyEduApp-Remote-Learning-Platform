@@ -7,11 +7,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -32,14 +30,10 @@ import au.edu.anu.g2.myeducationalapp.p2p.Sender;
 
 public class ConversationActivity extends AppCompatActivity {
     private User receivingUser;
-    private TextView receiverEmail;
-    private SharedPreferences preferences;
     private Sender sender;
     private LoginSystem loginSystem;
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private TextView sentMessage;
-    private ImageButton sendButton;
-    private RecyclerView recyclerView;
     private FloatingActionButton userInfo, blockButton, unblockButton;
     private TextView blockUserText;
     private String receiverId;
@@ -47,19 +41,19 @@ public class ConversationActivity extends AppCompatActivity {
     private FirebaseController firebaseController;
     private boolean infoClicked = false;
     private static volatile boolean hasBlocked, isBlocked = false;
-    private Switch switchButton;
     private boolean hasSenderEnabledRestriction;
     private boolean haveCommonEnrollment;
     private boolean hasReceiverEnabledRestriction;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
-        receiverEmail = findViewById(R.id.receiver_user);
+        TextView receiverEmail = findViewById(R.id.receiver_user);
         sentMessage = findViewById(R.id.sent_msg);
-        sendButton = findViewById(R.id.send_button);
-        recyclerView = findViewById(R.id.recycler_view);
+        ImageButton sendButton = findViewById(R.id.send_button);
+        RecyclerView recyclerView = findViewById(R.id.recycler_view);
         userInfo = findViewById(R.id.info_button);
         blockButton = findViewById(R.id.block_button);
         blockUserText = findViewById(R.id.block_user_text);
@@ -73,7 +67,6 @@ public class ConversationActivity extends AppCompatActivity {
         loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         sender = new Sender(loginSystem.getCurrentUserID(getApplicationContext()));
         sender.setReceivingUserEmail(receivingUser.getEmail());
-        preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
         // Load the conversation
         getReceiverId();
@@ -163,7 +156,7 @@ public class ConversationActivity extends AppCompatActivity {
         @Override
         public void run() {
             while (true) {
-                checkSenderReceiverCommonEnrollment();
+                checkSenderReceiverCommonEnrolment();
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -206,11 +199,15 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
-    private void checkSenderReceiverCommonEnrollment() {
+
+    /**
+     * Check if the sender and the recipient has common enrolments, then perform relevant actions.
+     */
+    private void checkSenderReceiverCommonEnrolment() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
             try {
-                return sender.checkAnyCommonEnrollment();
+                return sender.checkAnyCommonEnrolment();
             } catch (ExecutionException | InterruptedException e) {
                 return false;
             }
@@ -219,6 +216,10 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
+
+    /**
+     * Check if the sender has enable P2P restriction, then perform relevant actions.
+     */
     private void hasSenderEnabledRestriction() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
@@ -232,6 +233,10 @@ public class ConversationActivity extends AppCompatActivity {
             executor.shutdown();
         });
     }
+
+    /**
+     * Check if the recipient has enable P2P restriction, then perform relevant actions.
+     */
     private void hasReceiverEnabledRestriction() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CompletableFuture.supplyAsync(() -> {
@@ -246,12 +251,11 @@ public class ConversationActivity extends AppCompatActivity {
         });
     }
 
-
     /**
      * When the info button at the top-right corner is pressed, provide the option to block
      * or to unblock the user.
      */
-    void blockListeners(){
+    void blockListeners() {
         userInfo.setOnClickListener(view -> {
             if (!infoClicked) {
                 infoClicked = true;

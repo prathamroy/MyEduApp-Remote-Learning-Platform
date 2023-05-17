@@ -21,6 +21,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 
+/**
+ * @author Frank
+ * @feature Basic feature 2 (data persistence), [FB-Persist]
+ */
 public class DataManager {
     private static DataManager instance;
     private final Context context;

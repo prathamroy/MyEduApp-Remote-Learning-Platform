@@ -51,23 +51,22 @@ public class SearchUserActivity extends AppCompatActivity {
         List<User> userData = new ArrayList<>();
 
         Spinner dropdownMenu = findViewById(R.id.search_user_type);
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+                R.array.search_user_type, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         dropdownMenu.setAdapter(adapter);
         dropdownMenu.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 searchOption[0] = position;
-                // Perform any actions based on the selected option
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                // Handle case where nothing is selected (optional)
-            }
+            public void onNothingSelected(AdapterView<?> parent) {}
         });
 
-        ArrayAdapter<User> listAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, results[0]) {
+        ArrayAdapter<User> listAdapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, results[0]) {
             @NonNull
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
@@ -155,7 +154,8 @@ public class SearchUserActivity extends AppCompatActivity {
                     if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
                         results1 = new ArrayList<>();
                         for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getFirstName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                            if (participant.getFirstName().toLowerCase().startsWith(
+                                    query.getSearchValue().toLowerCase())) {
                                 results1.add(participant);
                             }
                         }
@@ -163,7 +163,8 @@ public class SearchUserActivity extends AppCompatActivity {
                     } else if (query.getSearchTerm() == SearchTerm.LAST_NAME) {
                         results1 = new ArrayList<>();
                         for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getLastName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                            if (participant.getLastName().toLowerCase().startsWith(
+                                    query.getSearchValue().toLowerCase())) {
                                 results1.add(participant);
                             }
                         }
@@ -171,20 +172,24 @@ public class SearchUserActivity extends AppCompatActivity {
                     } else if (query.getSearchTerm() == SearchTerm.PHONE_NUMBER) {
                         results1 = new ArrayList<>();
                         for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getTel().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                            if (participant.getTel().toLowerCase().startsWith(
+                                    query.getSearchValue().toLowerCase())) {
                                 results1.add(participant);
                             }
                         }
-                        Toast.makeText(SearchUserActivity.this, "phone" + results1.size(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SearchUserActivity.this, "phone"
+                                + results1.size(), Toast.LENGTH_SHORT).show();
                         results[0] = results1;
                     } else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
                         results1 = new ArrayList<>();
                         for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getEmail().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
+                            if (participant.getEmail().toLowerCase().startsWith(
+                                    query.getSearchValue().toLowerCase())) {
                                 results1.add(participant);
                             }
                         }
-                        Toast.makeText(SearchUserActivity.this, "email" + results1.size(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SearchUserActivity.this,
+                                "email" + results1.size(), Toast.LENGTH_SHORT).show();
                         results[0] = results1;
                     }
                     listAdapter.addAll(results1);

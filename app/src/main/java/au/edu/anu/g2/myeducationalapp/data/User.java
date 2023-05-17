@@ -19,6 +19,10 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @author Frank
+ * @feature Basic feature 2 (data persistence)
+ */
 public class User implements Comparable<User>, Serializable {
     private final String firstName;
     private final String lastName;
@@ -40,8 +44,20 @@ public class User implements Comparable<User>, Serializable {
         return lastName;
     }
 
+    /**
+     * Get the full name of the user for display.
+     * @return first name and last name of the user
+     */
     public String getName() {
         return firstName + " " + lastName;
+    }
+
+    /**
+     * Get the full name of the user for sorting and ordering.
+     * @return last name and first name of the user combined
+     */
+    public String getFullName() {
+        return getLastName() + getFirstName();
     }
 
     public String getEmail() {
@@ -139,15 +155,17 @@ public class User implements Comparable<User>, Serializable {
         return rtn;
     }
 
-    public String getFullName() {
-        return getLastName() + getFirstName();
-    }
-
     @Override
     public int compareTo(User o) {
         return this.getFullName().compareTo(o.getFullName());
     }
 
+    /**
+     * Two users are equal when they have the same email address. This is founded on the assumption
+     * that there cannot be multiple account registered with the same email address.
+     * @param obj any object to be compared with this user
+     * @return whether the user and the object are equal
+     */
     @Override
     public boolean equals(@Nullable Object obj) {
         if (obj instanceof User) {

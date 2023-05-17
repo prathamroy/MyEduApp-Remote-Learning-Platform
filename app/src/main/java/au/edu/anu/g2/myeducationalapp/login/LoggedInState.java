@@ -5,6 +5,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * @author Alvin
+ * @feature Basic feature 1 (login)
+ */
 public class LoggedInState implements LoginState {
     private final Context context;
 
@@ -31,9 +35,11 @@ public class LoggedInState implements LoginState {
      */
     @Override
     public boolean logout() {
-        SharedPreferences sharedPrefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+        SharedPreferences sharedPrefs =
+                context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         if (sharedPrefs != null) {
-            SharedPreferences.Editor editor = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
+            SharedPreferences.Editor editor =
+                    context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).edit();
             if (editor != null) {
                 editor.remove("email");
                 editor.remove("password");
