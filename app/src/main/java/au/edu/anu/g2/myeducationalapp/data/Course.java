@@ -54,12 +54,19 @@ public class Course implements Comparable<Course>, Serializable {
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject course = jsonArray.getJSONObject(i);
             if (course.getString("code").equals(courseCode)) {
+                int units;
+                try {
+                    units = Integer.parseInt(course.getString("units"));
+                } catch (NumberFormatException e) {
+                    units = 6; // Default value if parsing fails
+                }
+
                 return new Course(
                         course.getString("title"),
                         courseCode.substring(0, 4),
                         courseCode.substring(4),
                         course.getString("offered by"),
-                        Integer.parseInt(course.getString("units")),
+                        units,
                         course.getString("terms offered"),
                         course.getString("url"),
                         course.getString("convener")

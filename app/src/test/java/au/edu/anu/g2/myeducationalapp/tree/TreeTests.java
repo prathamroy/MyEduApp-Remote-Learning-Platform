@@ -51,4 +51,16 @@ public class TreeTests {
             tree.delete(tree.find(i));
         }
     }
+
+    @Test
+    public void testSpeed() {
+        long startTime = System.currentTimeMillis();
+        RedBlackTree<String> tree = new RedBlackTree<>();
+        for (int i = 1; i <= 3000; i++) {
+            tree.insert("COMP1100");
+        }
+        long endTime = System.currentTimeMillis();
+        long executionTime = endTime - startTime;
+        System.out.println("Execution time: " + executionTime + " milliseconds");
+    }
 }
