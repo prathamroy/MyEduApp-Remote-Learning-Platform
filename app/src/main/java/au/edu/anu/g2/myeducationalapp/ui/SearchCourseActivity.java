@@ -1,6 +1,7 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.content.Intent;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
@@ -44,13 +45,14 @@ public class SearchCourseActivity extends AppCompatActivity {
     private ArrayList<Course> searchResultsArray;
     private ArrayAdapter<Course> adapter;
 
-    private static final int LOAD_DELAY = 20; // How many ms between each load
-    private static final int LOAD_COUNT = 50; // How many courses to add
+    private static final int LOAD_DELAY = 1000; // How many ms between each load
+    private static final int LOAD_COUNT = 10; // How many courses to add
     private int loadIdx = 0;
     private Handler handler;
     private List<String> courseCodes;
     private Map<String, Course> courseMap = new HashMap<>();
     private String lastQuery = "";
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,7 +62,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
         List<Course> courses = new ArrayList<>();
         try {
-             courseCodes = Course.getAllCourseCodes(getApplicationContext());
+            courseCodes = Course.getAllCourseCodes(getApplicationContext());
         } catch (IOException | JSONException e) {
             throw new RuntimeException(e);
         }
@@ -69,7 +71,6 @@ public class SearchCourseActivity extends AppCompatActivity {
         handler = new Handler();
         loadIdx = 0;
 
-        loadCourses();
 
         searchPrompt = findViewById(R.id.search_prompt);
         searchResults = findViewById(R.id.search_results);
@@ -129,10 +130,12 @@ public class SearchCourseActivity extends AppCompatActivity {
 
         searchPrompt.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
 
             @Override
             public void afterTextChanged(Editable s) {
@@ -141,52 +144,62 @@ public class SearchCourseActivity extends AppCompatActivity {
                 searchResultsArray.clear();
 
                 RedBlackTreeIterator<String> it = engine.search(query);
-                while (it.hasNext() && searchResultsArray.size() < 20) {
+                while (it.hasNext()) {
                     searchResultsArray.add(courseMap.get(it.next()));
                 }
 
                 adapter.notifyDataSetChanged();
             }
         });
+
+        new LoadCoursesTask().execute();
     }
-    
+
     private void loadCourses() {
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                // Load the next batch of courses into the tree/map
-                int endIndex = Math.min(loadIdx + LOAD_COUNT, courseCodes.size());
-                for (int i = loadIdx; i < endIndex; i++) {
-                    String courseCode = courseCodes.get(i);
-                    try {
-                        Course course = Course.getCourse(courseCode, getApplicationContext());
-                        String key = course.getDiscipline() + course.getCode();
-                        courseMap.put(key, course);
-                        engine.insert(key);
+        // Load a batch of courses via Async
+        LoadCoursesTask loadCoursesTask = new LoadCoursesTask();
+        loadCoursesTask.execute();
+    }
 
-                        searchResultsArray.add(course);
+    private class LoadCoursesTask extends AsyncTask<Void, Void, Void> {
+        // Load a batch of courses
+        @Override
+        protected Void doInBackground(Void... params) {
+            int endIndex = Math.min(loadIdx + LOAD_COUNT, courseCodes.size());
+            for (int i = loadIdx; i < endIndex; i++) {
+                String courseCode = courseCodes.get(i);
+                try {
+                    Course course = Course.getCourse(courseCode, getApplicationContext());
+                    String key = course.getDiscipline() + course.getCode();
+                    courseMap.put(key, course);
+                    engine.insert(key);
 
-                    } catch (IOException | JSONException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-
-                loadIdx = endIndex;
-
-                // Re-add courses to the adapter
-                searchResultsArray.clear();
-
-                RedBlackTreeIterator<String> it = engine.search(lastQuery);
-                while (it.hasNext() && searchResultsArray.size() < 20) {
-                    searchResultsArray.add(courseMap.get(it.next()));
-                }
-                adapter.notifyDataSetChanged();
-
-                // Schedule next batch if there are courses left
-                if (loadIdx < courseCodes.size()) {
-                    loadCourses();
+                    searchResultsArray.add(course);
+                } catch (IOException | JSONException e) {
+                    throw new RuntimeException(e);
                 }
             }
-        }, LOAD_DELAY);
+
+            loadIdx = endIndex;
+
+            // Load search results in the background
+            RedBlackTreeIterator<String> it = engine.search(lastQuery);
+            searchResultsArray.clear();
+            while (it.hasNext()) {
+                searchResultsArray.add(courseMap.get(it.next()));
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void result) {
+            // Update UI on the main thread
+            adapter.notifyDataSetChanged();
+
+            // Schedule next batch if there are courses left
+            if (loadIdx < courseCodes.size()) {
+                loadCourses();
+            }
+        }
     }
 }
