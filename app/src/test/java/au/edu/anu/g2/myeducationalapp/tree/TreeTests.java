@@ -55,9 +55,9 @@ public class TreeTests {
     @Test
     public void testSpeed() {
         long startTime = System.currentTimeMillis();
-        RedBlackTree<String> tree = new RedBlackTree<>();
+        RedBlackTree<Integer> tree = new RedBlackTree<>();
         for (int i = 1; i <= 3000; i++) {
-            tree.insert("COMP1100");
+            tree.insert(i);
         }
         long endTime = System.currentTimeMillis();
         long executionTime = endTime - startTime;
