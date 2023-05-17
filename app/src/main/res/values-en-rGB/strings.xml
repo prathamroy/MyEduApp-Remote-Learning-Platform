@@ -46,7 +46,7 @@
     <string name="last_name">Surname</string>
     <string name="role">Role</string>
     <string name="program_enrolment">Programme Enrolment</string>
-    <string name="course_subtitle">Check out the enrolled courses in which you have enrolled.</string>
+    <string name="course_subtitle">Check out the courses in which you have enrolled.</string>
     <string name="email_address">Email address</string>
     <string name="phone_number">Phone number</string>
     <string name="find_user">Find user</string>
@@ -55,7 +55,7 @@
     <string name="user_details_title">User Details</string>
     <string name="user_details_subtitle">Check out the information of the user, common course enrolments and contact them through peer-to-peer messaging.</string>
     <string name="enrolled_programs">Enrolled programmes</string>
-    <string name="delete">delete</string>
+    <string name="delete">Delete</string>
     <string-array name="search_user_type">
         <item>Forename</item>
         <item>Surname</item>
@@ -69,7 +69,7 @@
     <string name="credit_points">Credit points</string>
     <string name="staff_members">Staff members</string>
     <string name="url">URL</string>
-    <string name="course_convener">Course convener</string>
+    <string name="course_convenor">Course convenor</string>
     <string name="offered_by">Offered by</string>
     <string name="term">Term</string>
     <string name="course_code">Course code</string>
@@ -89,13 +89,13 @@
     <string name="already_enrolled">You have already enrolled in the course</string>
     <string name="logout_successful">Logout successful!</string>
     <string name="email_valid">Please ensure that email is not null and valid (must be a Gmail or ANU address)</string>
-    <string name="login_successful">Login Successful!</string>
+    <string name="login_successful">Login successful!</string>
     <string name="enter_email">Please enter your registered email address</string>
     <string name="sth_went_wrong">Something went wrong :( Check your details.</string>
     <string name="forgot_passwd_msg">If the email address is registered, a password reset email will be sent shortly.</string>
     <string name="passwd_valid">Please enter your password</string>
     <string name="passwd_valid_signup">Please ensure that the password is not empty and is at least 8 characters long</string>
-    <string name="reg_successful">Successfully Registered! Welcome to myEduApp</string>
+    <string name="reg_successful">Successfully registered! Welcome to MyEduApp</string>
     <string name="first_name_valid">Please enter your forename</string>
     <string name="last_name_valid">Please enter your surname</string>
     <string name="tel_valid">Please enter a valid Australian mobile phone number, starting with +614 or 04</string>
