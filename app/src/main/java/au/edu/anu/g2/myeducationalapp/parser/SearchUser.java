@@ -5,6 +5,8 @@ import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.data.User;
 
+import static au.edu.anu.g2.myeducationalapp.parser.Parser.SearchTerm.*;
+
 /**
  * @author Pratham
  * @feature Basic feature 4 (tokeniser and parser)
@@ -24,12 +26,40 @@ public class SearchUser {
         return instance;
     }
 
+    /**
+     * Set the source of data with a particular list of users.
+     * @param users a List of users
+     */
     public void setData(List<User> users) {
         SearchUser.users = users;
     }
 
+    /**
+     * Retrieve the total number of users in the dataset.
+     * @return size of the user dataset
+     */
     public int getUsers() {
         return users.size();
+    }
+
+    /**
+     * Given the type of attribute as the search criterion, perform the search for the user dataset.
+     * @param type search criterion
+     * @param str search input
+     * @return list of users as the result
+     */
+    public List<User> search(int type, String str) {
+        List<User> results = new ArrayList<>();
+
+        switch (type) {
+            case FIRST_NAME: results = searchByFirstName(str); break;
+            case LAST_NAME: results = searchByLastName(str); break;
+            case PHONE_NUMBER: results = searchByPhoneNumber(str); break;
+            case EMAIL_ADDRESS: results = searchByEmailAddress(str); break;
+            default: break;
+        }
+
+        return results;
     }
 
     /**
@@ -37,7 +67,7 @@ public class SearchUser {
      * @param firstName first name of the person to be queried
      * @return a list of people with matching first names
      */
-    public synchronized List<User> searchByFirstName(String firstName) {
+    public List<User> searchByFirstName(String firstName) {
         List<User> results = new ArrayList<>();
         for (User participant : users) {
             if (participant.getFirstName().toLowerCase().startsWith(firstName.toLowerCase())) {

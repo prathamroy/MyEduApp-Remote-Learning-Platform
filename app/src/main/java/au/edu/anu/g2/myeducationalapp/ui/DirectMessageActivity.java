@@ -33,6 +33,8 @@ import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.parser.Parser;
 import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 
+import static au.edu.anu.g2.myeducationalapp.parser.Parser.SearchTerm.*;
+
 public class DirectMessageActivity extends AppCompatActivity {
     private ListView userList;
     private String currentUser;
@@ -48,7 +50,6 @@ public class DirectMessageActivity extends AppCompatActivity {
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
         getToken();
-        ArrayList<User> userData = new ArrayList<>();
 
         final int[] searchOption = new int[1];
         Spinner dropdownMenu = findViewById(R.id.chat_with_peers_input_type);
@@ -83,7 +84,7 @@ public class DirectMessageActivity extends AppCompatActivity {
 
                 TextView nameItem = convertView.findViewById(R.id.user_name_item);
                 TextView emailItem = convertView.findViewById(R.id.user_email_item);
-                User user = (User) getItem(position);
+                User user = getItem(position);
                 String fullName = user.getFirstName() + " " + user.getLastName();
 
                 nameItem.setText(fullName);
@@ -104,7 +105,6 @@ public class DirectMessageActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                SearchUser dataModel = SearchUser.getInstance();
                 String queryString;
 
                 if (s.toString().trim().isEmpty()) {
@@ -114,62 +114,25 @@ public class DirectMessageActivity extends AppCompatActivity {
 
                 String searchInputString = searchInput.getText().toString().trim();
                 switch (searchOption[0]) {
-                    case 0: queryString = "first_name='" + searchInputString + "'"; break;
-                    case 1: queryString = "last_name='" + searchInputString + "'"; break;
-                    case 2: queryString = "phone_number='" + searchInputString + "'"; break;
-                    case 3: queryString = "email_address='" + searchInputString + "'"; break;
+                    case FIRST_NAME: queryString = "first_name='" + searchInputString + "'"; break;
+                    case LAST_NAME: queryString = "last_name='" + searchInputString + "'"; break;
+                    case PHONE_NUMBER: queryString = "phone_number='" + searchInputString + "'"; break;
+                    case EMAIL_ADDRESS: queryString = "email_address='" + searchInputString + "'"; break;
                     default: queryString = null; break;
                 }
 
                 if (Parser.queryIsValid(queryString)) {
                     adapter.clear();
-
                     Parser.SearchQuery query = Parser.parseSearchQuery(queryString);
-                    dataModel.setData(users);
-                    List<User> results1 = null;
-
-                    if (query.getSearchTerm() == Parser.SearchTerm.FIRST_NAME) {
-                        results1 = new ArrayList<>();
-                        for (User participant : users.toArray(new User[0])) {
-                            if (participant.getFirstName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == Parser.SearchTerm.LAST_NAME) {
-                        results1 = new ArrayList<>();
-                        for (User participant : users.toArray(new User[0])) {
-                            if (participant.getLastName().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == Parser.SearchTerm.PHONE_NUMBER) {
-                        results1 = new ArrayList<>();
-                        for (User participant : users.toArray(new User[0])) {
-                            if (participant.getTel().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == Parser.SearchTerm.EMAIL_ADDRESS) {
-                        results1 = new ArrayList<>();
-                        for (User participant : users.toArray(new User[0])) {
-                            if (participant.getEmail().toLowerCase().startsWith(query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    }
-                    adapter.addAll(results1);
+                    results[0] = SearchUser.getInstance().search(query.getSearchTerm(),
+                            query.getSearchValue().toLowerCase());
+                    adapter.addAll(results[0]);
                 }
                 adapter.notifyDataSetChanged();
             }
 
             @Override
-            public void afterTextChanged(Editable s) {
-
-            }
+            public void afterTextChanged(Editable s) {}
         });
 
         // Switch to the conversation with the specified user when an element in the list is clicked
@@ -226,6 +189,9 @@ public class DirectMessageActivity extends AppCompatActivity {
                             User user = new User(firstName, lastName, email, tel);
                             users.add(user);
                         }
+                        // Set the dataset for searching
+                        SearchUser.getInstance().setData(users);
+                        // Show all users on the screen
                         adapter.addAll(users);
                         adapter.notifyDataSetChanged();
                     }

@@ -14,7 +14,6 @@ import android.widget.ListView;
 import android.widget.MultiAutoCompleteTextView;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,6 +33,8 @@ import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 import au.edu.anu.g2.myeducationalapp.parser.Parser;
 import au.edu.anu.g2.myeducationalapp.parser.Parser.*;
+
+import static au.edu.anu.g2.myeducationalapp.parser.Parser.SearchTerm.*;
 
 public class SearchUserActivity extends AppCompatActivity {
     private SearchUser dataModel;
@@ -102,6 +103,8 @@ public class SearchUserActivity extends AppCompatActivity {
                                 userData.add(user);
                             }
                             listAdapter.addAll(userData);
+                            // Set the dataset for searching
+                            SearchUser.getInstance().setData(userData);
                             listAdapter.notifyDataSetChanged();
                         }
                     }
@@ -124,10 +127,7 @@ public class SearchUserActivity extends AppCompatActivity {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
-
-            @Override
-            public synchronized void afterTextChanged(Editable s) {
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String queryString;
 
                 if (s.toString().trim().isEmpty()) {
@@ -137,65 +137,26 @@ public class SearchUserActivity extends AppCompatActivity {
 
                 String searchInputString = searchInput.getText().toString().trim();
                 switch (searchOption[0]) {
-                    case 0: queryString = "first_name='" + searchInputString + "'"; break;
-                    case 1: queryString = "last_name='" + searchInputString + "'"; break;
-                    case 2: queryString = "phone_number='" + searchInputString + "'"; break;
-                    case 3: queryString = "email_address='" + searchInputString + "'"; break;
+                    case FIRST_NAME: queryString = "first_name='" + searchInputString + "'"; break;
+                    case LAST_NAME: queryString = "last_name='" + searchInputString + "'"; break;
+                    case PHONE_NUMBER: queryString = "phone_number='" + searchInputString + "'"; break;
+                    case EMAIL_ADDRESS: queryString = "email_address='" + searchInputString + "'"; break;
                     default: queryString = null; break;
                 }
 
                 if (Parser.queryIsValid(queryString)) {
                     listAdapter.clear();
-
                     SearchQuery query = Parser.parseSearchQuery(queryString);
                     dataModel.setData(userData);
-                    List<User> results1 = null;
-
-                    if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
-                        results1 = new ArrayList<>();
-                        for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getFirstName().toLowerCase().startsWith(
-                                    query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == SearchTerm.LAST_NAME) {
-                        results1 = new ArrayList<>();
-                        for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getLastName().toLowerCase().startsWith(
-                                    query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == SearchTerm.PHONE_NUMBER) {
-                        results1 = new ArrayList<>();
-                        for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getTel().toLowerCase().startsWith(
-                                    query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        Toast.makeText(SearchUserActivity.this, "phone"
-                                + results1.size(), Toast.LENGTH_SHORT).show();
-                        results[0] = results1;
-                    } else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
-                        results1 = new ArrayList<>();
-                        for (User participant : userData.toArray(new User[0])) {
-                            if (participant.getEmail().toLowerCase().startsWith(
-                                    query.getSearchValue().toLowerCase())) {
-                                results1.add(participant);
-                            }
-                        }
-                        Toast.makeText(SearchUserActivity.this,
-                                "email" + results1.size(), Toast.LENGTH_SHORT).show();
-                        results[0] = results1;
-                    }
-                    listAdapter.addAll(results1);
+                    results[0] = SearchUser.getInstance().search(query.getSearchTerm(),
+                            query.getSearchValue().toLowerCase());
+                    listAdapter.addAll(results[0]);
                 }
                 listAdapter.notifyDataSetChanged();
             }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
         });
 
         listView.setAdapter(listAdapter);
