@@ -93,6 +93,9 @@ By clicking on the **Chat with Peers** icon, a user can access the functionality
 The search for user function is also available for this feature.
 ![Messaging](./images/Messaging.jpeg) <br>
 
+Users also have the option to change their privacy settings for P2P messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
+
+
 The app also supports the landscape layout variant for the UI.
 ![Search horizontal](./images/Search horizontal.jpeg) <br>
 
@@ -181,6 +184,7 @@ General feature 2 [UI-Test]         | Hard       | Espresso integration tests fo
 General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
 General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
 General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
+General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association | Divyam
 General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                     | Divyam
 General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                     | Frank
 
