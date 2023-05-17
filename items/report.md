@@ -93,8 +93,8 @@ By clicking on the **Chat with Peers** icon, a user can access the functionality
 The search for user function is also available for this feature.
 ![Messaging](./images/Messaging.jpeg) <br>
 
-Users also have the option to change their privacy settings for P2P messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
-
+Users also have the option to change their privacy settings for direct messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
+![Restrict](./images/Restrict.jpeg) <br>
 
 The app also supports the landscape layout variant for the UI.
 ![Search horizontal](./images/Search horizontal.jpeg) <br>
@@ -156,6 +156,13 @@ Whenever a user signs up in our app, their info is stored in a firebase document
 
 For the UI, we use a recycler view because it is best suited for a chat messaging use case as it provides the feature of smooth scrolling, is highly customizable and uses less memory due to the limited number of view holders present at a single time. We have designed the UI to have a different appearance for chat messages to differentiate between senders and receiver’s messages on the messaging UI.
 Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initializes this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
+
+In the RegisteredUsers document collection stored in Firebase, a label called "restrictionEnabled" is added to each user. This label indicates whether the user has enabled the restriction feature.
+When a user navigates to the conversationActivity, asynchronous checks are performed on separate threads to verify the following three conditions:
+- Whether the sender has enabled the restriction feature.
+- Whether the receiver has enabled the restriction feature.
+- Whether the sender and receiver have any common enrollments.
+Based on the results of these checks, the sender will be either able or unable to send the message to the receiver.
 
 Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
 
