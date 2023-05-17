@@ -161,7 +161,8 @@ In the RegisteredUsers document collection stored in Firebase, a label called "r
 When a user navigates to the conversationActivity, asynchronous checks are performed on separate threads to verify the following three conditions:
 - Whether the sender has enabled the restriction feature.
 - Whether the receiver has enabled the restriction feature.
-- Whether the sender and receiver have any common enrollments.
+- Whether the sender and receiver have any common enrollments. <br>
+
 Based on the results of these checks, the sender will be either able or unable to send the message to the receiver.
 
 Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
