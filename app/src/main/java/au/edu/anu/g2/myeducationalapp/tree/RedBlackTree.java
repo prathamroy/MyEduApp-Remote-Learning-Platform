@@ -191,7 +191,9 @@ public class RedBlackTree<T extends Comparable<T>> implements Tree<T> {
             node.setParent(parent);
             return node;
         }
-        if (node.getValue().compareTo(current.getValue()) <= 0) {
+        if (node.getValue().compareTo(current.getValue()) == 0) {
+            return current;
+        } else if (node.getValue().compareTo(current.getValue()) < 0) {
             current.setLeftChild(insertRecursive(node, current.getLeftChild(), current));
         }
         else {
