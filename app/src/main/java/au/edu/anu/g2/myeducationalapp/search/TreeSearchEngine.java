@@ -8,7 +8,7 @@ public abstract class TreeSearchEngine implements SearchEngine {
     // Red-black tree containing the data
     final RedBlackTree<String> tree;
 
-    private TreeSearchEngine() {
+    TreeSearchEngine() {
         tree = new RedBlackTree<>();
     }
 

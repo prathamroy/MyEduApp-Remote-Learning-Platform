@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="horizontal"
     tools:context=".ui.DirectMessageActivity">
 
     <androidx.constraintlayout.widget.Guideline
@@ -199,4 +200,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/guideline_vertical_30"
         app:layout_constraintTop_toBottomOf="@id/student_enrolment" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/p2p_restrict_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/restrict_p2p_messaging"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guideline_vertical_30"
+        app:layout_constraintTop_toBottomOf="@id/student_email"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
