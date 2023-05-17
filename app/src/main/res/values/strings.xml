@@ -67,7 +67,6 @@
         <item>Course code</item>
         <item>Name</item>
     </string-array>
-    <string name="title_activity_test">testActivity</string>
     <string name="credit_points">Credit points</string>
     <string name="staff_members">Staff members</string>
     <string name="url">URL</string>
