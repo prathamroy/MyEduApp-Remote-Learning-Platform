@@ -46,7 +46,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
     private static final int LOAD_DELAY = 20; // How many ms between each load
     private static final int LOAD_COUNT = 50; // How many courses to add
-    private int load_idx = 0;
+    private int loadIdx = 0;
     private Handler handler;
     private List<String> courseCodes;
     private Map<String, Course> courseMap = new HashMap<>();
@@ -67,7 +67,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
         engine.reset();
         handler = new Handler();
-        load_idx = 0;
+        loadIdx = 0;
 
         loadCourses();
 
@@ -155,8 +155,8 @@ public class SearchCourseActivity extends AppCompatActivity {
             @Override
             public void run() {
                 // Load the next batch of courses into the tree/map
-                int endIndex = Math.min(load_idx + LOAD_COUNT, courseCodes.size());
-                for (int i = load_idx; i < endIndex; i++) {
+                int endIndex = Math.min(loadIdx + LOAD_COUNT, courseCodes.size());
+                for (int i = loadIdx; i < endIndex; i++) {
                     String courseCode = courseCodes.get(i);
                     try {
                         Course course = Course.getCourse(courseCode, getApplicationContext());
@@ -171,6 +171,8 @@ public class SearchCourseActivity extends AppCompatActivity {
                     }
                 }
 
+                loadIdx = endIndex;
+
                 // Re-add courses to the adapter
                 searchResultsArray.clear();
 
@@ -181,7 +183,7 @@ public class SearchCourseActivity extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
 
                 // Schedule next batch if there are courses left
-                if (load_idx < courseCodes.size()) {
+                if (loadIdx < courseCodes.size()) {
                     loadCourses();
                 }
             }
