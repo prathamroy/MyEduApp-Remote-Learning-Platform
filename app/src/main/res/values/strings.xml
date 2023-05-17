@@ -80,5 +80,26 @@
     <string name="withdraw_from_the_course">Withdraw from the course?</string>
     <string name="yes">Yes</string>
     <string name="are_you_sure">Are you sure you would like to withdraw from the course?</string>
-    <string name="restriction_enabled_by_receiver">You have no common enrollments with user!</string>
+    <string name="restriction_enabled_by_receiver">You have no common enrolments with user!</string>
+    <string name="restrict_p2p_messaging">Restrict P2P messaging</string>
+    <string name="course">Course</string>
+    <string name="course_credit">Course credit: </string>
+    <string name="withdrawal_successful">Successfully withdrawn from the course</string>
+    <string name="withdrawal_failure">Fail to withdraw</string>
+    <string name="enrolment_successful">Successfully enrolled</string>
+    <string name="enrolment_failed">Failed to enrol</string>
+    <string name="already_enrolled">You have already enrolled in the course</string>
+    <string name="logout_successful">Logout successful!</string>
+    <string name="email_valid">Please ensure that email is not null and valid (must be a Gmail or ANU address)</string>
+    <string name="login_successful">Login Successful!</string>
+    <string name="enter_email">Please enter your registered email address</string>
+    <string name="sth_went_wrong">Something went wrong :( Check your details.</string>
+    <string name="forgot_passwd_msg">If the email address is registered, a password reset email will be sent shortly.</string>
+    <string name="passwd_valid">Please enter your password</string>
+    <string name="passwd_valid_signup">Please ensure that the password is not empty and is at least 8 characters long</string>
+    <string name="reg_successful">Successfully Registered! Welcome to myEduApp</string>
+    <string name="first_name_valid">Please enter your first name</string>
+    <string name="last_name_valid">Please enter your last name</string>
+    <string name="tel_valid">Please enter a valid Australian mobile phone number, starting with +614 or 04</string>
+    <string name="no_active_enrolments">No active enrolments</string>
 </resources>

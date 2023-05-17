@@ -21,7 +21,6 @@ import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.data.User;
-import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class UserDetailsActivity extends AppCompatActivity {
     @Override
@@ -54,7 +53,7 @@ public class UserDetailsActivity extends AppCompatActivity {
                             if (courses != null) {
                                 Collections.sort(courses);
                                 if (courses.isEmpty()) {
-                                    finalCourses.add("No active enrolments");
+                                    finalCourses.add(getString(R.string.no_active_enrolments));
                                 }
                                 else {
                                     finalCourses.addAll(courses);

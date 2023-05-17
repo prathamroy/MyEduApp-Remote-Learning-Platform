@@ -12,7 +12,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,18 +26,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 import au.edu.anu.g2.myeducationalapp.R;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.search.CourseSearchEngine;
-import au.edu.anu.g2.myeducationalapp.search.TreeSearchEngine;
 import au.edu.anu.g2.myeducationalapp.data.Course;
 
 public class SearchCourseActivity extends AppCompatActivity {
     private CourseSearchEngine engine;
-    private EditText searchPrompt;
-    private ListView searchResults;
     private ArrayList<Course> searchResultsArray;
     private ArrayAdapter<Course> adapter;
 
@@ -77,8 +72,8 @@ public class SearchCourseActivity extends AppCompatActivity {
             engine.insert(key);
         }
 
-        searchPrompt = findViewById(R.id.search_prompt);
-        searchResults = findViewById(R.id.search_results);
+        EditText searchPrompt = findViewById(R.id.search_prompt);
+        ListView searchResults = findViewById(R.id.search_results);
 
         searchResultsArray = new ArrayList<>();
         RedBlackTreeIterator<String> it = engine.search("");

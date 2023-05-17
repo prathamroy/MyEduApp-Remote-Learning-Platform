@@ -82,6 +82,14 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
         return this.rightChild;
     }
 
+    /**
+     * Finds the lower bound of the specified element in the Red-Black Tree.
+     * The lower bound is defined as the first element in the tree that is greater than or equal
+     * to the specified search element.
+     * This method performs a binary search through the Red-Black Tree to locate the lower bound.
+     * @param search the element to find the lower bound for
+     * @return the node representing the lower bound element, or null if no lower bound is found
+     */
     public RedBlackTreeNode<T> findLowerBound(T search) {
         // Like std::lower_bound, find first element >= search
         if (getValue().compareTo(search) < 0) {

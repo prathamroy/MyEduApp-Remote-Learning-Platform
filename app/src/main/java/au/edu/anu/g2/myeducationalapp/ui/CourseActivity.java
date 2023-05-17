@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,7 +25,6 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
-import com.google.firebase.ktx.Firebase;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,7 +43,8 @@ public class CourseActivity extends AppCompatActivity {
         ListView enrolledCourses = findViewById(R.id.enrolled_courses);
         final List<Course>[] enrolledCoursesList = new List[]{new ArrayList<>()};
 
-        ArrayAdapter<Course> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]) {
+        ArrayAdapter<Course> adapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]) {
             @NonNull
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
@@ -59,7 +58,7 @@ public class CourseActivity extends AppCompatActivity {
                 TextView courseCredit = convertView.findViewById(R.id.course_info_credit);
 
                 Course course = getItem(position);
-                String courseCreditString = "Course credit: " + course.getCreditPoints();
+                String courseCreditString = getString(R.string.course_credit) + course.getCreditPoints();
 
                 courseCode.setText(course.getFullCode());
                 courseName.setText(course.getName());
@@ -81,7 +80,8 @@ public class CourseActivity extends AppCompatActivity {
                     builder.setView(dialogueView);
                     AlertDialog dialogue = builder.create();
 
-                    String newDialogueText = getString(R.string.are_you_sure) + "\n Course: " + course.getFullCode();
+                    String newDialogueText = getString(R.string.are_you_sure)
+                            + "\n" + getString(R.string.course) + ": " + course.getFullCode();
                     dialogueText.setText(newDialogueText);
 
                     cancelButton.setOnClickListener(new View.OnClickListener() {
@@ -108,13 +108,13 @@ public class CourseActivity extends AppCompatActivity {
                                                         @Override
                                                         public void onComplete(@NonNull Task<Void> task) {
                                                             if (task.isSuccessful()) {
-                                                                Toast.makeText(getApplicationContext(), "Successfully withdrawn from the course", Toast.LENGTH_SHORT).show();
+                                                                Toast.makeText(getApplicationContext(), getString(R.string.withdrawal_successful), Toast.LENGTH_SHORT).show();
                                                                 dialogue.dismiss();
                                                                 enrolledCoursesList[0].remove(position);
                                                                 adapter.notifyDataSetChanged();
                                                             }
                                                             else {
-                                                                Toast.makeText(getApplicationContext(), "Fail to withdraw", Toast.LENGTH_SHORT).show();
+                                                                Toast.makeText(getApplicationContext(), getString(R.string.withdrawal_failure), Toast.LENGTH_SHORT).show();
                                                             }
                                                         }
                                                     });
@@ -170,9 +170,5 @@ public class CourseActivity extends AppCompatActivity {
                         }
                     }
                 });
-    }
-
-    private void withdrawFromCourse(String courseFullCode) {
-
     }
 }

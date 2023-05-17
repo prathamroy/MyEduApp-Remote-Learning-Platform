@@ -5,12 +5,10 @@ import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 import au.edu.anu.g2.myeducationalapp.iterator.RedBlackTreeIterator;
 
 public abstract class TreeSearchEngine implements SearchEngine {
-    // Singleton instance of the search engine
-
     // Red-black tree containing the data
     final RedBlackTree<String> tree;
 
-    TreeSearchEngine() {
+    private TreeSearchEngine() {
         tree = new RedBlackTree<>();
     }
 

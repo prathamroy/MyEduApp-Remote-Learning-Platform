@@ -1,19 +1,15 @@
 package au.edu.anu.g2.myeducationalapp.parser;
 
-import android.widget.Toast;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.data.User;
-import au.edu.anu.g2.myeducationalapp.ui.SearchUserActivity;
 
 public class SearchUser {
     private static SearchUser instance;
     private static List<User> users;
 
     private SearchUser() {
-        // TODO: load user data from Firebase
         users = new ArrayList<>();
     }
 
@@ -91,19 +87,4 @@ public class SearchUser {
         }
         return results;
     }
-
-//    /**
-//     * Search for course participants by the course code
-//     * @param course course code to be queried
-//     * @return a list of people enrolled in the course
-//     */
-//    public List<User> searchByCourseEnrolled(String course) {
-//        List<User> results = new ArrayList<>();
-//        for (User participant : courseParticipants) {
-//            if (participant.getCourseEnrolled().toLowerCase().startsWith(getCourseEnrolled.toLowerCase())) {
-//                results.add(participant);
-//            }
-//        }
-//        return results;
-//    }
 }

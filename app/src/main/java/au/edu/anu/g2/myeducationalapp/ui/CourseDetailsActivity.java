@@ -26,7 +26,7 @@ import au.edu.anu.g2.myeducationalapp.data.Course;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 
 public class CourseDetailsActivity extends AppCompatActivity {
-    private TextView courseCode, courseName, discipline, creditPoints, term, offeredBy, convener, url;
+    private TextView url;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,13 +34,13 @@ public class CourseDetailsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_course_details);
 
         Course course = getIntent().getSerializableExtra("chosen_course", Course.class);
-        courseCode = findViewById(R.id.course_code);
-        courseName = findViewById(R.id.course_name);
-        discipline = findViewById(R.id.discipline);
-        creditPoints = findViewById(R.id.credit_points);
-        term = findViewById(R.id.term);
-        offeredBy = findViewById(R.id.offered_by);
-        convener = findViewById(R.id.convener);
+        TextView courseCode = findViewById(R.id.course_code);
+        TextView courseName = findViewById(R.id.course_name);
+        TextView discipline = findViewById(R.id.discipline);
+        TextView creditPoints = findViewById(R.id.credit_points);
+        TextView term = findViewById(R.id.term);
+        TextView offeredBy = findViewById(R.id.offered_by);
+        TextView convener = findViewById(R.id.convener);
         url = findViewById(R.id.url);
 
         setInfo(courseCode, course.getCode());
@@ -71,26 +71,29 @@ public class CourseDetailsActivity extends AppCompatActivity {
                                 List<String> array = (List<String>) qs.getDocuments().get(0).get("enrolledCourses");
 
                                 // Add the new element to the array
-                                if (array != null) {
+                                if (array != null && !array.contains(course.getFullCode())) {
                                     array.add(course.getFullCode());
-                                }
 
-                                // Update the document with the modified array
-                                documentRef.update("enrolledCourses", array)
-                                        .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                            @Override
-                                            public void onSuccess(Void aVoid) {
-                                                // Update successful
-                                                Toast.makeText(getApplicationContext(), "Successfully enrolled", Toast.LENGTH_SHORT).show();
-                                            }
-                                        })
-                                        .addOnFailureListener(new OnFailureListener() {
-                                            @Override
-                                            public void onFailure(@NonNull Exception e) {
-                                                // Update failed
-                                                Toast.makeText(getApplicationContext(), "Failed to enrol", Toast.LENGTH_SHORT).show();
-                                            }
-                                        });
+                                    // Update the document with the modified array
+                                    documentRef.update("enrolledCourses", array)
+                                            .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                                @Override
+                                                public void onSuccess(Void aVoid) {
+                                                    // Update successful
+                                                    Toast.makeText(getApplicationContext(), getString(R.string.enrolment_successful), Toast.LENGTH_SHORT).show();
+                                                }
+                                            })
+                                            .addOnFailureListener(new OnFailureListener() {
+                                                @Override
+                                                public void onFailure(@NonNull Exception e) {
+                                                    // Update failed
+                                                    Toast.makeText(getApplicationContext(), getString(R.string.enrolment_failed), Toast.LENGTH_SHORT).show();
+                                                }
+                                            });
+                                }
+                                else {
+                                    Toast.makeText(getApplicationContext(), getString(R.string.already_enrolled), Toast.LENGTH_SHORT).show();
+                                }
                             }
                         }
                     }

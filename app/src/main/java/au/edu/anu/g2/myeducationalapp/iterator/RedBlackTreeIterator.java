@@ -4,7 +4,7 @@ import au.edu.anu.g2.myeducationalapp.tree.RedBlackTreeNode;
 
 public class RedBlackTreeIterator<T extends Comparable<T>> implements Iterator<T> {
     private RedBlackTreeNode<T> node;
-    private RedBlackTreeNode<T> end;
+    private final RedBlackTreeNode<T> end;
     boolean checkedForNext = false; // Required to make it O(1)
     private RedBlackTreeNode<T> succ;
 

@@ -5,10 +5,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
-
-import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.login.exception.NullFirebaseException;
-import au.edu.anu.g2.myeducationalapp.parser.SearchUser;
 
 public class LoginSystem {
     // Instance of the central login system
@@ -19,7 +16,7 @@ public class LoginSystem {
     private static FirebaseAuth auth;
 
     /**
-     * Initialise the login system based on the Firebase authenticaton status and the current
+     * Initialise the login system based on the Firebase authentication status and the current
      * Android app context, which provides access to SharedPreferences.
      * @param context current Android app context
      */
@@ -140,6 +137,7 @@ public class LoginSystem {
     }
 
     public String getCurrentUserID(Context context) {
-        return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).getString("userID", null);
+        return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE)
+                .getString("userID", null);
     }
 }

@@ -24,8 +24,7 @@ public class Sender implements Subject{
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private String currentMessage;
     private final String senderId;
-    private String receivingUserEmail;
-    private ArrayList<String> enrolledCourses;
+    private final ArrayList<String> enrolledCourses;
 
     public Sender(String senderId) {
         this.senderId = senderId;
@@ -37,7 +36,7 @@ public class Sender implements Subject{
      * Set the receiver ID for the current receiver.
      * @param receiverId Firebase ID for the receiver
      */
-    public void setCurrentReceiver(String receiverId){
+    public void setCurrentReceiver(String receiverId) {
         this.currentReceiver = receiverId;
     }
 
@@ -87,7 +86,7 @@ public class Sender implements Subject{
     /**
      * Block a user.
      */
-    public void blockUser(){
+    public void blockUser() {
         HashMap<String, Object> blocked = new HashMap<>();
         blocked.put("senderId", getSenderId());
         blocked.put("receiverId", currentReceiver);
@@ -98,7 +97,7 @@ public class Sender implements Subject{
     /**
      * Unblock a user.
      */
-    public void unblockUser(){
+    public void unblockUser() {
         if(!receivers.contains(currentReceiver)) {
             attachReceiver(currentReceiver);
         }
@@ -162,7 +161,6 @@ public class Sender implements Subject{
      * @param receivingUserEmail email address of the intended recipient
      */
     public void setReceivingUserEmail(String receivingUserEmail) {
-        this.receivingUserEmail = receivingUserEmail;
     }
 
     /**
@@ -172,7 +170,10 @@ public class Sender implements Subject{
         return senderId;
     }
 
-    void setEnrollments(){
+    /**
+     * Retrieve the active course enrolments of the users.
+     */
+    void setEnrollments() {
         db.collection("RegisteredUsers")
                 .document(senderId)
                 .get()
@@ -180,7 +181,8 @@ public class Sender implements Subject{
                     @Override
                     public void onSuccess(DocumentSnapshot documentSnapshot) {
                         if (documentSnapshot.exists()) {
-                            List<String> courses = (List<String>) documentSnapshot.get("enrolledCourses");
+                            List<String> courses =
+                                    (List<String>) documentSnapshot.get("enrolledCourses");
                             if (courses != null) {
                                 Collections.sort(courses);
                                 if (courses.isEmpty()) {
@@ -196,7 +198,11 @@ public class Sender implements Subject{
                 });
     }
 
-    public boolean checkAnyCommonEnrollment() throws ExecutionException, InterruptedException {
+    /**
+     * Look for common course enrolments between the sender and the recipient.
+     * @return whether the two users have common course enrolments
+     */
+    public boolean checkAnyCommonEnrolment() throws ExecutionException, InterruptedException {
         setEnrollments();
         Task<Boolean> task = db.collection("RegisteredUsers")
                 .document(currentReceiver)
@@ -205,7 +211,8 @@ public class Sender implements Subject{
                     if (task1.isSuccessful()) {
                         DocumentSnapshot documentSnapshot = task1.getResult();
                         if (documentSnapshot.exists()) {
-                            List<String> courses = (List<String>) documentSnapshot.get("enrolledCourses");
+                            List<String> courses =
+                                    (List<String>) documentSnapshot.get("enrolledCourses");
                             if (courses != null) {
                                 Collections.sort(courses);
                                 ArrayList<String> receiverEnrollment = new ArrayList<>();
@@ -231,6 +238,11 @@ public class Sender implements Subject{
 
         return Tasks.await(task);
     }
+
+    /**
+     * Check whether the current user has enable P2P restriction.
+     * @return whether the current user has enable P2P restriction
+     */
     public boolean hasEnabledRestriction() throws ExecutionException, InterruptedException {
         Task<Boolean> task = db.collection("RegisteredUsers")
                 .document(senderId)
@@ -239,9 +251,8 @@ public class Sender implements Subject{
                     if (task1.isSuccessful()) {
                         DocumentSnapshot documentSnapshot = task1.getResult();
                         if (documentSnapshot.exists()) {
-                            String restrictionEnabled = (String) documentSnapshot.get("restrictionEnabled");
+                            String restrictionEnabled = documentSnapshot.getString("restrictionEnabled");
                             return Boolean.parseBoolean(restrictionEnabled);
-
                         } else {
                             Log.d("TAG", "Document does not exist");
                         }
@@ -261,7 +272,7 @@ public class Sender implements Subject{
                     if (task1.isSuccessful()) {
                         DocumentSnapshot documentSnapshot = task1.getResult();
                         if (documentSnapshot.exists()) {
-                            String restrictionEnabled = (String) documentSnapshot.get("restrictionEnabled");
+                            String restrictionEnabled = documentSnapshot.getString("restrictionEnabled");
                             return Boolean.parseBoolean(restrictionEnabled);
 
                         } else {

@@ -1,6 +1,5 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -26,8 +25,6 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class DashboardActivity extends AppCompatActivity {
     private String user;
-    private Button logout;
-    private ImageButton profile, courseInfo, chat, search;
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
 
     // Home page of the app to direct to login activity
@@ -48,7 +45,7 @@ public class DashboardActivity extends AppCompatActivity {
         LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
         // Get back to the main activity after logout
-        logout = findViewById(R.id.logout_button);
+        Button logout = findViewById(R.id.logout_button);
         logout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -57,7 +54,8 @@ public class DashboardActivity extends AppCompatActivity {
                 // Get back to MainActivity
                 Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                Toast.makeText(DashboardActivity.this, "Logout successful!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(DashboardActivity.this, getString(R.string.logout_successful),
+                        Toast.LENGTH_SHORT).show();
                 // Reset the credentials loaded for Firestore
                 FirebaseFirestore db = FirebaseFirestore.getInstance();
                 try {
@@ -84,7 +82,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         /* Buttons to transition to Activity classes for various features */
 
-        profile = findViewById(R.id.student_button);
+        ImageButton profile = findViewById(R.id.student_button);
         profile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -94,7 +92,7 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        courseInfo = findViewById(R.id.course_button);
+        ImageButton courseInfo = findViewById(R.id.course_button);
         courseInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -104,7 +102,7 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        chat = findViewById(R.id.p2p_button);
+        ImageButton chat = findViewById(R.id.p2p_button);
         chat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -114,7 +112,7 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        search = findViewById(R.id.search_button);
+        ImageButton search = findViewById(R.id.search_button);
         search.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

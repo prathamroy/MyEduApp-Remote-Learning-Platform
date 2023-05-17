@@ -3,6 +3,7 @@ package au.edu.anu.g2.myeducationalapp.parser;
 import android.net.ParseException;
 import android.widget.MultiAutoCompleteTextView.Tokenizer;
 
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -14,8 +15,8 @@ public class Parser {
     }
 
     public static class SearchQuery {
-        private int searchTerm;
-        private String searchValue;
+        private final int searchTerm;
+        private final String searchValue;
 
         public SearchQuery(int searchTerm, String searchValue) {
             this.searchTerm = searchTerm;
@@ -38,14 +39,27 @@ public class Parser {
         public static final int EMAIL_ADDRESS = 3;
     }
 
-    private static final String SEARCH_QUERY_REGEX = "(first_name|last_name|phone_number|email_address)='([a-zA-Z0-9@.]+|\\d+)'";
+    private static final String SEARCH_QUERY_REGEX =
+            "(first_name|last_name|phone_number|email_address)='([a-zA-Z0-9@.]+|\\d+)'";
     private static final Pattern SEARCH_QUERY_PATTERN = Pattern.compile(SEARCH_QUERY_REGEX);
 
+    /**
+     * Ensures that the query string is syntactically valid. This helps determine if the query
+     * search should proceed.
+     * @param queryString the query string
+     * @return whether the query string is valid
+     */
     public static boolean queryIsValid(String queryString) {
         Matcher matcher = SEARCH_QUERY_PATTERN.matcher(queryString);
         return matcher.matches();
     }
 
+    /**
+     * Parse the search query.
+     * @param queryString the query string
+     * @return the SearchQuery object created upon parsing
+     * @throws ParseException query string is invalid
+     */
     public static SearchQuery parseSearchQuery(String queryString) throws ParseException {
         Matcher matcher = SEARCH_QUERY_PATTERN.matcher(queryString);
         if (!matcher.matches()) {
@@ -53,7 +67,7 @@ public class Parser {
         }
 
         int searchTerm;
-        switch (matcher.group(1)) {
+        switch (Objects.requireNonNull(matcher.group(1))) {
             case "first_name":
                 searchTerm = SearchTerm.FIRST_NAME;
                 break;

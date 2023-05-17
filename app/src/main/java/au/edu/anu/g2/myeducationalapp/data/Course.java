@@ -42,7 +42,8 @@ public class Course implements Comparable<Course>, Serializable {
      * @return Course object corresponding to the course code
      */
     public static Course getCourse(String courseCode, Context context) throws IOException, JSONException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(context.getAssets().open("courseData.json")));
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(context.getAssets().open("courseData.json")));
         String line;
         StringBuilder stringBuilder = new StringBuilder();
         while ((line = reader.readLine()) != null) {
@@ -74,7 +75,8 @@ public class Course implements Comparable<Course>, Serializable {
      * @return a list of all course codes
      */
     public static List<String> getAllCourseCodes(Context context) throws IOException, JSONException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(context.getAssets().open("courseData.json")));
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(context.getAssets().open("courseData.json")));
         String line;
         StringBuilder stringBuilder = new StringBuilder();
         while ((line = reader.readLine()) != null) {

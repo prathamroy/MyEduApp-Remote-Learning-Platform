@@ -18,7 +18,6 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -29,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import au.edu.anu.g2.myeducationalapp.R;
-import au.edu.anu.g2.myeducationalapp.data.DataManager;
 import au.edu.anu.g2.myeducationalapp.data.User;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
 import au.edu.anu.g2.myeducationalapp.parser.Parser;
@@ -54,7 +52,8 @@ public class DirectMessageActivity extends AppCompatActivity {
 
         final int[] searchOption = new int[1];
         Spinner dropdownMenu = findViewById(R.id.chat_with_peers_input_type);
-        ArrayAdapter<CharSequence> adapter1 = ArrayAdapter.createFromResource(this, R.array.search_user_type, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter1 = ArrayAdapter.createFromResource(this,
+                R.array.search_user_type, android.R.layout.simple_spinner_item);
         adapter1.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         dropdownMenu.setAdapter(adapter1);
         dropdownMenu.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
