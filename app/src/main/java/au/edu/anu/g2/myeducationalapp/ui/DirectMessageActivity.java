@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -53,6 +54,7 @@ public class DirectMessageActivity extends AppCompatActivity {
 
         final int[] searchOption = new int[1];
         Spinner dropdownMenu = findViewById(R.id.chat_with_peers_input_type);
+        EditText inputTextBox = findViewById(R.id.chat_with_peers_input);
         ArrayAdapter<CharSequence> adapter1 = ArrayAdapter.createFromResource(this,
                 R.array.search_user_type, android.R.layout.simple_spinner_item);
         adapter1.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -61,13 +63,24 @@ public class DirectMessageActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 searchOption[0] = position;
-                // Perform any actions based on the selected option
+                // Update the type of input accordingly
+                switch (searchOption[0]) {
+                    case FIRST_NAME:
+                    case LAST_NAME:
+                        inputTextBox.setInputType(InputType.TYPE_CLASS_TEXT);
+                        break;
+                    case PHONE_NUMBER:
+                        inputTextBox.setInputType(InputType.TYPE_CLASS_PHONE);
+                        break;
+                    case EMAIL_ADDRESS:
+                        inputTextBox.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+                        break;
+                    default: break;
+                }
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                // Handle case where nothing is selected (optional)
-            }
+            public void onNothingSelected(AdapterView<?> parent) {}
         });
 
         final List<User>[] results = new List[]{new ArrayList<>()};

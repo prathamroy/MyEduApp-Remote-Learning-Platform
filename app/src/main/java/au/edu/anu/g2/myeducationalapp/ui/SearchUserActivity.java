@@ -3,6 +3,7 @@ package au.edu.anu.g2.myeducationalapp.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -60,6 +61,19 @@ public class SearchUserActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 searchOption[0] = position;
+                switch (searchOption[0]) {
+                    case FIRST_NAME:
+                    case LAST_NAME:
+                        searchInput.setInputType(InputType.TYPE_CLASS_TEXT);
+                        break;
+                    case PHONE_NUMBER:
+                        searchInput.setInputType(InputType.TYPE_CLASS_PHONE);
+                        break;
+                    case EMAIL_ADDRESS:
+                        searchInput.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+                        break;
+                    default: break;
+                }
             }
 
             @Override
