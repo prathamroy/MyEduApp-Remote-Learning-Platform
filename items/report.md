@@ -41,11 +41,12 @@
 
 - u7467739 Divyam Pahuja
   I primarily worked on implementing the following features - 
-    * [General feature 4 [P2P-DM]] Hard Ability to message each other directly in private. UI done by Alvin
+    * [General feature 4 [P2P-DM] Hard Ability to message each other directly in private. UI done by Alvin.
     * [General feature 5 [P2P-Block]] Medium Ability to block others from messaging the user.
-    * [General feature 5 [P2P-Restriction]] Hard Ability to restrict who can message them based on some association
-    * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin
-    * UI animations
+    * [General feature 5 [P2P-Restriction]] Hard Ability to restrict who can message them based on some association.
+    * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin.
+    * UI animations.    
+    * Wrote p2p section of the report.  
   which involves the following code -
     * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
   
