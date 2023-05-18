@@ -23,7 +23,9 @@
 | u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
-- u6427001, Cormac Kikkert, I contributed about 20% of the code. The files I worked on:
+- u6427001 Cormac Kikkert 
+
+  I contributed about 20% of the code. The files I worked on:
   * [Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/Iterator.java)
   * [Red Black Tree Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/RedBlackTreeIterator.java)
   * [Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/SearchEngine.java)
@@ -40,6 +42,7 @@
   These files were written by Cormac entirely, though the Red Black Tree insertion and Deletion code follows the Red Black Tree algorithms    presented in Introduction to Algorithms (CLRS), with a few differences (cleaner and object orientated). Made design decisions regarding prefix search, and the implementation of the above. Described these in the report.
 
 - u7467739 Divyam Pahuja
+  
   I primarily worked on implementing the following features - 
     * [General feature 4 [P2P-DM] Hard Ability to message each other directly in private. UI done by Alvin.
     * [General feature 5 [P2P-Block]] Medium Ability to block others from messaging the user.
@@ -54,42 +57,24 @@
   
   I mainly contributed to the following tasks.
 
-  - [login/](app/src/main/java/au/edu/anu/g2/myeducationalapp/login)
+  - login/
     - State design pattern implementation of for the login system
     - The login system is for the first basic feature and [FB-Auth]]
-  - [ui/](app/src/main/java/au/edu/anu/g2/myeducationalapp/ui), [res/layout/](app/src/main/res/layout) and [res/layout-land/](app/src/main/res/layout-land)
+  - ui/, res/layout/ and res/layout-land/
     - UI frontend design
     - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
   - values/
-    - [colors.xml](app/src/main/res/values/colors.xml) and [themes.xml](app/src/main/res/values/themes.xml): support for light and dark themes
-      - [themes.xml](app/src/main/res/values-night/themes.xml) for dark mode also included 
-    - [dimens.xml](app/src/main/res/values/dimens.xml): avoids hardcoding of dimensions used in layout XML files
-    - [strings.xml](app/src/main/res/values/strings.xml): avoids hardcoding of text shown on frontend, facilitates locale support
-      - To demonstrate benefits of using strings.xml, translations for
-        [AU](app/src/main/res/values-en-rAU/strings.xml), [GB](app/src/main/res/values-en-rGB/strings.xml) and [US](app/src/main/res/values-en-rUS/strings.xml) variants are also included
+    - colors.xml and themes.xml: support for light and dark themes
+    - dimens.xml: avoids hardcoding of dimensions used in layout XML files
+    - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
 
-*[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
-
-*[Code Implementation. Which features did you implement? Which classes or methods was each member involved in? Provide an approximate proportion in pecentage of the contribution of each member to the whole code implementation, e.g. 30%.]*
-
-*Here is an example:*
-
-*UID1, Name1, I contribute 30% of the code. Here are my contributions:*
-* A.class
-* B.class: function1(), function2(), ...
-* ....
-
-*you should ALSO provide links to the specified classes and/or functions*
-
-*[Code Design. What design patterns, data structures, did the involved member propose?]*
-
-*[UI Design. Specify what design did the involved member propose? What tools were used for the design?]*
-
-*[Report Writing. Which part of the report did the involved member write?]*
-
-*[Slide preparation. Were you responsible for the slides?]*
-
-*[Miscellaneous contributions. You are welcome to provide anything that you consider as a contribution to the project or team.]*
+- u7442650 Pratham Roy
+  
+  I worked on the following parts of the project:-
+    * Basic feature 4 (The search functionality for information on our app) - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+      *[Parser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
+      *[SearchUser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
+    * Worked on compiling and writing majority of the report (Team Members and Roles, Conflict Resolution Protocol, Application Description, Implemented Features, Conclusion, Compiling the sections "Application Design and Decisions", "Testing Summary").
 
 ## Conflict Resolution Protocol
 To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
