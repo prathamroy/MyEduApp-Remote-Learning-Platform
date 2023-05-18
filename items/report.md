@@ -175,14 +175,23 @@ The LoginSystem class utilises the above classes and methods by acting as the me
 A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
 
 **Red-Black Tree data structure for Prefix search**
+Prefix search can be implemented efficiently if courses are sorted lexicographically. Thus we write out some needs for our backend datastructure:
 
-Specifically we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions. For the sake of comparison suppose we have 1000 courses, a Red-Black Tree takes 1ms slower to search, while AVL trees are 1ms slower in insertion. We argue the user will notice a 1000*1ms longer startup time over a 1ms slower search time (over 1000 searches), which motivates the use of a Red Black Tree.  
+* It internally stores items in a order (so we can quickly traverse in order)
+* We can quickly find items 
+* We can add/remove items
+
+The most common datatypes for storing a collection of items rarely satisfy all three requirements. E.g. a hash table cannot store items in order, a sorted list is slow to add/remove items, a linked list is slow to find items, etc. 
+
+A tree fits perfectly here, as it satisfies all three properties. Specifically, we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions. For the sake of comparison suppose we have 1000 courses, a Red-Black Tree takes 1ms slower to search, while AVL trees are 1ms slower in insertion. We argue the user will notice a 1000*1ms longer startup time over a 1ms slower search time (over 1000 searches), which motivates the use of a Red Black Tree.  
+
+Despite this, initialization time was still quite long (the tree is populated with over 3000 entries), which hindered the UI responsivenes. Thus we decide to load courses into the tree in batches, every few hundred milliseconds, on a background thread, ensuring the main thread, that is used for UI is always responsive. 
 
 In the interest of code simplification we made the red black tree object as Tree-like as possible, and created a separate RedBlackTreeIterator class that implements an Iterator design pattern, allowing us to create a simple interface for the more complex tree traversal algorithm, while also giving us the flexibility to use different backend data structures / traversal algorithms in the future.
 Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
 Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
 
-We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next(), so we instead follow the edges of the tree, leading to O(1) amortized complexity.
+We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next() (where N is the number of nodes in the tree), leading to a total time complexity of O(N log N) for iterating over the whole tree. Instead, our successor function 'follows the edges of the tree', leading to a total complexity of O(N) (as there are N-1 edges in the tree) or O(1) amortized complexity for each call to next().
 
 ![RBTree](./images/RBTree.png) <br>
 
