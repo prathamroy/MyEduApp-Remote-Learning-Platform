@@ -24,7 +24,6 @@ import java.util.Map;
 
 public class LoggedOutStateTest {
     @Mock private static Context mockContext;
-    @Mock private static FirebaseAuth mockAuth;
     @Mock private static SharedPreferences mockSharedPrefs;
     @Mock private static SharedPreferences.Editor mockEditor;
     private LoggedOutState loggedOutState;
@@ -36,7 +35,7 @@ public class LoggedOutStateTest {
     @Before
     public void mockInstances() {
         MockitoAnnotations.openMocks(this);
-        this.loggedOutState = new LoggedOutState(mockAuth, mockContext);
+        this.loggedOutState = new LoggedOutState(mockContext);
 
         // Simulate SharedPreferences with the Map sharedPrefs
         when(mockContext.getSharedPreferences("myeduapp_login", MODE_PRIVATE)).thenReturn(mockSharedPrefs);
@@ -60,7 +59,7 @@ public class LoggedOutStateTest {
         // Simulate that there are no credentials in SharedPreferences initially
         assertNull(sharedPrefs.get("email"));
         assertNull(sharedPrefs.get("password"));
-        loggedOutState.login("comp2100@anu.edu.au", "12345678");
+        loggedOutState.login("comp2100@anu.edu.au", "12345678", "abcdef");
         // Credentials should be saved in SharedPreferences
         assertEquals("comp2100@anu.edu.au", sharedPrefs.get("email"));
         assertEquals("12345678", sharedPrefs.get("password"));

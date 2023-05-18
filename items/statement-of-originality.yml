@@ -29,9 +29,12 @@ collaboration:
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
-  - comment:
-    url:
-    licence:
+  - comment: Followed CLRS implementation of Red Black Tree Insertion and Deletion
+    url: N/A is a textbook. Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). Introduction to Algorithms (3rd ed.). The MIT Press.
+    licence: N/A is a textbook
+  - comment: Chat app messaging ui and customchatadapter
+    url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
+    licence: fair use
 
 
 # add as many "url+licence+comment" entries as necessary
@@ -41,12 +44,31 @@ assets:
   - comment: "_Bliss_ by Charles O'Rear"
     url: https://en.wikipedia.org/wiki/Bliss_(image)
     licence: fair use
-
-
+  - comment: "Splash screen"
+    url: https://medium.com/codex/implementing-a-splash-animation-with-the-core-splashscreen-api-on-android-ec3fe00d105a
+    licence: fair use
+  - comment: "Loading screen animation"
+    url: https://lottiefiles.com/28893-book-loading
+    licence: fair use
+  - comment: "App logo"
+    url: https://www.freepik.com/free-vector/focused-tiny-people-reading-books_8609147.htm#query=education&position=0&from_view=keyword&track=robertav1_2_sidr 
+    licence: fair use
+  - comment: "Msg icon"
+    url: https://www.vecteezy.com/free-vector/people-chatting
+    licence: fair use
+  - comment: "Review icon"
+    url: https://www.flaticon.com/free-icons/review 
+    licence: fair use
+  - comment: "UI icons"
+    url: https://www.flaticon.com/free-icons/profile 
+    licence: fair use
+  - comment: "User profile Icon"
+    url: https://www.cleanpng.com/png-training-icon-online-learning-icon-student-icon-7606473/download-png.html 
+    licence: fair use
 ### Questions (answer before final submission):
 1. You (as a group) completed this work (tick the most appropriate option): 
   - [ ] by yourself (as a group) without the help of others; 
-  - [ ] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
+  - [x] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
 
 2. If not completed by yourself only, how did the use of Gen AI tools (and which ones), contribute to completing this assignment? 
   - Tool(s): <tools used here>

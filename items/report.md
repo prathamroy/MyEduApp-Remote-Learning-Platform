@@ -23,6 +23,47 @@
 | u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
+- u6427001, Cormac Kikkert, I contributed about 20% of the code. The files I worked on:
+  * [Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/Iterator.java)
+  * [Red Black Tree Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/RedBlackTreeIterator.java)
+  * [Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/SearchEngine.java)
+  * [Tree Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/TreeSearchEngine.java)
+  * [node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Node.java)
+  * [Red Black Colour](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackColour.java)
+  * [Red Black Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTree.java)
+  * [Red Black Tree Node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTreeNode.java)
+  * [Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Tree.java)
+  * [TreeNode](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/TreeNode.java)
+  * [SearchCourseActivity](../app/src/main/java/au/edu/anu/g2/myeducationalapp/ui/SearchCourseActivity.java)
+    * Originally written by Me, Alvin later changed the types once we got firebase integration going. Loading was done on a background thread via Async, which caused issues. Divyam fixed this by running it on a background thread without async.
+
+  These files were written by Cormac entirely, though the Red Black Tree insertion and Deletion code follows the Red Black Tree algorithms    presented in Introduction to Algorithms (CLRS), with a few differences (cleaner and object orientated). Made design decisions regarding prefix search, and the implementation of the above. Described these in the report.
+
+- u7467739 Divyam Pahuja
+  I primarily worked on implementing the following features - 
+    * [General feature 4 [P2P-DM] Hard Ability to message each other directly in private. UI done by Alvin.
+    * [General feature 5 [P2P-Block]] Medium Ability to block others from messaging the user.
+    * [General feature 5 [P2P-Restriction]] Hard Ability to restrict who can message them based on some association.
+    * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin.
+    * UI animations.    
+    * Wrote p2p section of the report.  
+  which involves the following code -
+    * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
+  
+- u7447218 Alvin Tang
+  
+  I mainly contributed to the following tasks.
+
+  - login/
+    - State design pattern implementation of for the login system
+    - The login system is for the first basic feature and [FB-Auth]]
+  - ui/, res/layout/ and res/layout-land/
+    - UI frontend design
+    - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
+  - values/
+    - colors.xml and themes.xml: support for light and dark themes
+    - dimens.xml: avoids hardcoding of dimensions used in layout XML files
+    - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
 
 *[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
 
@@ -81,7 +122,7 @@ A user can view the details of the courses from the local JSON database and enro
 ![Course withdrawal](./images/Course withdrawal.jpeg) <br>
 
 Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
-![User details](./images/User details.jpeg) <br>
+![User details](./images/User details.jpeg){width = 20%} <br>
 
 By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
 ![Your profile](./images/Your profile.jpeg) <br>
@@ -122,7 +163,7 @@ The LoginSystem class utilises the above classes and methods by acting as the me
 
 A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
 
-**Red-Black Tree data structure for search**
+**Red-Black Tree data structure for Prefix search**
 
 Specifically we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions. For the sake of comparison suppose we have 1000 courses, a Red-Black Tree takes 1ms slower to search, while AVL trees are 1ms slower in insertion. We argue the user will notice a 1000*1ms longer startup time over a 1ms slower search time (over 1000 searches), which motivates the use of a Red Black Tree.  
 
@@ -130,7 +171,11 @@ In the interest of code simplification we made the red black tree object as Tree
 Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
 Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
 
-**Grammar(s)/Tokenizer and Parsers**
+We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next(), so we instead follow the edges of the tree, leading to O(1) amortized complexity.
+
+![RBTree](./images/RBTree.png) <br>
+
+**Grammar(s)/Tokenizer and Parsers for Constrained search**
 
 Production Rules:
 
@@ -175,6 +220,8 @@ Even though our current implementation only allows for one-to-one direct messagi
 
 The app caters to different regional variations of English, namely Australian English, British English, and American English. This ensures that users can select the language style that they are most comfortable with or that aligns with their preferences.
 
+The app's support for light and dark mode gives users the option to switch between two different visual themes.
+
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
 For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilized in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
@@ -186,20 +233,20 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 ![Testing2](./images/Testing2.jpeg) <br>
 ![Espresso test](./images/Espresso test.jpg) <br>
 ## Implemented Features
-Feature                             | Difficulty | Description                                                        | Main contributor(s)
-------------------------------------|------------|--------------------------------------------------------------------|--------------------
-Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                           | Divyam, Alvin
-Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream | Frank
-Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                            | Everyone
-Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                   | Pratham
-General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes                             | Alvin
-General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                  | Alvin
-General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
-General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
-General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
-General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association | Divyam
-General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                     | Divyam
-General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                     | Frank
+| Feature                             | Difficulty | Description                                                                                     | Main contributor(s) |
+|-------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
+| Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                                                        | Divyam, Alvin       |
+| Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
+| Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                                                         | Everyone            |
+| Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
+| General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
+| General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                                               | Alvin               |
+| General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                                             | Cormac              |
+| General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                                               | Divyam              |
+| General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
+| General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
+| General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
+| General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                                                  | Frank               |
 
 ## Conclusion
 The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.

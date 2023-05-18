@@ -4,14 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".transition.StudentTransitionActivity">
+    tools:context=".ui.transition.StudentTransitionActivity">
 
     <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/studentAnimation"
+        android:id="@+id/student_animation"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:lottie_autoPlay="true"
-        app:lottie_rawRes="@raw/profile_screen"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="0dp" />
+        app:lottie_rawRes="@raw/profile_screen" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -28,7 +28,7 @@ public class LoginStateTest {
     @Test
     public void testLoggedInState() {
         try {
-            loginState = new LoggedInState(mockAuth, mockContext);
+            loginState = new LoggedInState(mockContext);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -43,7 +43,7 @@ public class LoginStateTest {
     @Test
     public void testLoggedOutState() {
         try {
-            loginState = new LoggedOutState(mockAuth, mockContext);
+            loginState = new LoggedOutState(mockContext);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
