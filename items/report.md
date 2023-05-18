@@ -50,7 +50,7 @@
     * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin.
     * UI animations.    
     * Wrote p2p section of the report.  
-  which involves the following code -
+  Which involves the following code -
     * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
   
 - u7447218 Alvin Tang
@@ -67,12 +67,24 @@
     - colors.xml and themes.xml: support for light and dark themes
     - dimens.xml: avoids hardcoding of dimensions used in layout XML files
     - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
+    
+- u7416833 Yiran Mao
+  
+  I mainly contributed to the following tasks:
+  - Local java class *[Course](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/Course.java) to instantiate each course data
+  - Local java class *[User](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/User.java) to instantiate each user information
+  - [FB-Persist] Local database, the json files where store the data
+  - Keep the local database (i.e. the json file) be synced with the remote database(We use *[Firestore](https://console.firebase.google.com/u/0/project/comp2100-myeduapp/firestore/data/) in Google Firebase for storing the data)
+    - *[DataManager](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/DataManager.java) to keep the data synced.
+  - The UML graph
 
 - u7442650 Pratham Roy
   
   I worked on the following parts of the project:-
     * Basic feature 4 (The search functionality for information on our app) - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+
       *[Parser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
+
       *[SearchUser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
     * Worked on compiling and writing majority of the report (Team Members and Roles, Conflict Resolution Protocol, Application Description, Implemented Features, Conclusion, Compiling the sections "Application Design and Decisions", "Testing Summary").
 
