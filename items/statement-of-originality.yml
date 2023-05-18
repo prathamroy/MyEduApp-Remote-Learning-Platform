@@ -34,37 +34,40 @@ code:
     licence: N/A is a textbook
   - comment: Chat app messaging ui and customchatadapter
     url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
-    licence: fair use
+    licence: Fair use
 
 
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
 assets:
-  # NOTE: "Bliss" is just here as an example, you SHOULD REMOVE IT
-  - comment: "_Bliss_ by Charles O'Rear"
-    url: https://en.wikipedia.org/wiki/Bliss_(image)
-    licence: fair use
-  - comment: "Splash screen"
+  - comment: "The article was taken for reference to create the splash screen in MainActivity for better user interface design."
     url: https://medium.com/codex/implementing-a-splash-animation-with-the-core-splashscreen-api-on-android-ec3fe00d105a
-    licence: fair use
-  - comment: "Loading screen animation"
+    licence: N/A
+  - comment: "The loading screen animation for MainActivity uses the resources from LottieFiles."
     url: https://lottiefiles.com/28893-book-loading
-    licence: fair use
-  - comment: "App logo"
+    licence: Fair use
+  - comment: "Tha app logo is sourced from the Freepik website."
     url: https://www.freepik.com/free-vector/focused-tiny-people-reading-books_8609147.htm#query=education&position=0&from_view=keyword&track=robertav1_2_sidr 
-    licence: fair use
-  - comment: "Msg icon"
+    licence: Free licence (Freepik Company Terms of Use)
+  - comment: "The 'Chat with Peers' icon on DashboardActivity is sourced from the following website."
     url: https://www.vecteezy.com/free-vector/people-chatting
-    licence: fair use
-  - comment: "Review icon"
-    url: https://www.flaticon.com/free-icons/review 
-    licence: fair use
-  - comment: "UI icons"
-    url: https://www.flaticon.com/free-icons/profile 
-    licence: fair use
-  - comment: "User profile Icon"
+    licence: Fair use
+  - comment: "The icon on DashboardActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icons/review
+    licence: Fair use
+  - comment: "The 'Your Profile' icon on DashboardActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icons/profile
+    licence: Fair use
+  - comment: "The 'Course Info' icon on DashboardActivity is sourced from the following website."
     url: https://www.cleanpng.com/png-training-icon-online-learning-icon-student-icon-7606473/download-png.html 
-    licence: fair use
+    licence: Fair use
+  - comment: "The StackOverflow answer is taken as reference to create Espresso tests."
+    url: https://stackoverflow.com/questions/31945515/how-to-use-espresso-matcher-as-a-condition-for-if-else-statement#37236182
+    licence: CC BY-SA 3.0
+  - comment: ""
+    url: https://www.flaticon.com/free-icon/graduated_3135810?term=student&page=1&position=8&origin=search&related_id=3135810
+    licence: Fair use
+
 ### Questions (answer before final submission):
 1. You (as a group) completed this work (tick the most appropriate option): 
   - [ ] by yourself (as a group) without the help of others; 

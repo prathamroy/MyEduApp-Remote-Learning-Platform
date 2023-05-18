@@ -57,13 +57,13 @@
   
   I mainly contributed to the following tasks.
 
-  - login/
+  - [login/](app/src/main/java/au/edu/anu/g2/myeducationalapp/login)
     - State design pattern implementation of for the login system
     - The login system is for the first basic feature and [FB-Auth]]
-  - ui/, res/layout/ and res/layout-land/
+  - [ui/](app/src/main/java/au/edu/anu/g2/myeducationalapp/ui), [res/layout/](app/src/main/res/layout) and [res/layout-land/](app/src/main/res/layout-land)
     - UI frontend design
     - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
-  - values/
+  - [values/](app/src/main/res/values)
     - colors.xml and themes.xml: support for light and dark themes
     - dimens.xml: avoids hardcoding of dimensions used in layout XML files
     - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
