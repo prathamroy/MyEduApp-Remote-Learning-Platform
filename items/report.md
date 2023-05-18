@@ -186,6 +186,8 @@ We then wanted the red black tree iterator to be implemented as efficiently as p
 
 ![RBTree](./images/RBTree.png) <br>
 
+We also implement red black tree deletion, also in O(log n). This is utilised by the Admin who can remove courses for all students. (admin user with credentials username=admin@gmail.com password=adminadmin). 
+
 **Grammar(s)/Tokenizer and Parsers for Constrained search**
 
 Production Rules:
@@ -237,6 +239,7 @@ The app's support for light and dark mode gives users the option to switch betwe
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
 For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilized in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
 The purpose of these unit tests is two-fold. Firstly, they aim to ensure that every method within each class functions as expected, verifying the correctness of the implementation. Secondly, they check if the states in the state design pattern integrate well with the LoginSystem class, validating the overall behavior and interaction of the components.
+We also perform Tree unit tests. As there are many possible Red Black Trees for a set of given values, we automatically test the constraints (black height is the same, no two red nodes in a row, root is black), and ensure that these constraints hold regardless of insertion/deletion order. We also print out the tree visually (shown below) to confirm everything is working, though we do not rely on this unit test as it is not automatic.
 The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
 In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
