@@ -3,7 +3,7 @@ package au.edu.anu.g2.myeducationalapp;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
-import android.annotation.SuppressLint;
+
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -11,14 +11,17 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import com.google.firebase.auth.FirebaseAuth;
+
+import au.edu.anu.g2.myeducationalapp.data.DataManager;
 import au.edu.anu.g2.myeducationalapp.login.LoginSystem;
+import au.edu.anu.g2.myeducationalapp.ui.DashboardActivity;
+import au.edu.anu.g2.myeducationalapp.ui.LoginActivity;
 
 public class MainActivity extends AppCompatActivity {
     private TextView user, welcome;
     private Button getStarted;
 
     // Home page of the app to direct to login activity
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,11 +32,13 @@ public class MainActivity extends AppCompatActivity {
             throw new RuntimeException(e);
         }
         setContentView(R.layout.activity_main);
+        // Initialize the data manager
+        DataManager.getDataManager(getApplicationContext());
 
         /* loading screen starts */
         welcome = findViewById(R.id.welcome);
-        user = findViewById(R.id.user);
-        getStarted = findViewById(R.id.getStarted);
+        user = findViewById(R.id.my_educational_app);
+        getStarted = findViewById(R.id.get_started);
         Runnable displayTexts = new Runnable() {
             public void run() {
                 welcome.setVisibility(View.VISIBLE);
@@ -63,7 +68,10 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    @SuppressLint("MissingInflatedId")
+    /**
+     * Splash screen should not be replayed when the screen orientation is changed.
+     * @param newConfig the new device configuration
+     */
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);

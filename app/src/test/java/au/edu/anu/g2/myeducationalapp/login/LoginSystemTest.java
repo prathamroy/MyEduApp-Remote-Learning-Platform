@@ -1,8 +1,13 @@
 package au.edu.anu.g2.myeducationalapp.login;
 
 import static org.junit.Assert.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
 import android.content.Context;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.ktx.Firebase;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -10,6 +15,7 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
 public class LoginSystemTest {
+    @Mock private static LoginSystem loginSystem;
     @Mock private static FirebaseAuth auth;
     @Mock private static Context context;
 
@@ -54,7 +60,7 @@ public class LoginSystemTest {
      */
     @Test
     public void testLogin() {
-        assertTrue(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context));
+        assertTrue(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", "abcdef", context));
         assertTrue(LoginSystem.getLoginSystem(context).isLoggedIn());
     }
 
@@ -63,8 +69,8 @@ public class LoginSystemTest {
      */
     @Test
     public void testDoubleLogin() {
-        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context);
-        assertFalse(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context));
+        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", "abcdef", context);
+        assertFalse(LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", "abcdef", context));
     }
 
     /**
@@ -72,7 +78,7 @@ public class LoginSystemTest {
      */
     @Test
     public void testLogout() {
-        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", context);
+        LoginSystem.getLoginSystem(context).login("comp2100@anu.edu.au", "12345678", "abcdef", context);
         assertTrue(LoginSystem.getLoginSystem(context).logout(context));
     }
 }

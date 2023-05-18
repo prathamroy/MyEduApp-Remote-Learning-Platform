@@ -1,4 +1,6 @@
-<resources>
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">My Educational App</string>
     <string name="welcome_to_myeduapp">Welcome to MyEduApp</string>
     <string name="log_out">Log out</string>
@@ -23,4 +25,80 @@
     <string name="chat_with_peers_subtitle">Peer-to-peer messaging with staff members and peers below.</string>
     <string name="enter_message_here">Enter message here</string>
     <string name="message">Message</string>
+    <string name="search_for_courses">Search for Courses</string>
+    <string name="search_for_users">Search for Users</string>
+    <string name="block_this_user">Block this User</string>
+    <string name="search_subtitle">Search for information about other students, lecturers and courses.</string>
+    <string name="send_button">Send button</string>
+    <string name="info_button_description">Button to view the drop-down menu</string>
+    <string name="block_button_description">Button to block the user</string>
+    <string name="button_to_unblock_a_user">Button to unblock a user</string>
+    <string name="course_name">Course name</string>
+    <string name="user_name">User name</string>
+    <string name="block_the_user">Block the user</string>
+    <string name="unblock_the_user">Unblock the user</string>
+    <string name="unable_to_send">Unable to send the message! Retry!</string>
+    <string name="restriction_enabled">You don\'t share any common enrollments!</string>
+    <string name="email_not_null_or_invalid">"Please ensure that email is not null and valid (must be a Gmail or ANU address)"</string>
+    <string name="search_user_description">Find students and staff members by names or roles.</string>
+    <string name="search_course_description">Find courses by the course code, name or category.</string>
+    <string name="your_profile_subtitle">Check your personal information on record and program enrolment details here.</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="role">Role</string>
+    <string name="program_enrolment">Program Enrolment</string>
+    <string name="course_subtitle">Check out the courses in which you have enrolled.</string>
+    <string name="email_address">Email address</string>
+    <string name="phone_number">Phone number</string>
+    <string name="find_user">Find user</string>
+    <string name="course_details_subtitle">View the details of this course, including the relevant discipline, course name, participants, and more.</string>
+    <string name="course_details_title">Course Details</string>
+    <string name="user_details_title">User Details</string>
+    <string name="user_details_subtitle">Check out the information of the user, common course enrolments and contact them through peer-to-peer messaging.</string>
+    <string name="enrolled_programs">Enrolled programs</string>
+    <string name="delete">Delete</string>
+    <string-array name="search_user_type">
+        <item>First name</item>
+        <item>Last name</item>
+        <item>Phone number</item>
+        <item>Email address</item>
+    </string-array>
+    <string-array name="search_course_type">
+        <item>Course code</item>
+        <item>Name</item>
+    </string-array>
+    <string name="credit_points">Credit points</string>
+    <string name="staff_members">Staff members</string>
+    <string name="url">URL</string>
+    <string name="course_convenor">Course convenor</string>
+    <string name="offered_by">Offered by</string>
+    <string name="term">Term</string>
+    <string name="course_code">Course code</string>
+    <string name="discipline">Discipline</string>
+    <string name="enrol">Enrol</string>
+    <string name="withdraw_from_the_course">Withdraw from the course?</string>
+    <string name="yes">Yes</string>
+    <string name="are_you_sure">Are you sure you would like to withdraw from the course?</string>
+    <string name="restriction_enabled_by_receiver">You have no common enrolments with user!</string>
+    <string name="restrict_p2p_messaging">Restrict P2P messaging</string>
+    <string name="course">Course</string>
+    <string name="course_credit">Course credit: </string>
+    <string name="withdrawal_successful">Successfully withdrawn from the course</string>
+    <string name="withdrawal_failure">Fail to withdraw</string>
+    <string name="enrolment_successful">Successfully enrolled</string>
+    <string name="enrolment_failed">Failed to enrol</string>
+    <string name="already_enrolled">You have already enrolled in the course</string>
+    <string name="logout_successful">Logout successful!</string>
+    <string name="email_valid">Please ensure that email is not null and valid (must be a Gmail or ANU address)</string>
+    <string name="login_successful">Login successful!</string>
+    <string name="enter_email">Please enter your registered email address</string>
+    <string name="sth_went_wrong">Something went wrong :( Check your details.</string>
+    <string name="forgot_passwd_msg">If the email address is registered, a password reset email will be sent shortly.</string>
+    <string name="passwd_valid">Please enter your password</string>
+    <string name="passwd_valid_signup">Please ensure that the password is not empty and is at least 8 characters long</string>
+    <string name="reg_successful">Successfully registered! Welcome to MyEduApp</string>
+    <string name="first_name_valid">Please enter your first name</string>
+    <string name="last_name_valid">Please enter your last name</string>
+    <string name="tel_valid">Please enter a valid Australian mobile phone number, starting with +614 or 04</string>
+    <string name="no_active_enrolments">No active enrolments</string>
 </resources>

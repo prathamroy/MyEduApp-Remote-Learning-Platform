@@ -9,22 +9,25 @@ import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 
 import static org.junit.Assert.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static android.content.Context.MODE_PRIVATE;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.ktx.Firebase;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class LoggedInStateTest {
-    @Mock
-    private static Context mockContext;
+    @Mock private static Context mockContext;
     @Mock private static FirebaseAuth mockAuth;
     @Mock private static SharedPreferences mockSharedPrefs;
     @Mock private static SharedPreferences.Editor mockEditor;
@@ -37,7 +40,7 @@ public class LoggedInStateTest {
     @Before
     public void mockInstances() {
         MockitoAnnotations.openMocks(this);
-        loggedInState = new LoggedInState(mockAuth, mockContext);
+        loggedInState = new LoggedInState(mockContext);
 
         // Simulate SharedPreferences with the Map sharedPrefs
         when(mockContext.getSharedPreferences("myeduapp_login", MODE_PRIVATE)).thenReturn(mockSharedPrefs);
@@ -76,7 +79,7 @@ public class LoggedInStateTest {
     public void testLogin() {
         String email = "comp2100@anu.edu.au";
         String password = "12345678";
-        assertFalse(loggedInState.login(email, password));
+        assertFalse(loggedInState.login(email, password, ""));
     }
 
     /**

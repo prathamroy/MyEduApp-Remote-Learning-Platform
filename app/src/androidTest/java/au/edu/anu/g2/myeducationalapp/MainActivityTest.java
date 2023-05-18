@@ -24,31 +24,36 @@ public class MainActivityTest {
         // If the app has a logged-in session, log out for a fresh start
         try {
             Thread.sleep(8400);
-            onView(withText("Welcome")).check(matches(isDisplayed()));
+            onView(withId(R.id.welcome)).check(matches(isDisplayed()));
         } catch (NoMatchingViewException e) {
             onView(withId(R.id.logout_button)).perform(click());
+            Thread.sleep(8400);
         }
     }
 
     // Test the existence of "Welcome User" and the "Get Started" button after launch
     @Test
     public void testWelcomeUser() {
-        onView(withText("Welcome")).check(matches(isDisplayed()));
-        onView(withText("User")).check(matches(isDisplayed()));
+        onView(withText("Welcome to")).check(matches(isDisplayed()));
+        onView(withId(R.id.welcome)).check(matches(isDisplayed()));
+        onView(withText("My Educational App")).check(matches(isDisplayed()));
+        onView(withId(R.id.my_educational_app)).check(matches(isDisplayed()));
         onView(withText("Get Started")).check(matches(isDisplayed()));
+        onView(withId(R.id.get_started)).check(matches(isDisplayed()));
     }
 
     // Get Started button for transition from MainActivity to login screen
     @Test
     public void testGetStarted() {
-        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
-        onView(withId(R.id.getStarted)).perform(click());
+        onView(withId(R.id.get_started)).check(matches(isDisplayed()));
+        onView(withId(R.id.get_started)).perform(click());
         // Ensure that the login screen is displayed after clicking the "Get Started" button
         onView(withText("Forgot Password?")).check(matches(isDisplayed()));
+        onView(withId(R.id.forgot_password)).check(matches(isDisplayed()));
         // Return from the login screen to the welcome screen
         Espresso.pressBack();
-        onView(withText("Welcome")).check(matches(isDisplayed()));
-        onView(withText("User")).check(matches(isDisplayed()));
+        onView(withId(R.id.welcome)).check(matches(isDisplayed()));
+        onView(withId(R.id.get_started)).check(matches(isDisplayed()));
     }
 
     // Ensures that the app quits after clicking return button
@@ -63,9 +68,9 @@ public class MainActivityTest {
         scenario.getScenario().onActivity(activity -> {
             activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         });
-        onView(withText("Welcome")).check(matches(isDisplayed()));
-        onView(withText("User")).check(matches(isDisplayed()));
-        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
+        onView(withId(R.id.welcome)).check(matches(isDisplayed()));
+        onView(withId(R.id.my_educational_app)).check(matches(isDisplayed()));
+        onView(withId(R.id.get_started)).check(matches(isDisplayed()));
     }
 
     // Changing the rotation from landscape to portrait
@@ -77,8 +82,8 @@ public class MainActivityTest {
         scenario.getScenario().onActivity(activity -> {
             activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         });
-        onView(withText("Welcome")).check(matches(isDisplayed()));
-        onView(withText("User")).check(matches(isDisplayed()));
-        onView(withId(R.id.getStarted)).check(matches(isDisplayed()));
+        onView(withId(R.id.welcome)).check(matches(isDisplayed()));
+        onView(withId(R.id.my_educational_app)).check(matches(isDisplayed()));
+        onView(withId(R.id.get_started)).check(matches(isDisplayed()));
     }
 }

@@ -1,7 +1,11 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
     <style name="Base.Theme.MyEducationalApp" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">@font/roboto_slab</item>
         <item name="android:colorBackground">@color/light_background</item>
+        <item name="backgroundColor">@color/light_background</item>
         <item name="colorOnBackground">@color/light_on_background</item>
         <item name="colorBackgroundFloating">@color/light_background_floating</item>
         <item name="colorPrimary">@color/light_primary</item>
@@ -9,11 +13,21 @@
         <item name="colorSecondary">@color/light_secondary</item>
         <item name="colorOnSecondary">@color/light_on_secondary</item>
     </style>
+
     <style name="Theme.MyEducationalApp" parent="Base.Theme.MyEducationalApp" />
 
     <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground"> @color/white</item>
+        <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
         <item name="postSplashScreenTheme">@style/Base.Theme.MyEducationalApp</item>
     </style>
+
+    <style name="Theme.MyEducationalApp.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.MyEducationalApp.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="Theme.MyEducationalApp.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>
