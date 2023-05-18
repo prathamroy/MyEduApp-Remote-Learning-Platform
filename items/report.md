@@ -39,6 +39,18 @@
 
   These files were written by Cormac entirely, though the Red Black Tree insertion and Deletion code follows the Red Black Tree algorithms    presented in Introduction to Algorithms (CLRS), with a few differences (cleaner and object orientated). Made design decisions regarding prefix search, and the implementation of the above. Described these in the report.
 
+- u7467739 Divyam Pahuja
+  I primarily worked on implementing the following features - 
+    * [General feature 4 [P2P-DM]] Hard Ability to message each other directly in private. UI done by Alvin
+    * [General feature 5 [P2P-Block]] Medium Ability to block others from messaging the user.
+    * [General feature 5 [P2P-Restriction]] Hard Ability to restrict who can message them based on some association
+    * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin
+    * UI animations
+  which involves the following code -
+    * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
+  
+
+
 *[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
 
 *[Code Implementation. Which features did you implement? Which classes or methods was each member involved in? Provide an approximate proportion in pecentage of the contribution of each member to the whole code implementation, e.g. 30%.]*
