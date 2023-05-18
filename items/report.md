@@ -71,7 +71,7 @@
       - To demonstrate benefits of using strings.xml, translations for
         [AU](app/src/main/res/values-en-rAU/strings.xml), [GB](app/src/main/res/values-en-rGB/strings.xml) and [US](app/src/main/res/values-en-rUS/strings.xml) variants are also included
 
-- u7416833 Yiran Mao
+- u7416833 Yiran(Frank) Mao
   
   I mainly contributed to the following tasks:
   - Local java class *[Course](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/Course.java) to instantiate each course data
