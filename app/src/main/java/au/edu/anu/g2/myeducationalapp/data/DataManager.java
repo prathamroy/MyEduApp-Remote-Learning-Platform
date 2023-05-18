@@ -22,7 +22,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 
 /**
- * @author Frank
+ * @author Yiran Mao u7416833
  * @feature Basic feature 2 (data persistence), [FB-Persist]
  */
 public class DataManager {
