@@ -33,15 +33,16 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+        // Load the SharedPreferences API and the Firebase Authentication instance
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
+        auth = FirebaseAuth.getInstance();
 
         loginEmail = findViewById(R.id.login_email);
         loginPassword = findViewById(R.id.login_password);
         Button loginButton = findViewById(R.id.login_button);
         TextView signupRedirectText = findViewById(R.id.sign_up_redirect_text);
         TextView forgotPassword = findViewById(R.id.forgot_password);
-
-        auth = FirebaseAuth.getInstance();
 
         // User clicks on Login button
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -160,7 +161,9 @@ public class LoginActivity extends AppCompatActivity {
                                     });
                         }
                         else {
-                            Toast.makeText(LoginActivity.this, getString(R.string.sth_went_wrong), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this,
+                                    getString(R.string.sth_went_wrong),
+                                    Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

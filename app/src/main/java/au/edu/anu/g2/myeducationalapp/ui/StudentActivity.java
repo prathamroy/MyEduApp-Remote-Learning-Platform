@@ -32,8 +32,8 @@ public class StudentActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student);
-        LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
 
+        final LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         TextView firstName = findViewById(R.id.student_first_name);
         TextView lastName = findViewById(R.id.student_last_name);
         TextView phoneNumber = findViewById(R.id.student_tel);
@@ -41,10 +41,11 @@ public class StudentActivity extends AppCompatActivity {
         ListView programEnrolment = findViewById(R.id.enrolment_list);
         SwitchCompat switchButton = findViewById(R.id.p2p_restrict_switch);
 
+        // Retrive the user's data from Firestore
         Query query = FirebaseFirestore.getInstance()
                 .collection("RegisteredUsers")
                 .whereEqualTo("email", loginSystem.getCurrentUser());
-        query.get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+        query.get().addOnCompleteListener(new OnCompleteListener<>() {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 if (task.isSuccessful()) {
@@ -61,33 +62,34 @@ public class StudentActivity extends AppCompatActivity {
             }
         });
 
+        // List of courses in which the current user enrolled
         final List<String> finalCourses = new ArrayList<>();
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalCourses);
         programEnrolment.setAdapter(adapter);
 
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        final FirebaseFirestore db = FirebaseFirestore.getInstance();
         String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
         db.collection("RegisteredUsers").whereEqualTo("email", currentUser)
-                .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
-            @Override
-            public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
-                for (DocumentSnapshot d : queryDocumentSnapshots) {
-                    List<String> courses = (List<String>) d.get("enrolledCourses");
-                    if (courses != null) {
-                        Collections.sort(courses);
-                        if (courses.isEmpty()) {
-                            finalCourses.add(getString(R.string.no_active_enrolments));
-                        }
-                        else {
-                            finalCourses.addAll(courses);
+                .get().addOnSuccessListener(new OnSuccessListener<>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                        for (DocumentSnapshot d : queryDocumentSnapshots) {
+                            List<String> courses = (List<String>) d.get("enrolledCourses");
+                            if (courses != null) {
+                                Collections.sort(courses);
+                                if (courses.isEmpty()) {
+                                    finalCourses.add(getString(R.string.no_active_enrolments));
+                                } else {
+                                    finalCourses.addAll(courses);
+                                }
+                            }
+                            adapter.notifyDataSetChanged();
+                            break;
                         }
                     }
-                    adapter.notifyDataSetChanged();
-                    break;
-                }
-            }
-        });
+                });
 
+        // P2P-Restrict toggle button
         switchButton.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {

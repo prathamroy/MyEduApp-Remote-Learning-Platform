@@ -25,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Display the splash screen intro
         SplashScreen.installSplashScreen(MainActivity.this);
         try {
             Thread.sleep(1000);
@@ -32,7 +34,8 @@ public class MainActivity extends AppCompatActivity {
             throw new RuntimeException(e);
         }
         setContentView(R.layout.activity_main);
-        // Initialize the data manager
+
+        // Initialise the data manager
         DataManager.getDataManager(getApplicationContext());
 
         /* loading screen starts */

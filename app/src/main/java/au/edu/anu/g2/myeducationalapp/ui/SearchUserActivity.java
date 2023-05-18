@@ -44,14 +44,15 @@ public class SearchUserActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_user);
+
         EditText searchInput = findViewById(R.id.search_input);
         ListView listView = findViewById(R.id.list_view);
         dataModel = SearchUser.getInstance();
         final List<User>[] results = new List[]{new ArrayList<>()};
         final int[] searchOption = new int[1];
+        final List<User> userData = new ArrayList<>();
 
-        List<User> userData = new ArrayList<>();
-
+        // Determine the type of search factor with a dropdown menu
         Spinner dropdownMenu = findViewById(R.id.search_user_type);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
                 R.array.search_user_type, android.R.layout.simple_spinner_item);
@@ -102,6 +103,7 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         };
 
+        // Load the registered users data from Firestore
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         db.collection("RegisteredUsers").get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -126,6 +128,7 @@ public class SearchUserActivity extends AppCompatActivity {
 
         results[0] = new ArrayList<>(userData);
 
+        // When an entry of the search results are clicked, show the details of the user
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -136,6 +139,7 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         });
 
+        // Update the search results as the input to the search box changes
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -144,11 +148,13 @@ public class SearchUserActivity extends AppCompatActivity {
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String queryString;
 
+                // If the input is empty, show all registered users
                 if (s.toString().trim().isEmpty()) {
                     listAdapter.clear();
                     listAdapter.addAll(userData);
                 }
 
+                // Determine the search query for the tokeniser and the parser
                 String searchInputString = searchInput.getText().toString().trim();
                 switch (searchOption[0]) {
                     case FIRST_NAME: queryString = "first_name='" + searchInputString + "'"; break;
@@ -158,6 +164,7 @@ public class SearchUserActivity extends AppCompatActivity {
                     default: queryString = null; break;
                 }
 
+                // If the search query is valid, update the search results
                 if (Parser.queryIsValid(queryString)) {
                     listAdapter.clear();
                     SearchQuery query = Parser.parseSearchQuery(queryString);
@@ -217,19 +224,9 @@ public class SearchUserActivity extends AppCompatActivity {
             }
         };
 
+        // Perform the search with the parser
         SearchQuery query = Parser.parseSearchQuery(queryString);
-        if (query.getSearchTerm() == SearchTerm.FIRST_NAME) {
-            results = dataModel.searchByFirstName(query.getSearchValue());
-        }
-        else if (query.getSearchTerm() == SearchTerm.LAST_NAME) {
-            results = dataModel.searchByLastName(query.getSearchValue());
-        }
-        else if (query.getSearchTerm() == SearchTerm.PHONE_NUMBER) {
-            results = dataModel.searchByPhoneNumber(query.getSearchValue());
-        }
-        else if (query.getSearchTerm() == SearchTerm.EMAIL_ADDRESS) {
-            results = dataModel.searchByEmailAddress(query.getSearchValue());
-        }
+        results = dataModel.search(query.getSearchTerm(), query.getSearchValue());
         return results;
     }
 }

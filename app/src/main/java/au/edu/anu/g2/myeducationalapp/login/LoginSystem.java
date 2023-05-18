@@ -140,6 +140,11 @@ public class LoginSystem {
         }
     }
 
+    /**
+     * Retrieve the user token ID for the current active session.
+     * @param context current Android app context
+     * @return token ID for the current user
+     */
     public String getCurrentUserID(Context context) {
         return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE)
                 .getString("userID", null);

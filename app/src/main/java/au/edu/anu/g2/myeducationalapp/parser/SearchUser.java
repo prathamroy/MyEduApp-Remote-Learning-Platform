@@ -9,7 +9,7 @@ import static au.edu.anu.g2.myeducationalapp.parser.Parser.SearchTerm.*;
 
 /**
  * @author Pratham
- * @feature Basic feature 4 (tokeniser and parser)
+ * @feature Basic feature 4 (tokeniser and parser), [Search-Filter]
  */
 public class SearchUser {
     private static SearchUser instance;

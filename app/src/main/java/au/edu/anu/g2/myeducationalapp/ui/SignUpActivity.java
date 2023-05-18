@@ -110,7 +110,9 @@ public class SignUpActivity extends AppCompatActivity {
                                         });
                             }
                             else {
-                                Toast.makeText(SignUpActivity.this, getString(R.string.sth_went_wrong), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this,
+                                        getString(R.string.sth_went_wrong),
+                                        Toast.LENGTH_SHORT).show();
                             }
                         }
                     });

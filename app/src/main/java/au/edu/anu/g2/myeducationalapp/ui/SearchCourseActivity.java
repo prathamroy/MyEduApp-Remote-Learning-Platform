@@ -37,22 +37,21 @@ public class SearchCourseActivity extends AppCompatActivity {
     private CourseSearchEngine engine;
     private ArrayList<Course> searchResultsArray;
     private ArrayAdapter<Course> adapter;
-
-    private static final int LOAD_DELAY = 1000; // How many ms between each load
+    private static final int LOAD_DELAY = 1000; // How many milliseconds between each load
     private static final int LOAD_COUNT = 10; // How many courses to add
     private int loadIdx = 0;
     private List<String> courseCodes;
-    private Map<String, Course> courseMap = new HashMap<>();
+    private final Map<String, Course> courseMap = new HashMap<>();
     private String lastQuery = "";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_course);
+
         final LoginSystem loginSystem = LoginSystem.getLoginSystem(getApplicationContext());
         engine = CourseSearchEngine.getInstance();
 
-        List<Course> courses = new ArrayList<>();
         try {
             courseCodes = Course.getAllCourseCodes(getApplicationContext());
         } catch (IOException | JSONException e) {
@@ -87,7 +86,7 @@ public class SearchCourseActivity extends AppCompatActivity {
                 // Allow only the admin to remove users
                 deleteButton.setVisibility(View.GONE);
 
-                if (loginSystem.getCurrentUserID(getApplicationContext()).equals("admin@gmail.com")) {
+                if (loginSystem.getCurrentUser().equals("admin@gmail.com")) {
                     deleteButton.setVisibility(View.VISIBLE);
                 }
 
@@ -106,6 +105,7 @@ public class SearchCourseActivity extends AppCompatActivity {
             }
         };
 
+        // When an search results entry is chosen, show the details of the course
         searchResults.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -118,6 +118,7 @@ public class SearchCourseActivity extends AppCompatActivity {
 
         searchResults.setAdapter(adapter);
 
+        // Update the search results as the input into the search box changes
         searchPrompt.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -151,6 +152,7 @@ public class SearchCourseActivity extends AppCompatActivity {
         handler.postDelayed(new LoadCoursesRunnable(), LOAD_DELAY);
     }
 
+    // Multi-thread execution to load the courses from the JSON database
     private class LoadCoursesRunnable implements Runnable {
         @Override
         public void run() {
@@ -159,10 +161,11 @@ public class SearchCourseActivity extends AppCompatActivity {
                 String courseCode = courseCodes.get(i);
                 try {
                     Course course = Course.getCourse(courseCode, getApplicationContext());
-                    String key = course.getDiscipline() + course.getCode();
-                    courseMap.put(key, course);
-                    engine.insert(key);
-
+                    if (course != null) {
+                        String key = course.getDiscipline() + course.getCode();
+                        courseMap.put(key, course);
+                        engine.insert(key);
+                    }
                     searchResultsArray.add(course);
                 } catch (IOException | JSONException e) {
                     throw new RuntimeException(e);

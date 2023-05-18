@@ -64,6 +64,7 @@ public class DataManager {
                         }
                     }
                 });
+
         // Add listener to update local user info
         db.collection("Users")
                 .addSnapshotListener(new EventListener<QuerySnapshot>() {
@@ -76,7 +77,6 @@ public class DataManager {
                         for (DocumentChange dc : snapshots.getDocumentChanges()) {
                             if (dc.getType() == DocumentChange.Type.MODIFIED) {
                                 DocumentSnapshot doc = dc.getDocument();
-                                updateUserInfo(null);
                             }
                         }
                     }
@@ -132,9 +132,5 @@ public class DataManager {
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    private void updateUserInfo(User user) {
-        // TODO: update user info
     }
 }

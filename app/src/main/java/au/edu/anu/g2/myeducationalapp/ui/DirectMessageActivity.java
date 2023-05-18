@@ -47,6 +47,7 @@ public class DirectMessageActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_direct_message);
+
         userList = findViewById(R.id.userList);
         preferences = getApplicationContext().getSharedPreferences("myeduapp_login", MODE_PRIVATE);
         currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();

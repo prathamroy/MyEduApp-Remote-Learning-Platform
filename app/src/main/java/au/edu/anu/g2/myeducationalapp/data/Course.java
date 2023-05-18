@@ -2,6 +2,8 @@ package au.edu.anu.g2.myeducationalapp.data;
 
 import android.content.Context;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -20,6 +22,7 @@ import java.util.Map;
  * @feature Basic feature 2 (data persistence)
  */
 public class Course implements Comparable<Course>, Serializable {
+    // Class fields containing the information about the course
     private final String name;
     private final Discipline discipline;
     private final String code;
@@ -57,9 +60,10 @@ public class Course implements Comparable<Course>, Serializable {
             stringBuilder.append(line);
         }
         reader.close();
+
+        // Parse each entry in the JSON file
         String jsonString = stringBuilder.toString();
         JSONArray jsonArray = new JSONArray(jsonString);
-        // Parse each entry in the JSON file
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject course = jsonArray.getJSONObject(i);
             if (course.getString("code").equals(courseCode)) {
@@ -102,6 +106,7 @@ public class Course implements Comparable<Course>, Serializable {
         String jsonString = stringBuilder.toString();
         JSONArray jsonArray = new JSONArray(jsonString);
         LinkedList<String> rtn = new LinkedList<>();
+
         // Parse each entry in the JSON file
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject course = jsonArray.getJSONObject(i);
@@ -146,9 +151,38 @@ public class Course implements Comparable<Course>, Serializable {
         return url;
     }
 
+    /**
+     * Two Course objects are comparable alphabetically by their full course codes.
+     * @param o the object to be compared
+     * @return a negative integer, zero, or a positive integer if this course is less than, equal
+     *         to, or greater than the specified course
+     * @throws NullPointerException if the specified course is null
+     */
     @Override
     public int compareTo(Course o) {
         return this.getFullCode().compareTo(o.getFullCode());
+    }
+
+    /**
+     * Indicates whether some other object is equal to this course. Two courses are considered
+     * equal if they have the same full code.
+     * @param obj the object to compare this course against
+     * @return {@code true} if the specified object is equal to this course,
+     *         {@code false} otherwise
+     */
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (obj instanceof Course) {
+            return this.getFullCode().equals(((Course) obj).getFullCode());
+        }
+        else {
+            return false;
+        }
+    }
+
+    @Override
+    public int hashCode() {
+        return this.getFullCode().hashCode();
     }
 
     public enum Discipline {

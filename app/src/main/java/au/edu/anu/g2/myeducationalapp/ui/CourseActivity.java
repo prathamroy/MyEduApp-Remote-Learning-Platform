@@ -43,6 +43,7 @@ public class CourseActivity extends AppCompatActivity {
         ListView enrolledCourses = findViewById(R.id.enrolled_courses);
         final List<Course>[] enrolledCoursesList = new List[]{new ArrayList<>()};
 
+        // Define the layout of each entry in the list of enrolled courses
         ArrayAdapter<Course> adapter =
                 new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, enrolledCoursesList[0]) {
             @NonNull
@@ -67,7 +68,8 @@ public class CourseActivity extends AppCompatActivity {
                 return convertView;
             }
         };
-
+        
+        // Open the withdrawal from course dialogue box when an item is clicked
         enrolledCourses.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -91,37 +93,16 @@ public class CourseActivity extends AppCompatActivity {
                         }
                     });
 
+                    // Define the behaviour when the buttons on the dialogue box are clicked 
                     withdrawButton.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
                             FirebaseFirestore db = FirebaseFirestore.getInstance();
                             String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
-                            db.collection("RegisteredUsers").whereEqualTo("email", currentUser)
-                                            .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
-                                        @Override
-                                        public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
-                                            if (!queryDocumentSnapshots.isEmpty()) {
-                                                for (DocumentSnapshot ds : queryDocumentSnapshots.getDocuments()) {
-                                                    DocumentReference df = ds.getReference();
-                                                    df.update("enrolledCourses",
-                                                            FieldValue.arrayRemove(course.getFullCode())).addOnCompleteListener(new OnCompleteListener<Void>() {
-                                                        @Override
-                                                        public void onComplete(@NonNull Task<Void> task) {
-                                                            if (task.isSuccessful()) {
-                                                                Toast.makeText(getApplicationContext(), getString(R.string.withdrawal_successful), Toast.LENGTH_SHORT).show();
-                                                                dialogue.dismiss();
-                                                                enrolledCoursesList[0].remove(position);
-                                                                adapter.notifyDataSetChanged();
-                                                            }
-                                                            else {
-                                                                Toast.makeText(getApplicationContext(), getString(R.string.withdrawal_failure), Toast.LENGTH_SHORT).show();
-                                                            }
-                                                        }
-                                                    });
-                                                }
-                                            }
-                                        }
-                                    });
+                            db.collection("RegisteredUsers")
+                                    .whereEqualTo("email", currentUser)
+                                    .get().addOnSuccessListener(
+                                            withdraw(course, dialogue, enrolledCoursesList, position, adapter));
                         }
                     });
 
@@ -137,38 +118,102 @@ public class CourseActivity extends AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
         db.collection("RegisteredUsers").whereEqualTo("email", currentUser).get()
-                .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                .addOnSuccessListener(new OnSuccessListener<>() {
                     @Override
                     public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                         for (DocumentSnapshot d : queryDocumentSnapshots) {
                             List<String> courses = (List<String>) d.get("enrolledCourses");
-                            if (courses != null) {
+                            if (courses != null && !courses.isEmpty()) {
                                 Collections.sort(courses);
-                                if (!courses.isEmpty()) {
-                                    for (String c : courses) {
-                                        db.collection("Courses").document(c).get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
-                                            @Override
-                                            public synchronized void onSuccess(DocumentSnapshot documentSnapshot) {
-                                                String name = documentSnapshot.getString("name");
-                                                String discipline = documentSnapshot.getString("discipline");
-                                                Long creditPoints = documentSnapshot.getLong("creditPoints");
-                                                int creditPointsValue = -1;
-                                                if (creditPoints != null) {
-                                                    creditPointsValue = creditPoints.intValue();
+                                for (String c : courses) {
+                                    db.collection("Courses").document(c).get()
+                                            .addOnSuccessListener(new OnSuccessListener<>() {
+                                                @Override
+                                                public synchronized void onSuccess(DocumentSnapshot documentSnapshot) {
+                                                    String name = documentSnapshot.getString("name");
+                                                    String discipline = documentSnapshot.getString("discipline");
+                                                    Long creditPoints = documentSnapshot.getLong("creditPoints");
+                                                    int creditPointsValue = -1;
+                                                    if (creditPoints != null) {
+                                                        creditPointsValue = creditPoints.intValue();
+                                                    }
+                                                    String code = documentSnapshot.getString("code");
+                                                    Course course = new Course(name, discipline,
+                                                            code, null, creditPointsValue,
+                                                            null, null, null);
+                                                    enrolledCoursesList[0].add(course);
+                                                    adapter.notifyDataSetChanged();
                                                 }
-                                                String code = documentSnapshot.getString("code");
-                                                Course course = new Course(name, discipline, code, null, creditPointsValue,
-                                                        null, null, null);
-                                                enrolledCoursesList[0].add(course);
-                                                adapter.notifyDataSetChanged();
-                                            }
-                                        });
-                                    }
+                                            });
                                 }
                             }
                             break;
                         }
                     }
                 });
+    }
+
+    /**
+     * Perform withdrawal from the chosen course and update the record on Firestore.
+     * @param course the course to be withdrawn
+     * @param dialogue the current "Withdraw from Course" dialogue box
+     * @param enrolledCoursesList current list of enrolled courses
+     * @param position the position of the entry in the list of enrolled courses displayed
+     * @param adapter adapter for the list of enrolled courses
+     * @return listener for the button to withdraw from a course
+     */
+    @NonNull
+    private OnSuccessListener<QuerySnapshot> withdraw(Course course, AlertDialog dialogue,
+                                                      List<Course>[] enrolledCoursesList,
+                                                      int position, ArrayAdapter<Course> adapter) {
+        return new OnSuccessListener<>() {
+            @Override
+            public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                if (!queryDocumentSnapshots.isEmpty()) {
+                    for (DocumentSnapshot ds : queryDocumentSnapshots.getDocuments()) {
+                        DocumentReference df = ds.getReference();
+                        df.update("enrolledCourses",
+                                        FieldValue
+                                                .arrayRemove(course.getFullCode()))
+                                .addOnCompleteListener(
+                                        withdrawFromCourse(dialogue,
+                                                enrolledCoursesList,
+                                                position,
+                                                adapter));
+                    }
+                }
+            }
+        };
+    }
+
+    /**
+     * Helper method to define the listener for the dialogue box.
+     * @param dialogue dialogue box for withdrawal from course
+     * @param enrolledCoursesList the list of enrolled courses shown on the frontend
+     * @param position position of the chosen course to be withdrawn in the list
+     * @param adapter adapter for the course list
+     * @return the listener for withdrawal from the course
+     */
+    @NonNull
+    private OnCompleteListener<Void> withdrawFromCourse(AlertDialog dialogue,
+                                                        List<Course>[] enrolledCoursesList,
+                                                        int position,
+                                                        ArrayAdapter<Course> adapter) {
+        return new OnCompleteListener<>() {
+            @Override
+            public synchronized void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(),
+                            getString(R.string.withdrawal_successful), Toast.LENGTH_SHORT).show();
+                    dialogue.dismiss();
+                    // Withdrawal from course
+                    enrolledCoursesList[0].remove(position);
+                    adapter.notifyDataSetChanged();
+                } else {
+                    Toast.makeText(getApplicationContext(),
+                            getString(R.string.withdrawal_failure), Toast.LENGTH_SHORT).show();
+                }
+            }
+        };
     }
 }

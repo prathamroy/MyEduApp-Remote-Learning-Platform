@@ -39,13 +39,15 @@ public class UserDetailsActivity extends AppCompatActivity {
         lastNameText.setText(user.getLastName());
         emailAddress.setText(user.getEmail());
 
-        final List<String> finalCourses = new ArrayList<>();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalCourses);
+        final List<String> finalCourses = new ArrayList<>(); // list of enrolled courses by the user
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalCourses);
         enrolledPrograms.setAdapter(adapter);
 
+        // Retrieve the user details from Firestore
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         db.collection("RegisteredUsers").whereEqualTo("email", user.getEmail())
-                .get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                .get().addOnSuccessListener(new OnSuccessListener<>() {
                     @Override
                     public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                         for (DocumentSnapshot d : queryDocumentSnapshots) {
@@ -65,6 +67,7 @@ public class UserDetailsActivity extends AppCompatActivity {
                     }
                 });
 
+        // Redirect to the conversation thread with the user when the chat icon is clicked
         msgButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

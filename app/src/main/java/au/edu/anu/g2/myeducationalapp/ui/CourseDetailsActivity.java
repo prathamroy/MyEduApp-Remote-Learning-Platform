@@ -59,45 +59,32 @@ public class CourseDetailsActivity extends AppCompatActivity {
                 FirebaseFirestore db = FirebaseFirestore.getInstance();
                 String currentUser = LoginSystem.getLoginSystem(getApplicationContext()).getCurrentUser();
                 db.collection("RegisteredUsers").whereEqualTo("email", currentUser).get()
-                        .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if (task.isSuccessful()) {
-                            QuerySnapshot qs = task.getResult();
-                            if (qs != null) {
-                                DocumentReference documentRef = qs.getDocuments().get(0).getReference();
+                        .addOnCompleteListener(new OnCompleteListener<>() {
+                            @Override
+                            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                                if (task.isSuccessful()) {
+                                    QuerySnapshot qs = task.getResult();
+                                    if (qs != null) {
+                                        DocumentReference documentRef = qs.getDocuments().get(0).getReference();
 
-                                // Get the current array field value
-                                List<String> array = (List<String>) qs.getDocuments().get(0).get("enrolledCourses");
+                                        // Get the current array field value
+                                        List<String> array = (List<String>) qs.getDocuments().get(0).get("enrolledCourses");
 
-                                // Add the new element to the array
-                                if (array != null && !array.contains(course.getFullCode())) {
-                                    array.add(course.getFullCode());
+                                        // Add the new element to the array
+                                        if (array != null && !array.contains(course.getFullCode())) {
+                                            array.add(course.getFullCode());
 
-                                    // Update the document with the modified array
-                                    documentRef.update("enrolledCourses", array)
-                                            .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                                @Override
-                                                public void onSuccess(Void aVoid) {
-                                                    // Update successful
-                                                    Toast.makeText(getApplicationContext(), getString(R.string.enrolment_successful), Toast.LENGTH_SHORT).show();
-                                                }
-                                            })
-                                            .addOnFailureListener(new OnFailureListener() {
-                                                @Override
-                                                public void onFailure(@NonNull Exception e) {
-                                                    // Update failed
-                                                    Toast.makeText(getApplicationContext(), getString(R.string.enrolment_failed), Toast.LENGTH_SHORT).show();
-                                                }
-                                            });
-                                }
-                                else {
-                                    Toast.makeText(getApplicationContext(), getString(R.string.already_enrolled), Toast.LENGTH_SHORT).show();
+                                            // Update the document with the modified array
+                                            updateEnrolments(documentRef, array);
+                                        } else {
+                                            Toast.makeText(getApplicationContext(),
+                                                    getString(R.string.already_enrolled),
+                                                    Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
                                 }
                             }
-                        }
-                    }
-                });
+                        });
             }
         });
 
@@ -112,6 +99,34 @@ public class CourseDetailsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Update the array of enrolled courses of the user to the Firestore record
+     * @param documentRef the document in the Firestore RegisteredUsers collection
+     * @param array up-to-date array of enrolled courses
+     */
+    private void updateEnrolments(DocumentReference documentRef, List<String> array) {
+        documentRef.update("enrolledCourses", array)
+                .addOnSuccessListener(new OnSuccessListener<>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        // Update successful
+                        Toast.makeText(getApplicationContext(), getString(R.string.enrolment_successful), Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        // Update failed
+                        Toast.makeText(getApplicationContext(), getString(R.string.enrolment_failed), Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    /**
+     * Set the content of the TextView fields.
+     * @param view the TextView with the text to be replaced
+     * @param item the new text after replacement
+     */
     private void setInfo(TextView view, String item) {
         try {
             view.setText(item);

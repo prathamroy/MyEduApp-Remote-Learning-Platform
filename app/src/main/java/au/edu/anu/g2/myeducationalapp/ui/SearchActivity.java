@@ -17,6 +17,7 @@ public class SearchActivity extends AppCompatActivity {
         View searchCourseButton = findViewById(R.id.search_course_button);
         View searchUserButton = findViewById(R.id.search_user_button);
 
+        // "Search for Course" functionality
         searchCourseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -25,6 +26,7 @@ public class SearchActivity extends AppCompatActivity {
             }
         });
 
+        // "Search for User" functionality
         searchUserButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -29,35 +29,40 @@ import au.edu.anu.g2.myeducationalapp.p2p.FirebaseController;
 import au.edu.anu.g2.myeducationalapp.p2p.Sender;
 
 public class ConversationActivity extends AppCompatActivity {
+    // Recipient and sender of the current conversation
     private User receivingUser;
     private Sender sender;
+    // Login system
     private LoginSystem loginSystem;
+    // Firebase Firestore connection
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
-    private TextView sentMessage;
+    private FirebaseController firebaseController;
+    // UI frontend elements
+    private TextView sentMessage, blockUserText;
     private FloatingActionButton userInfo, blockButton, unblockButton;
-    private TextView blockUserText;
+    // For real-time synchronisation of messages
     private String receiverId;
     private ListenerRegistration listenerRegistration1, listenerRegistration2;
-    private FirebaseController firebaseController;
     private boolean infoClicked = false;
+    // [P2P-Block] and [P2P-Restrict] related fields
     private static volatile boolean hasBlocked, isBlocked = false;
     private boolean hasSenderEnabledRestriction;
     private boolean haveCommonEnrollment;
     private boolean hasReceiverEnabledRestriction;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
-        TextView receiverEmail = findViewById(R.id.receiver_user);
+
         sentMessage = findViewById(R.id.sent_msg);
-        ImageButton sendButton = findViewById(R.id.send_button);
-        RecyclerView recyclerView = findViewById(R.id.recycler_view);
         userInfo = findViewById(R.id.info_button);
         blockButton = findViewById(R.id.block_button);
         blockUserText = findViewById(R.id.block_user_text);
         unblockButton = findViewById(R.id.unblock_user);
+        TextView receiverEmail = findViewById(R.id.receiver_user);
+        ImageButton sendButton = findViewById(R.id.send_button);
+        RecyclerView recyclerView = findViewById(R.id.recycler_view);
 
         // Determine which user is chosen for the conversation
         receivingUser = getIntent().getSerializableExtra("clicked_user", User.class);
@@ -137,6 +142,9 @@ public class ConversationActivity extends AppCompatActivity {
         }
     });
 
+    /**
+     * Check whether the recipient and/or the sender have enabled P2P restrictions.
+     */
     private final Thread startCheckingHasEnabledRestrictions = new Thread(new Runnable() {
         @Override
         public void run() {
@@ -152,6 +160,9 @@ public class ConversationActivity extends AppCompatActivity {
         }
     });
 
+    /**
+     * Check whether the sender and the recipient have course enrolments in common.
+     */
     private final Thread startCheckingCommonEnrollment = new Thread(new Runnable() {
         @Override
         public void run() {
@@ -255,7 +266,7 @@ public class ConversationActivity extends AppCompatActivity {
      * When the info button at the top-right corner is pressed, provide the option to block
      * or to unblock the user.
      */
-    void blockListeners() {
+    private void blockListeners() {
         userInfo.setOnClickListener(view -> {
             if (!infoClicked) {
                 infoClicked = true;

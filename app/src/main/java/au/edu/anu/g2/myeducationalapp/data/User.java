@@ -72,6 +72,7 @@ public class User implements Comparable<User>, Serializable {
      * Retrieve the User object by the ID.
      * @param id ID of the student
      * @return the User object corresponding to the ID
+     * @deprecated RegisteredUsers are used in the actual implementation
      */
     public static User getUser(String id) {
         final User[] rtn = {null};
@@ -103,6 +104,7 @@ public class User implements Comparable<User>, Serializable {
     /**
      * Obtain a list of all user IDs.
      * @return a list of all user IDs
+     * @deprecated RegisteredUsers are used in the actual implementation
      */
     public static List<String> getAllUserIDs() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -128,6 +130,7 @@ public class User implements Comparable<User>, Serializable {
     /**
      * List out all users recorded in the database.
      * @return a list of all users
+     * @deprecated RegisteredUsers are used in the actual implementation
      */
     public static List<User> getAllUsers() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
