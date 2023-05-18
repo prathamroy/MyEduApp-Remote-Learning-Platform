@@ -23,6 +23,24 @@
 | u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
+* u6427001, Cormac Kikkert, I contributed about 20% of the code.
+* Files I worked on:
+* [Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/Iterator.java)
+* [Red Black Tree Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/RedBlackTreeIterator.java)
+* [Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/SearchEngine.java)
+* [Tree Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/TreeSearchEngine.java)
+* [node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Node.java)
+* [Red Black Colour](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackColour.java)
+* [Red Black Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTree.java)
+* [Red Black Tree Node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTreeNode.java)
+* [Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Tree.java)
+* [TreeNode](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/TreeNode.java)
+* [SearchCourseActivity](../app/src/main/java/au/edu/anu/g2/myeducationalapp/ui/SearchCourseActivity.java)
+  * Originally written by Me, Alvin later changed the types once we got firebase integration going. Loading was done on a background thread via Async, which caused issues. Divyam fixed this by running it on a background thread without async.
+
+These files were written by Cormac entirely, though the Red Black Tree insertion and Deletion code follows the Red Black Tree algorithms presented in Introduction to Algorithms (CLRS), with a few differences (cleaner and object orientated)
+
+* Made design decisions regarding prefix search, and the implementation of the above. Described these in the report.
 
 *[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
 
