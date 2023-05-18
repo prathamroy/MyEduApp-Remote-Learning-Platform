@@ -84,7 +84,7 @@
 - u7442650 Pratham Roy
   
   I worked on the following parts of the project:-
-    * Basic feature 4 (The search functionality for information on our app) - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+    * Basic feature 4 (The search functionality for information on our app), [Search-Invalid], [Search-Filter] - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
 
       *[Parser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
 
@@ -136,6 +136,10 @@ By clicking on the **Course Info** icon, a user can view the courses in which th
 By clicking on the **Chat with Peers** icon, a user can access the functionality of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
 ![Messaging](./images/Messaging.jpeg) <br>
+
+Users can block a particular user, as a consequence of which they cannot send or recieve messages from the particular user.
+![Peer2Peer1](./images/Peer2Peer1.jpeg) <br>
+![Peer2Peer2](./images/Peer2Peer2.jpeg) <br>
 
 Users also have the option to change their privacy settings for direct messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
 ![Restrict](./images/Restrict.jpeg) <br>
@@ -254,6 +258,9 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 | General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
 | General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
 | General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                                                  | Frank               |
+| General feature 8 [Search-Invalid]  | Medium     | The search of the app handles partially valid and invalid search queries | Pratham
+| General feature 9 [Search-Filter]   | Easy       | The search function sorts and filters a list of items that are returned from the search| Pratham
+| General feature 10 [Interact-Follow]| Medium     | Ability to ‘follow’ a course or any specific items | Alvin
 
 ## Conclusion
 The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
