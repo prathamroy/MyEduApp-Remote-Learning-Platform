@@ -44,9 +44,9 @@ code:
   - comment : Firebase 
     url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
     licence : stackoverflow.com
-  - comment: Recycler view for custom chat adapter
-    url : https://www.youtube.com/watch?v=9lTL7PtQUjU&t=3204s&ab_channel=MasterCoding
-    
+  - comment: Used the lab manual on tokenising and parsing as reference to implementing the search functionality for users.
+    url: manual/Lab7-TokParser.pdf
+    licence: N/A
 
 
 # add as many "url+licence+comment" entries as necessary
@@ -101,8 +101,8 @@ assets:
 members:
   - name: Cormac Kikkert
     uid: u6427001
-  - name: Divyam Pahuja
-    uid: u7467739
+  - name: Pratham Roy
+    uid: u7442650
   - name:
     uid:
   - name:
