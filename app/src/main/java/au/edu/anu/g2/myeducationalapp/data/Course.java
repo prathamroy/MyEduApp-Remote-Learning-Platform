@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author Yiran Mao u7416833
+ * @author Frank
  * @feature Basic feature 2 (data persistence)
  */
 public class Course implements Comparable<Course>, Serializable {
