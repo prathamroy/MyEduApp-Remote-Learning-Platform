@@ -67,6 +67,16 @@
     - colors.xml and themes.xml: support for light and dark themes
     - dimens.xml: avoids hardcoding of dimensions used in layout XML files
     - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
+    
+- u7416833 Yiran Mao
+  
+  I mainly contributed to the following tasks:
+  - Local java class `Course` to instantiate each course data
+  - Local java class `User` to instantiate each user information
+  - [FB-Persist] Local database, the json files where store the data
+  - [FB-Syn] Keep the local database (i.e. the json file) be synced with the remote database(We use Firestore in Google Firebase for storing the data)
+    - `DataManager` to keep the data synced.
+  - The UML graph
 
 - u7442650 Pratham Roy
   
