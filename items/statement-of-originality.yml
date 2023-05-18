@@ -35,6 +35,15 @@ code:
   - comment: Chat app messaging ui and customchatadapter
     url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
     licence: Fair use
+  - comment: Chat app messaging ui and customchatadapter
+    url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
+    licence: fair use
+  - comment: Firebase listeners and setup
+    url : https://firebase.google.com/docs/firestore/query-data/listen#java_3
+    licence: N/A is documentation
+  - comment : Firebase 
+    url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
+    licence : stackoverflow.com
 
 
 # add as many "url+licence+comment" entries as necessary
