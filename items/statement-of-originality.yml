@@ -38,9 +38,9 @@ code:
   - comment: "The Firebase documentation is taken as reference to create Firebase listeners and setup of project configurations."
     url : https://firebase.google.com/docs/firestore/query-data/listen#java_3
     licence: N/A
-  - comment : "The StackOverflow answer provided insights to utilise Firebase by checking the existence of a document in a collection."
-    url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
-    licence : CC BY-SA 4.0
+  - comment: "The StackOverflow answer provided insights to utilise Firebase by checking the existence of a document in a collection."
+    url: https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
+    licence: CC BY-SA 4.0
   - comment: "The lab manual for tokenising and parsing was taken as reference to implementing the search functionality for users."
     url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
     licence: N/A
