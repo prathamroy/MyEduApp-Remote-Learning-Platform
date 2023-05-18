@@ -62,11 +62,12 @@
         android:hint="@string/enter_message_here"
         android:inputType="text"
         android:importantForAutofill="no"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
         app:layout_constraintStart_toStartOf="@id/guideline_5"
         app:layout_constraintEnd_toStartOf="@id/guideline_82"
         app:layout_constraintTop_toTopOf="@id/guideline_90"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHeight_percent="0.07"
         app:layout_constraintWidth_percent="0.72" />
 
     <View
