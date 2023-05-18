@@ -63,7 +63,7 @@ This project serves as an opportunity to apply the concepts and skills learned t
 While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
 The login page where users can sign up with their names and phone number, or login, incase they already have an account.
-![Login](./images/Login.jpeg) <br>
+![Login](./images/Login.jpeg){width=50% height=50%} <br>
 ![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
 
 After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
@@ -178,6 +178,8 @@ Even though our current implementation only allows for one-to-one direct messagi
 **Others**
 
 The app caters to different regional variations of English, namely Australian English, British English, and American English. This ensures that users can select the language style that they are most comfortable with or that aligns with their preferences.
+
+The app's support for light and dark mode gives users the option to switch between two different visual themes.
 
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
