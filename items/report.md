@@ -122,7 +122,7 @@ A user can view the details of the courses from the local JSON database and enro
 ![Course withdrawal](./images/Course withdrawal.jpeg) <br>
 
 Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
-![User details](./images/User details.jpeg){width = 20%} <br>
+![User details](./images/User details.jpeg) <br>
 
 By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
 ![Your profile](./images/Your profile.jpeg) <br>
@@ -142,8 +142,12 @@ The app also supports the landscape layout variant for the UI.
 
 ## Application UML
 
-![ClassDiagramExample](./images/ClassDiagramExample.png) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
+![Chat](./images/UMLDiagrams/Chat.jpeg) <br>
+![Course](./images/UMLDiagrams/Course.jpeg) <br>
+![LoginSystem](./images/UMLDiagrams/LoginSystem.jpeg) <br>
+![Sender](./images/UMLDiagrams/Sender.jpeg) <br>
+![RedBlackTree](./images/UMLDiagrams/RedBlackTree.jpeg) <br>
+![RecyclerView](./images/UMLDiagrams/RecyclerView.jpeg) <br>
 
 ## Application Design and Decisions
 
