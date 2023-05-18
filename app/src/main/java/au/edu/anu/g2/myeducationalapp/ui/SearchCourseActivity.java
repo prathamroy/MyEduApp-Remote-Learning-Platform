@@ -1,7 +1,6 @@
 package au.edu.anu.g2.myeducationalapp.ui;
 
 import android.content.Intent;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
@@ -42,7 +41,6 @@ public class SearchCourseActivity extends AppCompatActivity {
     private static final int LOAD_DELAY = 1000; // How many ms between each load
     private static final int LOAD_COUNT = 10; // How many courses to add
     private int loadIdx = 0;
-    private Handler handler;
     private List<String> courseCodes;
     private Map<String, Course> courseMap = new HashMap<>();
     private String lastQuery = "";
@@ -62,9 +60,7 @@ public class SearchCourseActivity extends AppCompatActivity {
         }
 
         engine.reset();
-        handler = new Handler();
         loadIdx = 0;
-
 
         EditText searchPrompt = findViewById(R.id.search_prompt);
         ListView searchResults = findViewById(R.id.search_results);
@@ -146,19 +142,18 @@ public class SearchCourseActivity extends AppCompatActivity {
             }
         });
 
-        new LoadCoursesTask().execute();
+        loadCourses();
     }
 
     private void loadCourses() {
-        // Load a batch of courses via Async
-        LoadCoursesTask loadCoursesTask = new LoadCoursesTask();
-        loadCoursesTask.execute();
+        // Load a batch of courses via a Runnable and Handler
+        Handler handler = new Handler();
+        handler.postDelayed(new LoadCoursesRunnable(), LOAD_DELAY);
     }
 
-    private class LoadCoursesTask extends AsyncTask<Void, Void, Void> {
-        // Load a batch of courses
+    private class LoadCoursesRunnable implements Runnable {
         @Override
-        protected Void doInBackground(Void... params) {
+        public void run() {
             int endIndex = Math.min(loadIdx + LOAD_COUNT, courseCodes.size());
             for (int i = loadIdx; i < endIndex; i++) {
                 String courseCode = courseCodes.get(i);
@@ -182,12 +177,7 @@ public class SearchCourseActivity extends AppCompatActivity {
             while (it.hasNext()) {
                 searchResultsArray.add(courseMap.get(it.next()));
             }
-            return null;
-        }
 
-        @Override
-        protected void onPostExecute(Void result) {
-            // Update UI on the main thread
             adapter.notifyDataSetChanged();
 
             // Schedule next batch if there are courses left
