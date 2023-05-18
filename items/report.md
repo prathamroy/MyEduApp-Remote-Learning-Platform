@@ -50,7 +50,7 @@
     * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin.
     * UI animations.    
     * Wrote p2p section of the report.  
-  which involves the following code -
+  Which involves the following code -
     * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
   
 - u7447218 Alvin Tang
@@ -72,7 +72,9 @@
   
   I worked on the following parts of the project:-
     * Basic feature 4 (The search functionality for information on our app) - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+
       *[Parser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
+
       *[SearchUser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
     * Worked on compiling and writing majority of the report (Team Members and Roles, Conflict Resolution Protocol, Application Description, Implemented Features, Conclusion, Compiling the sections "Application Design and Decisions", "Testing Summary").
 
