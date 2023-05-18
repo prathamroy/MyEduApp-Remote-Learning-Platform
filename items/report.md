@@ -130,6 +130,10 @@ In the interest of code simplification we made the red black tree object as Tree
 Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
 Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
 
+We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next(), so we instead follow the edges of the tree, leading to O(1) amortized complexity.
+
+![RBTree](./images/RBTree.png) <br>
+
 **Grammar(s)/Tokenizer and Parsers**
 
 Production Rules:
