@@ -122,7 +122,7 @@ A user can view the details of the courses from the local JSON database and enro
 ![Course withdrawal](./images/Course withdrawal.jpeg) <br>
 
 Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
-![User details](./images/User details.jpeg) <br>
+![User details](./images/User details.jpeg){width = 20%} <br>
 
 By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
 ![Your profile](./images/Your profile.jpeg) <br>
