@@ -32,20 +32,21 @@ code:
   - comment: "The YouTube video is taken as reference for the creation of P2P messaging UI with CustomChatAdapter."
     url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
     licence: Fair use
-  - comment: Chat app messaging ui and customchatadapter
+  - comment: "The YouTube video is taken for reference to implement P2P messaging."
     url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
-    licence: fair use
-  - comment: Firebase listeners and setup
+    licence: Fair use
+  - comment: "The Firebase documentation is taken as reference to create Firebase listeners and setup of project configurations."
     url : https://firebase.google.com/docs/firestore/query-data/listen#java_3
-    licence: N/A is documentation
-  - comment : Firebase
+    licence: N/A
+  - comment : "The StackOverflow answer provided insights to utilise Firebase by checking the existence of a document in a collection."
     url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
-    licence : stackoverflow.com
-  - comment: Used the lab manual on tokenising and parsing as reference to implementing the search functionality for users.
+    licence : CC BY-SA 4.0
+  - comment: "The lab manual for tokenising and parsing was taken as reference to implementing the search functionality for users."
     url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
     licence: N/A
-  - comment: Recycler view for custom chat adapter
+  - comment: "This YouTube video provided inspirations for the use of RecyclerView for CustomChatAdapter."
     url : https://www.youtube.com/watch?v=9lTL7PtQUjU&t=3204s&ab_channel=MasterCoding
+    licence: N/A
 
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
@@ -85,7 +86,7 @@ assets:
     licence: N/A
 
 ### Questions (answer before final submission):
-1. You (as a group) completed this work (tick the most appropriate option): 
+1. You (as a group) completed this work (tick the most appropriate option):
   - [ ] by yourself (as a group) without the help of others;
   - [x] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
 
