@@ -71,20 +71,21 @@ assets:
   - [x] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
 
 2. If not completed by yourself only, how did the use of Gen AI tools (and which ones), contribute to completing this assignment? 
-  - Tool(s): <tools used here>
+  - Tool(s): ChatGPT
+    - Debugging, Boilerplate creation, ideas on implementing design patterns. Use of guidelines for layout.xml files
 
 3. How did they contribute to the completion of this assignment?
   - <your answer here>
 
 4. How long did it take to complete this assignment (approximately, in hours)?
-  - <your answer here> hours
+  - 130 hours
 
 
 
 # for each member, sign by inputting your name and uid here (remove any empty "name+uid" entries)
 members:
-  - name:
-    uid:
+  - name: Cormac Kikkert
+    uid: u6427001
   - name:
     uid:
   - name:
