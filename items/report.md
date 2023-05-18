@@ -188,7 +188,7 @@ We then wanted the red black tree iterator to be implemented as efficiently as p
 
 We also implement red black tree deletion, also in O(log n). This is utilised by the Admin who can remove courses for all students. The admin user has the credentials : Username - admin@gmail.com, Password - adminadmin 
 
-![Deletion](./images/Deletion.png) <br>
+![Deletion](./images/Deletion.jpeg) <br>
 
 **Grammar(s)/Tokenizer and Parsers for Constrained search**
 
@@ -214,8 +214,8 @@ This design for search brings several benefits to the application such as:
 
 By combining sorting and filtering, the search function enhances the user's ability to find and navigate through large sets of data efficiently. It enables them to organize the results according to their preferences and quickly identify the most relevant or desired items. This sorting and filtering capability greatly enhances the usability and effectiveness of the search function.
 
-![SearchFilter1](./images/SearchFilter1.png) <br>
-![SearchFilter2](./images/SearchFilter2.png) <br>
+![SearchFilter1](./images/SearchFilter1.jpeg) <br>
+![SearchFilter2](./images/SearchFilter2.jpeg) <br>
 
 **Peer to Peer Messaging**
 
