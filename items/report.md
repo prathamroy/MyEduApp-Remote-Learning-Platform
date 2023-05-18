@@ -108,7 +108,15 @@ The app also supports the landscape layout variant for the UI.
 
 **Design Patterns**
 
-*[What design patterns did your team utilise? Where and why?]*
+For the login system, the state design pattern is used. The benefit of using this design pattern is attributed to the fact that the behaviour of some actions is different when the user is logged in, as opposed to otherwise.
+
+In the login package, LoginState is the interface implemented by two classes, LoggedInState and LoggedOutState. The main methods in this design involve the login() and logout() methods.
+
+When there is no active login session, LoggedOutState is applicable. It is impossible to log out again. Therefore, logout() returns false and does not perform any further action. If the login is successful (i.e. login() is called), then login() saves the user's credentials into the SharedPreferences API, which enables the phone to remember to log in to the session. This provides convenience for users as login is not required every time when the app is launched.
+
+When a user has logged in, LoggedInState is applicable. The method login() returns false and avoids double login. In the meantime, when logout() is invoked, the credentials saved in SharedPreferences API are cleared.
+
+The LoginSystem class utilises the above classes and methods by acting as the medium between the frontend and the backend. Using the singleton design pattern, LoginSystem manages the modifications to the states and is used across different Activity classes.
 
 **Search**
 
