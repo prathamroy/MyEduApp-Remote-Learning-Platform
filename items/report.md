@@ -122,7 +122,7 @@ The LoginSystem class utilises the above classes and methods by acting as the me
 
 A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
 
-**Red-Black Tree data structure for search**
+**Red-Black Tree data structure for Prefix search**
 
 Specifically we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions. For the sake of comparison suppose we have 1000 courses, a Red-Black Tree takes 1ms slower to search, while AVL trees are 1ms slower in insertion. We argue the user will notice a 1000*1ms longer startup time over a 1ms slower search time (over 1000 searches), which motivates the use of a Red Black Tree.  
 
@@ -134,7 +134,7 @@ We then wanted the red black tree iterator to be implemented as efficiently as p
 
 ![RBTree](./images/RBTree.png) <br>
 
-**Grammar(s)/Tokenizer and Parsers**
+**Grammar(s)/Tokenizer and Parsers for Constrained search**
 
 Production Rules:
 
