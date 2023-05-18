@@ -45,7 +45,7 @@ code:
     url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
     licence : stackoverflow.com
   - comment: Used the lab manual on tokenising and parsing as reference to implementing the search functionality for users.
-    url: manual/Lab7-TokParser.pdf
+    url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
     licence: N/A
 
 
