@@ -64,10 +64,13 @@
     - UI frontend design
     - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
   - [values/](app/src/main/res/values)
-    - colors.xml and themes.xml: support for light and dark themes
-    - dimens.xml: avoids hardcoding of dimensions used in layout XML files
-    - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
-    
+    - [colors.xml](app/src/main/res/values/colors.xml) and [themes.xml](app/src/main/res/values/themes.xml): support for light and dark themes
+      - [themes.xml](app/src/main/res/values-night/themes.xml) for dark mode also included 
+    - [dimens.xml](app/src/main/res/values/dimens.xml): avoids hardcoding of dimensions used in layout XML files
+    - [strings.xml](app/src/main/res/values/strings.xml): avoids hardcoding of text shown on frontend, facilitates locale support
+      - To demonstrate benefits of using strings.xml, translations for
+        [AU](app/src/main/res/values-en-rAU/strings.xml), [GB](app/src/main/res/values-en-rGB/strings.xml) and [US](app/src/main/res/values-en-rUS/strings.xml) variants are also included
+
 - u7416833 Yiran Mao
   
   I mainly contributed to the following tasks:
