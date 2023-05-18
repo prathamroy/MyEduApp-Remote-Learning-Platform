@@ -1,18 +1,4 @@
-# [Team Name] Report
-
-The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
-
-*Here are some tips to write a good report:*
-
-* *Try to summarise and list the `bullet points` of your project as many as possible rather than give long, tedious paragraphs that mix up everything together.*
-
-* *Try to create `diagrams` instead of text descriptions, which are more straightforward and explanatory.*
-
-* *Try to make your report `well structured`, which is easier for the reviewers to capture the necessary information.*
-
-*We give instructions enclosed in square brackets [...] and examples for each sections to demonstrate what are expected for your project report.*
-
-*Please remove the instructions or examples in `italic` in your final report.*
+# Group 2 Report
 
 ## Table of Contents
 
@@ -22,19 +8,19 @@ The following is a report template to help your team successfully provide all th
 4. [Application Description](#application-description)
 5. [Application UML](#application-uml)
 6. [Application Design and Decisions](#application-design-and-decisions)
-7. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
-8. [Testing Summary](#testing-summary)
-9. [Implemented Features](#implemented-features)
+7. [Testing Summary](#testing-summary)
+8. [Implemented Features](#implemented-features)
+9. [Conclusion](#conclusion) 
 10. [Team Meetings](#team-meetings)
 
 ## Team Members and Roles
-
 | UID | Name | Role |
 | :--- | :----: | ---: |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| u7447218 | Alvin Tang | Login, UI Design and Testing |
+| u7467739 | Divyam Pahuja | Login, Peer to Peer Messaging, Firebase |
+| u7416833 | Yiran Mao | Firebase |
+| u6427001 | Cormac Kikkert | Search, Red-black tree data structure |
+| u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
 
 ## Summary of Individual Contributions
 
@@ -62,46 +48,56 @@ The following is a report template to help your team successfully provide all th
 *[Miscellaneous contributions. You are welcome to provide anything that you consider as a contribution to the project or team.]*
 
 ## Conflict Resolution Protocol
+To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
 
-*[Write a well defined protocol your team can use to handle conflicts. That is, if your group has problems, what is the procedure for reaching consensus or solving a problem?
-(If you choose to make this an external document, link to it here)]*
+Initially, a meeting was held to discuss the project's scope, objectives, and deliverables. Each member expressed their preferences, and tasks were assigned accordingly. To ensure effective communication and coordination, weekly meetings were scheduled, but their frequency was conditional on the group's agreement. In the meantime, a group chat was established to keep everyone updated on ongoing progress and discussions.
+To address potential conflicts or disagreements within the group, an open communication policy was adopted. In case of conflicting opinions, discussions were encouraged to ensure a common understanding. If necessary, a standard voting process was implemented to resolve disagreements.
+The group established a conflict resolution protocol in various scenarios. If someone fell behind in their tasks, the group agreed to work together to support and help that individual, while being understanding and not taking over their responsibilities. Aggressive checkpoints were put in place to ensure timely progress, but the group also acknowledged the importance of prioritizing health, and if someone fell ill, they were encouraged to seek medical attention and receive necessary rest, with other members willing to fill in where needed.
+To work effectively in the same repository, the group followed a structured approach. Initially, we created a code base together to establish a common understanding. For the general and basic features, each member worked independently on their assigned tasks in separate branches, using a naming convention that included the task name. Once the task was completed, a merge request was created to combine the changes into the main code base.
+Overall, the group adopted a collaborative and understanding approach, emphasizing effective communication, flexibility, and teamwork to ensure the successful implementation of the MyEduApp.
 
 
 ## Application Description
+The MyEduApp is a mobile application designed to facilitate remote learning for students. In today's digital era, traditional learning methods are being augmented and transformed by technology, and our app aims to provide a comprehensive platform that encompasses various features to enhance the educational experience.
+This project serves as an opportunity to apply the concepts and skills learned throughout the software construction course. It involves the complete software development life cycle, from design and specification to documentation, implementation, and testing. By undertaking this project, practical experience is gained in developing a graphical user interface (GUI) application using Java and essential development tools such as Android Studio and Git. The application aims to offer a unique and innovative approach by incorporating our very own creative ideas and features.
+While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
-*[What is your application, what does it do? Include photos or diagrams if necessary]*
+The login page where users can sign up with their names and phone number, or login, incase they already have an account.
+![Login](./images/Login.jpeg) <br>
+![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
 
-*Here is a pet specific application example*
+After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
+![Dashboard](./images/Dashboard.jpeg) <br>
 
-*PetBook is a social media application specifically targetting pet owners... it provides... certified practitioners, such as veterians are indicated by a label next to their profile...*
+By clicking on the **Search** icon, we come across the search functionality which implements a search for users and a search for courses.
+![Search](./images/Search.jpeg) <br>
 
-**Application Use Cases and or Examples**
+The search for courses functionality is integrated with more than 3000 data instances and the search for users method is ported to the Firebase RegisteredUsers collection.
+![Search courses](./images/Search courses.jpeg) <br>
+![Search Users](./images/Search Users.jpeg) <br>
 
-*[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
+A user can view the details of the courses from the local JSON database and enrol in the course for themselves. Additionaly, once enrolled, the user is also able to withdraw from the course for themselves.
+![Course details](./images/Course details.jpeg) <br>
+![Course withdrawal](./images/Course withdrawal.jpeg) <br>
 
-*Here is a pet training application example*
+Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
+![User details](./images/User details.jpeg) <br>
 
-*Molly wants to inquiry about her cat, McPurr's recent troublesome behaviour*
-1. *Molly notices that McPurr has been hostile since...*
-2. *She makes a post about... with the tag...*
-3. *Lachlan, a vet, writes a reply to Molly's post...*
-4. ...
-5. *Molly gives Lachlan's reply a 'tick' response*
+By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
+![Your profile](./images/Your profile.jpeg) <br>
 
-*Here is a map navigation application example*
+By clicking on the **Course Info** icon, a user can view the courses in which they have enrolled.
+![Course info](./images/Course info.jpeg) <br>
 
-*Targets Users: Drivers*
+By clicking on the **Chat with Peers** icon, a user can access the functionality of directly messaging with staff members and their peers.
+The search for user function is also available for this feature.
+![Messaging](./images/Messaging.jpeg) <br>
 
-* *Users can use it to navigate in order to reach the destinations.*
-* *Users can learn the traffic conditions*
-* ...
+Users also have the option to change their privacy settings for direct messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
+![Restrict](./images/Restrict.jpeg) <br>
 
-*Target Users: Those who want to find some good restaurants*
-
-* *Users can find nearby restaurants and the application can give recommendations*
-* ...
-
-*List all the use cases in text descriptions or create use case diagrams. Please refer to https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-use-case-diagram/ for use case diagram.*
+The app also supports the landscape layout variant for the UI.
+![Search horizontal](./images/Search horizontal.jpeg) <br>
 
 ## Application UML
 
@@ -110,125 +106,105 @@ The following is a report template to help your team successfully provide all th
 
 ## Application Design and Decisions
 
-*Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design. Here is an example for the subsection `Data Structures`:*
-
-*I used the following data structures in my project:*
-
-1. *LinkedList*
-
-   * *Objective: It is used for storing xxxx for xxx feature.*
-
-   * *Locations: line xxx in XXX.java, ..., etc.*
-
-   * *Reasons:*
-
-     * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
-
-     * *We don't need to access the item by index for this feature*
-
-2. ...
-
-3. ...
-
-**Data Structures**
-
-*[What data structures did your team utilise? Where and why?]*
-
 **Design Patterns**
 
 *[What design patterns did your team utilise? Where and why?]*
 
-**Grammar(s)**
+**Search**
+
+A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
+
+**Red-Black Tree data structure for search**
+
+Specifically we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions.
+
+In the interest of code simplification we made the red black tree object as Tree-like as possible, and created a separate RedBlackTreeIterator class that implements an Iterator design pattern, allowing us to create a simple interface for the more complex tree traversal algorithm, while also giving us the flexibility to use different backend data structures / traversal algorithms in the future.
+Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
+Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
+
+**Grammar(s)/Tokenizer and Parsers**
 
 Production Rules:
-    
-    <Non-Terminal> ::= <some output>
-    <Non-Terminal> ::= <some output>
 
-*[How do you design the grammar? What are the advantages of your designs?]*
+    <search_term> ::= "first_name" | "last_name" | "course_enrolled"
+    <search_value> ::= <string_literal>
+    <string_literal> ::= "'" <alphanumeric_string> "'"
+    <alphanumeric_string> ::= <letter> | <digit> | <alphanumeric_string> <letter> | <alphanumeric_string> <digit>
+    <letter> ::= "a" | "b" | ... | "z" | "A" | "B" | ... | "Z"
+    <digit> ::= "0" | "1" | ... | "9"
 
-*If there are several grammars, list them all under this section and what they relate to.*
+In this grammar, <search_query> is the main rule, which is composed of a <search_term> followed by a <search_value>. The <search_term> specifies the search criterion, which can be "first_name", "last_name", or "course_enrolled". The <search_value> is a string literal enclosed in single quotes, which can be any alphanumeric string.
 
-**Tokenizer and Parsers**
+To parse the user input using this grammar, a tokenizer is used to break up the input into tokens and a parser is then used to analyze the tokens' structure according to the grammar rules. 
 
-*[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
+This design for search brings several benefits to the application such as:
 
-**Surprise Item**
+- By using a formal grammar, there is the flexibility to define a wide range of search queries and criteria. 
+- The tokenizer and parser ensure that the user input follows a specific structure defined by the grammar. This helps to validate the input and prevent invalid queries from being executed. 
+- The formal grammar provides a clear and consistent syntax for constructing search queries. Users can follow a predefined pattern to input their search criteria, enhancing usability and reducing ambiguity.
+- The use of a tokenizer and parser allows for a clear separation of concerns between input parsing and actual query execution, which helps in maintaining code clarity and modularity.
 
-*[If you implement the surprise item, explain how your solution addresses the surprise task. What decisions do your team make in addressing the problem?]*
+**Peer to Peer Messaging**
 
-**Other**
+The p2p messaging system is designed using the observer design pattern and model-view-controller(MVC) architecture. Here “Sender” acts as the “model” since it contains all the logic for our p2p functionality such as sending messages, blocking and unblocking users. The “ConversationActivity.java” acts as the view as it contains the UI that the user interacts with and “FirebaseController” as the controller since it implements the firebase listeners that update the UI with the latest changes such as receiving a new message.
 
-*[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
+Whenever a user signs up in our app, their info is stored in a firebase document collection called “RegisteredUsers”, where each entry is automatically assigned a unique id that we use as the user id(senderId/receiverId). For simulating a direct messaging functionality, we maintain a document collection called “AllChats”, where a message is stored with three attributes namely senderId, receiverId, the message body and the time when it was sent. To keep things simpler, we have decided not to encrypt the stored messages. Firebase firestore facilitates real-time updates for data changes, which means that any updates to the chat between two users can be immediately propagated. Being a NoSQL document-oriented database, it is also easier to use and integrate.
 
-## Summary of Known Errors and Bugs
+For the UI, we use a recycler view because it is best suited for a chat messaging use case as it provides the feature of smooth scrolling, is highly customizable and uses less memory due to the limited number of view holders present at a single time. We have designed the UI to have a different appearance for chat messages to differentiate between senders and receiver’s messages on the messaging UI.
+Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initializes this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
 
-*[Where are the known errors and bugs? What consequences might they lead to?]*
+In the RegisteredUsers document collection stored in Firebase, a label called "restrictionEnabled" is added to each user. This label indicates whether the user has enabled the restriction feature.
+When a user navigates to the conversationActivity, asynchronous checks are performed on separate threads to verify the following three conditions:
+- Whether the sender has enabled the restriction feature.
+- Whether the receiver has enabled the restriction feature.
+- Whether the sender and receiver have any common enrollments. <br>
 
-*Here is an example:*
+Based on the results of these checks, the sender will be either able or unable to send the message to the receiver.
 
-1. *Bug 1:*
+Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
 
-- *A space bar (' ') in the sign in email will crash the application.*
-- ...
+**Others**
 
-2. *Bug 2:*
-3. ...
-
-*List all the known errors and bugs here. If we find bugs/errors that your team does not know of, it shows that your testing is not thorough.*
+The app caters to different regional variations of English, namely Australian English, British English, and American English. This ensures that users can select the language style that they are most comfortable with or that aligns with their preferences.
 
 ## Testing Summary
+The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
+For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilized in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
+The purpose of these unit tests is two-fold. Firstly, they aim to ensure that every method within each class functions as expected, verifying the correctness of the implementation. Secondly, they check if the states in the state design pattern integrate well with the LoginSystem class, validating the overall behavior and interaction of the components.
+The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
+In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
-*[What features have you tested? What is your testing coverage?]*
-
-*Here is an example:*
-
-- *Number of test cases: ...*
-
-- *Code coverage: ...*
-
-- *Types of tests created: ...*
-
-*Please provide some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
-
+![Testing1](./images/Testing1.jpeg) <br>
+![Testing2](./images/Testing2.jpeg) <br>
+![Espresso test](./images/Espresso test.jpg) <br>
 ## Implemented Features
+Feature                             | Difficulty | Description                                                        | Main contributor(s)
+------------------------------------|------------|--------------------------------------------------------------------|--------------------
+Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                           | Divyam, Alvin
+Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream | Frank
+Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                            | Everyone
+Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                   | Pratham
+General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes                             | Alvin
+General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                  | Alvin
+General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
+General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
+General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
+General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association | Divyam
+General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                     | Divyam
+General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                     | Frank
 
-*[What features have you implemented?]*
-
-### Basic App
-1. [Login]. Description of the feature and your implementation (easy)
-    * Class X, methods Z, Y, Lines of code: 10-100
-    * Additional description: ...
-      <br>
-2. [Data Visualization]. Description  ... ...
-<br><br>
-
-### General Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature and your implementation (easy)
-   * Class X, methods Z, Y, Lines of code: 10-100
-   * Class Y, methods K, L, M, Lines of code: 35-150
-   * Additional description: ...
-<br>
-2. [Privacy-Block]. Description ... ... (medium)
-    * ... ...
-<br>
-
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature and your implementation (easy)
-   * Class A: methods A, B, C, lines of code: whole file
-   * …
-
-*List all features you have completed in their separate categories with their difficulty classification. If they are features that are suggested and approved, please state this somewhere as well.*
+## Conclusion
+The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
+In the future, as more time is allocated for the development of the MyEduApp, there are several ways in which its functionalities can be enhanced and improved. One area of focus could be the refinement and expansion of the existing features. For example, the app can benefit from incorporating personalized learning experiences. By leveraging user data and preferences, the app can offer tailored recommendations for courses, resources, and study materials. Implementing machine learning algorithms and data analytics techniques can help analyze user behavior and patterns to provide personalized suggestions that cater to individual learning needs and goals.
+Another aspect that can be enhanced in the future is the user interface and user experience. Conducting user research, usability testing, and gathering feedback from users can provide valuable insights into areas that can be improved. Based on this feedback, the app's interface can be refined to be more intuitive, visually appealing, and responsive across different devices and screen sizes.
+Expanding the app's content library is also crucial for future improvements. This can involve collaborating with educational institutions, subject matter experts, and content creators to continuously add new courses, lectures, quizzes, and interactive learning materials. By diversifying the content, the app can cater to a broader range of subjects and topics, ensuring that users have access to a comprehensive educational resource.
+In summary, with more time and resources, the MyEduApp can be enhanced in several ways. By refining existing features, incorporating personalized learning experiences, improving the user interface, expanding the content library, and optimizing performance, the app can evolve into a comprehensive and indispensable tool for remote learning.
+In conclusion, the My Educational App is a project that combines the realms of education and technology, aiming to redefine remote learning for students. It serves as a platform for us to showcase our understanding of software construction principles while providing a valuable tool for learners seeking a comprehensive and engaging educational experience.
 
 ## Team Meetings
 
-*Here is an example (you could start numbering your meetings from 1):*
-
-- *[Team Meeting 1](./meeting1.md)*
-- ...
-
-* Link to the minutes of your meetings as above. There must be at least 4 team meetings. 
-Note that you must commit your minute meetings shortly after your meeting has taken place (e.g., within 24h), otherwise your meeting minute will not be accepted.
-Your meetings (and each member's commits) should also have a reasonable date span across Week 6 to 11.*
- 
+- [Team Meeting 1](./meeting1.md)
+- [Team Meeting 2](./meeting2.md)
+- [Team Meeting 3](./meeting3.md)
+- [Team Meeting 4](./meeting4.md)
+- [Team Meeting 5](./meeting5.md)
