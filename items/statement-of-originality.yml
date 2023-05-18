@@ -32,6 +32,20 @@ code:
   - comment: "The YouTube video is taken as reference for the creation of P2P messaging UI with CustomChatAdapter."
     url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
     licence: Fair use
+  - comment: Chat app messaging ui and customchatadapter
+    url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
+    licence: fair use
+  - comment: Firebase listeners and setup
+    url : https://firebase.google.com/docs/firestore/query-data/listen#java_3
+    licence: N/A is documentation
+  - comment : Firebase
+    url : https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
+    licence : stackoverflow.com
+  - comment: Used the lab manual on tokenising and parsing as reference to implementing the search functionality for users.
+    url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
+    licence: N/A
+  - comment: Recycler view for custom chat adapter
+    url : https://www.youtube.com/watch?v=9lTL7PtQUjU&t=3204s&ab_channel=MasterCoding
 
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
@@ -94,11 +108,11 @@ assets:
 members:
   - name: Cormac Kikkert
     uid: u6427001
+  - name: Pratham Roy
+    uid: u7442650
+  - name: Divyam Pahuja
+    uid: u7467739
   - name: Alvin Tang
     uid: u7447218
-  - name:
-    uid:
-  - name:
-    uid:
   - name:
     uid:
