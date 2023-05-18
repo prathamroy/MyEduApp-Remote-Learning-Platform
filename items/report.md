@@ -106,10 +106,6 @@ The app also supports the landscape layout variant for the UI.
 
 ## Application Design and Decisions
 
-**Data Structures**
-
-*[What data structures did your team utilise? Where and why?]*
-
 **Design Patterns**
 
 *[What design patterns did your team utilise? Where and why?]*
@@ -167,9 +163,9 @@ Based on the results of these checks, the sender will be either able or unable t
 
 Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
 
-**Surprise Item**
+**Others**
 
-*[If you implement the surprise item, explain how your solution addresses the surprise task. What decisions do your team make in addressing the problem?]*
+The app caters to different regional variations of English, namely Australian English, British English, and American English. This ensures that users can select the language style that they are most comfortable with or that aligns with their preferences.
 
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
