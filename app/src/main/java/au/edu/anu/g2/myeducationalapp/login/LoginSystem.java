@@ -5,7 +5,12 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
+import au.edu.anu.g2.myeducationalapp.login.exception.NullFirebaseException;
 
+/**
+ * @author Alvin
+ * @feature Basic feature 1 (login), [FB-Auth]
+ */
 public class LoginSystem {
     // Instance of the central login system
     private static LoginSystem loginSystem;
@@ -15,7 +20,7 @@ public class LoginSystem {
     private static FirebaseAuth auth;
 
     /**
-     * Initialise the login system based on the Firebase authenticaton status and the current
+     * Initialise the login system based on the Firebase authentication status and the current
      * Android app context, which provides access to SharedPreferences.
      * @param context current Android app context
      */
@@ -31,7 +36,7 @@ public class LoginSystem {
     private LoginSystem(FirebaseAuth auth, @NonNull Context context) {
         LoginSystem.auth = auth;
 
-        // loads the saved login session, if any
+        // Loads the saved login session, if any
         SharedPreferences prefs = context.getSharedPreferences("myeduapp_login", MODE_PRIVATE);
 
         String email = null, password = null, user = null, userID = null;
@@ -41,21 +46,26 @@ public class LoginSystem {
             userID = prefs.getString("userID", null);
         }
 
-        // If FirebaseAuth has the logged in session, update the state
-        if (auth != null) {
-            if (auth.getCurrentUser() != null) {
-                loginState = new LoggedInState(auth, context);
-            } else {
-                loginState = new LoggedOutState(auth, context);
+        // Load the Firebase API
+        try {
+            if (auth != null) {
+                if (auth.getCurrentUser() != null) {
+                    loginState = new LoggedInState(context);
+                }
+                else {
+                    loginState = new LoggedOutState(context);
+                }
             }
-        }
-        else {
-            throw new RuntimeException("LoginSystem: Firebase API is null");
+            else {
+                throw new NullFirebaseException();
+            }
+        } catch (NullFirebaseException e) {
+            e.printStackTrace();
         }
 
         // If FirebaseAuth does not have a current user but there is a saved session, log in
         if (email != null && password != null && userID != null) {
-            loginState = new LoggedInState(auth, context);
+            loginState = new LoggedInState(context);
             loginState.login(email, password, userID);
         }
     }
@@ -94,7 +104,7 @@ public class LoginSystem {
         else {
             // Attempt login and determine whether the login session can be updated
             loginState.login(email, password, userID);
-            loginState = new LoggedInState(auth, context);
+            loginState = new LoggedInState(context);
             return true;
         }
     }
@@ -109,7 +119,7 @@ public class LoginSystem {
             // Update the saved login credentials from Android SharedPreferences API
             loginState.logout();
             auth.signOut();
-            loginState = new LoggedOutState(auth, context);
+            loginState = new LoggedOutState(context);
             return true;
         }
         else {
@@ -123,14 +133,20 @@ public class LoginSystem {
      */
     public String getCurrentUser() {
         if (isLoggedIn() && auth.getCurrentUser() != null) {
-                return auth.getCurrentUser().getEmail();
+            return auth.getCurrentUser().getEmail();
         }
         else {
             return null;
         }
     }
 
+    /**
+     * Retrieve the user token ID for the current active session.
+     * @param context current Android app context
+     * @return token ID for the current user
+     */
     public String getCurrentUserID(Context context) {
-        return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE).getString("userID", null);
+        return context.getSharedPreferences("myeduapp_login", MODE_PRIVATE)
+                .getString("userID", null);
     }
 }

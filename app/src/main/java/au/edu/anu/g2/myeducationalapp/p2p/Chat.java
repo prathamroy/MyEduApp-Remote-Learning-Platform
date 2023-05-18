@@ -1,14 +1,16 @@
 package au.edu.anu.g2.myeducationalapp.p2p;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class Chat implements Comparable<Chat>{
-    private String message;
-    private String senderID;
-    private String receiverID;
-    private Date time;
+/**
+ * @author Divyam
+ * @feature [P2P-DM]
+ */
+public class Chat implements Comparable<Chat> {
+    private final String message;
+    private final String senderID;
+    private final String receiverID;
+    private final Date time;
 
     public Chat(String message, String senderID, String receiverID, Date time) {
         this.message = message;
@@ -21,10 +23,6 @@ public class Chat implements Comparable<Chat>{
         return message;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
     public Date getTime() {
         return time;
     }
@@ -32,18 +30,15 @@ public class Chat implements Comparable<Chat>{
         return senderID;
     }
 
-    public void setSenderID(String senderID) {
-        this.senderID = senderID;
-    }
-
     public String getReceiverID() {
         return receiverID;
     }
 
-    public void setReceiverID(String receiverID) {
-        this.receiverID = receiverID;
-    }
-
+    /**
+     * Given two messages, compare them by the date for sorting.
+     * @param chat the object to be compared
+     * @return the order in time of the two messages
+     */
     @Override
     public int compareTo(Chat chat) {
         return this.time.compareTo(chat.getTime());

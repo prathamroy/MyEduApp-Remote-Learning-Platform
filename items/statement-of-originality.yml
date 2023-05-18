@@ -6,7 +6,7 @@ I am committed to being a person of integrity.
 I pledge, as a member of the Australian National University community,
 to abide by and uphold the standards of academic integrity outlined in
 the ANU statement on
-[honesty and plagiarism](http://www.anu.edu.au/students/program-administration/assessments-exams/academic-honesty-plagiarism),
+[honesty and plagiarism](https://www.anu.edu.au/students/program-administration/assessments-exams/academic-honesty-plagiarism),
 and I am aware of the relevant
 [legislation](https://www.legislation.gov.au/Details/F2021L00997),
 and understand the consequences of me breaching those rules. I confirm that my answers to the questions below will be truthful, up to date and complete.
@@ -18,56 +18,102 @@ declaration: >-
   I declare that everything I have submitted in this assignment is entirely our
   own work, with the following exceptions:
 
-
-# add as many "name+comment" entries as necessary
-# (or remove it altogether if you haven't collaborated with anyone outside your group)
-collaboration:
-  - name:
-    comment: >-
-
-
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
   - comment:
-    url:
-    licence:
-
+      """
+      Followed CLRS implementation of Red Black Tree Insertion and Deletion
+      Reference:
+        Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). Introduction to Algorithms (3rd ed.). The MIT Press.
+      """
+    url: N/A
+    licence: N/A
+  - comment: "The YouTube video is taken as reference for the creation of P2P messaging UI with CustomChatAdapter."
+    url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
+    licence: Fair use
+  - comment: "The YouTube video is taken for reference to implement P2P messaging."
+    url:  https://www.youtube.com/watch?v=ENK4ONrRm8s&list=PLam6bY5NszYOhXkY7jOS4EQAKcQwkXrp4&index=1&ab_channel=ChiragKachhadiya
+    licence: Fair use
+  - comment: "The Firebase documentation is taken as reference to create Firebase listeners and setup of project configurations."
+    url : https://firebase.google.com/docs/firestore/query-data/listen#java_3
+    licence: N/A
+  - comment: "The StackOverflow answer provided insights to utilise Firebase by checking the existence of a document in a collection."
+    url: https://stackoverflow.com/questions/53332471/checking-if-a-document-exists-in-a-firestore-collection
+    licence: CC BY-SA 4.0
+  - comment: "The lab manual for tokenising and parsing was taken as reference to implementing the search functionality for users."
+    url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
+    licence: N/A
+  - comment: "This YouTube video provided inspirations for the use of RecyclerView for CustomChatAdapter."
+    url : https://www.youtube.com/watch?v=9lTL7PtQUjU&t=3204s&ab_channel=MasterCoding
+    licence: N/A
 
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
 assets:
-  # NOTE: "Bliss" is just here as an example, you SHOULD REMOVE IT
-  - comment: "_Bliss_ by Charles O'Rear"
-    url: https://en.wikipedia.org/wiki/Bliss_(image)
-    licence: fair use
-
+  - comment: "The article was taken for reference to create the splash screen in MainActivity for better user interface design."
+    url: https://medium.com/codex/implementing-a-splash-animation-with-the-core-splashscreen-api-on-android-ec3fe00d105a
+    licence: N/A
+  - comment: "The loading screen animation for MainActivity uses the resources from LottieFiles."
+    url: https://lottiefiles.com/28893-book-loading
+    licence: Fair use
+  - comment: "Tha app logo is sourced from the Freepik website."
+    url: https://www.freepik.com/free-vector/focused-tiny-people-reading-books_8609147.htm#query=education&position=0&from_view=keyword&track=robertav1_2_sidr 
+    licence: Free licence (Freepik Company Terms of Use)
+  - comment: "The 'Chat with Peers' icon on DashboardActivity is sourced from the following website."
+    url: https://www.vecteezy.com/free-vector/people-chatting
+    licence: Fair use
+  - comment: "The icon on DashboardActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icons/review
+    licence: Fair use
+  - comment: "The 'Your Profile' icon on DashboardActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icons/profile
+    licence: Fair use
+  - comment: "The 'Course Info' icon on DashboardActivity is sourced from the following website."
+    url: https://www.cleanpng.com/png-training-icon-online-learning-icon-student-icon-7606473/download-png.html 
+    licence: Fair use
+  - comment: "The StackOverflow answer is taken as reference to create Espresso tests."
+    url: https://stackoverflow.com/questions/31945515/how-to-use-espresso-matcher-as-a-condition-for-if-else-statement#37236182
+    licence: CC BY-SA 3.0
+  - comment: "The 'Search for Users' icon on SearchActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icon/graduated_3135810?term=student&page=1&position=8&origin=search&related_id=3135810
+    licence: Fair use
+  - comment: "The 'Search for Courses' icon on SearchActivity is sourced from Flaticon."
+    url: https://www.flaticon.com/free-icon/online-learning_2436874?term=course&page=1&position=1&origin=tag&related_id=2436874
+    licence: Fair use
+  - comment: "The discussion thread in this GitHub project is taken as reference to tackle issues with overlapping transition effects."
+    url: https://github.com/zoontek/react-native-bootsplash/issues/293
+    licence: N/A
 
 ### Questions (answer before final submission):
-1. You (as a group) completed this work (tick the most appropriate option): 
-  - [ ] by yourself (as a group) without the help of others; 
-  - [ ] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
+1. You (as a group) completed this work (tick the most appropriate option):
+  - [ ] by yourself (as a group) without the help of others;
+  - [x] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
 
 2. If not completed by yourself only, how did the use of Gen AI tools (and which ones), contribute to completing this assignment? 
-  - Tool(s): <tools used here>
+  - Tool(s): ChatGPT
+    - Debugging
+    - Boilerplate creation
+    - Ideas on implementing design patterns
+    - Use of Guidelines for UI layout XML files
+    - Insights to increase efficiency with multi-threaded methods
+    - Assistance with the generation of Javadoc comments
 
 3. How did they contribute to the completion of this assignment?
-  - <your answer here>
+  - N/A
 
 4. How long did it take to complete this assignment (approximately, in hours)?
-  - <your answer here> hours
-
-
+  - 130 hours
 
 # for each member, sign by inputting your name and uid here (remove any empty "name+uid" entries)
 members:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
+  - name: Cormac Kikkert
+    uid: u6427001
+  - name: Pratham Roy
+    uid: u7442650
+  - name: Divyam Pahuja
+    uid: u7467739
+  - name: Alvin Tang
+    uid: u7447218
+  - name: Yiran Mao
+    uid: u7416833
