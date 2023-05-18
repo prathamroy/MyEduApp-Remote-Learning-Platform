@@ -103,4 +103,45 @@ public class RedBlackTreeNode<T extends Comparable<T>> extends TreeNode<T> {
             return (other == null) ? this : other;
         }
     }
+
+    public int getMinBlackPath() {
+        int path = 0;
+
+        if (rightChild != null)
+            path = rightChild.getMinBlackPath();
+
+        if (leftChild != null)
+        {
+            if (path == 0) path = leftChild.getMinBlackPath();
+            else
+                path = Math.min(path, leftChild.getMinBlackPath());
+        }
+
+        return path + ((colour.equals(RedBlackColour.BLACK)) ? 1 : 0);
+    }
+    public int getMaxBlackPath() {
+        int path = 0;
+
+        if (rightChild != null)
+            path = rightChild.getMinBlackPath();
+
+        if (leftChild != null)
+        {
+            if (path == 0) path = leftChild.getMaxBlackPath();
+            else
+                path = Math.min(path, leftChild.getMaxBlackPath());
+        }
+
+        return path + ((colour.equals(RedBlackColour.BLACK)) ? 1 : 0);
+    }
+
+    public boolean hasDoubleRed() {
+        if (colour.equals(RedBlackColour.RED)) {
+            if (leftChild != null && leftChild.getColour().equals(RedBlackColour.RED)) return true;
+            if (rightChild != null && rightChild.getColour().equals(RedBlackColour.RED)) return true;
+        }
+        if (leftChild != null && leftChild.hasDoubleRed()) return true;
+        if (rightChild != null && rightChild.hasDoubleRed()) return true;
+        return false;
+    }
 }

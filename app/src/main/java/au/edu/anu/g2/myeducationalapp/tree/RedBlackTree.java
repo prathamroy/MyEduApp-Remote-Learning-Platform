@@ -324,4 +324,16 @@ public class RedBlackTree<T extends Comparable<T>> implements Tree<T> {
         tree.updateValues();
         y.updateValues();
     }
+
+    /**
+     * Check properties of the tree.
+     * @return true if all properties are held
+     */
+    public boolean checkProperties() {
+        if (root == null) return true;
+        if (root.getColour().equals(RedBlackColour.RED)) return false;
+        if (root.getMinBlackPath() != root.getMaxBlackPath()) return false;
+        if (root.hasDoubleRed()) return false;
+        return true;
+    }
 }

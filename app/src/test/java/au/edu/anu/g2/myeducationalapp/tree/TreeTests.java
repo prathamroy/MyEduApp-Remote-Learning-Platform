@@ -10,8 +10,8 @@ public class TreeTests {
         RedBlackTree<Integer> tree = new RedBlackTree<>();
         for (int i = 1; i <= 10; i++) {
             tree.insert(i);
+            assertTrue(tree.checkProperties());
         }
-        tree.print();
     }
     @Test
     public void findLowerBound() {
@@ -23,6 +23,8 @@ public class TreeTests {
         assertEquals((int) tree.find(1).getValue(), 2);
         assertEquals((int) tree.find(2).getValue(), 2);
         assertEquals((int) tree.find(9).getValue(), 10);
+
+        assertTrue(tree.checkProperties());
     }
 
     @Test
@@ -31,6 +33,7 @@ public class TreeTests {
         for (int i = 1; i <= 10; i++) {
             tree.insert(i);
         }
+        System.out.println("Eyeball tree here:");
         tree.print();
         RedBlackTreeNode<Integer> node = tree.find(1);
         System.out.println(node.getValue());
@@ -49,11 +52,13 @@ public class TreeTests {
         }
         for (int i = 1; i <= 10; i++) {
             tree.delete(tree.find(i));
+            assertTrue(tree.checkProperties());
         }
     }
 
     @Test
     public void testSpeed() {
+        // Check manually, decided not to put a hard limit here
         long startTime = System.currentTimeMillis();
         RedBlackTree<Integer> tree = new RedBlackTree<>();
         for (int i = 1; i <= 3000; i++) {
@@ -62,5 +67,14 @@ public class TreeTests {
         long endTime = System.currentTimeMillis();
         long executionTime = endTime - startTime;
         System.out.println("Execution time: " + executionTime + " milliseconds");
+    }
+
+    @Test
+    public void testLarge() {
+        RedBlackTree<Integer> tree = new RedBlackTree<>();
+        for (int i = 1; i <= 3000; i++) {
+            tree.insert(i);
+        }
+        tree.checkProperties();
     }
 }
