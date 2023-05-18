@@ -50,7 +50,20 @@
   which involves the following code -
     * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
   
+- u7447218 Alvin Tang
+  
+  I mainly contributed to the following tasks.
 
+  - login/
+    - State design pattern implementation of for the login system
+    - The login system is for the first basic feature and [FB-Auth]]
+  - ui/, res/layout/ and res/layout-land/
+    - UI frontend design
+    - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
+  - values/
+    - colors.xml and themes.xml: support for light and dark themes
+    - dimens.xml: avoids hardcoding of dimensions used in layout XML files
+    - strings.xml: avoids hardcoding of text shown on frontend, facilitates locale support
 
 *[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
 
@@ -220,20 +233,20 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 ![Testing2](./images/Testing2.jpeg) <br>
 ![Espresso test](./images/Espresso test.jpg) <br>
 ## Implemented Features
-Feature                             | Difficulty | Description                                                        | Main contributor(s)
-------------------------------------|------------|--------------------------------------------------------------------|--------------------
-Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                           | Divyam, Alvin
-Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream | Frank
-Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                            | Everyone
-Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                   | Pratham
-General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes                             | Alvin
-General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                  | Alvin
-General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                | Cormac
-General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                  | Divyam
-General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                    | Divyam
-General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association | Divyam
-General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                     | Divyam
-General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                     | Frank
+| Feature                             | Difficulty | Description                                                                                     | Main contributor(s) |
+|-------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
+| Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                                                        | Divyam, Alvin       |
+| Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
+| Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                                                         | Everyone            |
+| Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
+| General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
+| General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                                               | Alvin               |
+| General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                                             | Cormac              |
+| General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                                               | Divyam              |
+| General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
+| General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
+| General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
+| General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                                                  | Frank               |
 
 ## Conclusion
 The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
