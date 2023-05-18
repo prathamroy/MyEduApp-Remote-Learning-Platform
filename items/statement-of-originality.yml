@@ -47,6 +47,8 @@ code:
   - comment: Used the lab manual on tokenising and parsing as reference to implementing the search functionality for users.
     url: https://gitlab.cecs.anu.edu.au/u7442650/comp2100-lab-05/-/blob/main/manual/Lab7-TokParser.pdf
     licence: N/A
+  - comment: Recycler view for custom chat adapter
+    url : https://www.youtube.com/watch?v=9lTL7PtQUjU&t=3204s&ab_channel=MasterCoding
 
 
 # add as many "url+licence+comment" entries as necessary
