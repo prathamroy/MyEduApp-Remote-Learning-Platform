@@ -411,7 +411,7 @@ for iterating over the entire tree. Instead, our successor function "follows
 the edges of the tree," resulting in a total complexity of O(N) (as there are
 N-1 edges in the tree) or amortised O(1) complexity for each call to `next()`.
 
-![RBTree](./images/RBTree.png)
+![RBTree](./images/Tree/RBTree.png)
 
 We also implemented red black tree deletion, also in O(log n). This is a feature
 utilised by the system administrator who can remove courses from the database.
