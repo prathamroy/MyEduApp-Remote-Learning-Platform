@@ -14,139 +14,240 @@
 10. [Team Meetings](#team-meetings)
 
 ## Team Members and Roles
-| UID | Name | Role |
-| :--- | :----: | ---: |
-| u7447218 | Alvin Tang | Login, UI Design and Testing |
-| u7467739 | Divyam Pahuja | Login, Peer to Peer Messaging, Firebase |
-| u7416833 | Yiran Mao | Firebase |
-| u6427001 | Cormac Kikkert | Search, Red-black tree data structure |
-| u7442650 | Pratham Roy | Tokenizer/Parser for search, Report |
+
+|   UID    |      Name      |                  Role                   |
+|:--------:|:--------------:|:---------------------------------------:|
+| u7447218 |   Alvin Tang   |      Login, UI design and testing       |
+| u7467739 | Divyam Pahuja  | Login, peer-to-peer messaging, Firebase |
+| u7416833 |   Yiran Mao    |       Firebase, data persistence        |
+| u6427001 | Cormac Kikkert |  Search, Red-black tree data structure  |
+| u7442650 |  Pratham Roy   | Tokeniser and parser for search, report |
 
 ## Summary of Individual Contributions
-- u6427001 Cormac Kikkert 
+
+- **u6427001 Cormac Kikkert**
 
   I contributed about 20% of the code. The files I worked on:
-  * [Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/Iterator.java)
-  * [Red Black Tree Iterator](../app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/RedBlackTreeIterator.java)
-  * [Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/SearchEngine.java)
-  * [Tree Search Engine](../app/src/main/java/au/edu/anu/g2/myeducationalapp/search/TreeSearchEngine.java)
-  * [node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Node.java)
-  * [Red Black Colour](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackColour.java)
-  * [Red Black Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTree.java)
-  * [Red Black Tree Node](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTreeNode.java)
-  * [Tree](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Tree.java)
-  * [TreeNode](../app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/TreeNode.java)
-  * [SearchCourseActivity](../app/src/main/java/au/edu/anu/g2/myeducationalapp/ui/SearchCourseActivity.java)
-    * Originally written by Me, Alvin later changed the types once we got firebase integration going. Loading was done on a background thread via Async, which caused issues. Divyam fixed this by running it on a background thread without async.
+  * [Iterator](app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/Iterator.java)
+  * [Red-Black Tree Iterator](app/src/main/java/au/edu/anu/g2/myeducationalapp/iterator/RedBlackTreeIterator.java)
+  * [Search Engine](app/src/main/java/au/edu/anu/g2/myeducationalapp/search/SearchEngine.java)
+  * [Tree Search Engine](app/src/main/java/au/edu/anu/g2/myeducationalapp/search/TreeSearchEngine.java)
+  * [Node](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Node.java)
+  * [Red-Black Colour](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackColour.java)
+  * [Red-Black Tree](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTree.java)
+  * [Red-Black Tree Node](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/RedBlackTreeNode.java)
+  * [Tree](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/Tree.java)
+  * [TreeNode](app/src/main/java/au/edu/anu/g2/myeducationalapp/tree/TreeNode.java)
+  * [SearchCourseActivity](app/src/main/java/au/edu/anu/g2/myeducationalapp/ui/SearchCourseActivity.java)
+    * Originally written by me. Alvin later changed the types once we got Firebase integration going.
+      Loading was done on a background thread via Async, which caused issues.
+      Divyam fixed this by running it on a background thread without `async`.
 
-  These files were written by Cormac entirely, though the Red Black Tree insertion and Deletion code follows the Red Black Tree algorithms    presented in Introduction to Algorithms (CLRS), with a few differences (cleaner and object orientated). Made design decisions regarding prefix search, and the implementation of the above. Described these in the report.
+  These files were written by Cormac entirely, though the red-black tree insertion 
+  and deletion code follows the Red Black Tree algorithms presented in *Introduction to Algorithms (CLRS)*,
+  with a few differences (cleaner and object orientated). Made design decisions regarding prefix search,
+  and the implementation of the above. Described these in the report.
 
-- u7467739 Divyam Pahuja
+- **u7467739 Divyam Pahuja**
   
   I primarily worked on implementing the following features - 
-    * [General feature 4 [P2P-DM] Hard Ability to message each other directly in private. UI done by Alvin.
+    * [General feature 4 [P2P-DM]] Hard Ability to message each other directly in private. UI done by Alvin.
     * [General feature 5 [P2P-Block]] Medium Ability to block others from messaging the user.
     * [General feature 5 [P2P-Restriction]] Hard Ability to restrict who can message them based on some association.
     * [Basic Feature 1 [User login]] Log in to the app (Sign up for new user) along with Alvin.
-    * UI animations.    
+    * UI animations.
     * Wrote p2p section of the report.  
   Which involves the following code -
-    * [All files under p2p package] https://gitlab.cecs.anu.edu.au/u7447218/ga-23s1-comp2100-6442/-/tree/main/app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p
+    * [All files under p2p package](app/src/main/java/au/edu/anu/g2/myeducationalapp/p2p)
   
-- u7447218 Alvin Tang
+- **u7447218 Alvin Tang**
   
   I mainly contributed to the following tasks.
-
   - [login/](app/src/main/java/au/edu/anu/g2/myeducationalapp/login)
     - State design pattern implementation of for the login system
-    - The login system is for the first basic feature and [FB-Auth]]
-  - [ui/](app/src/main/java/au/edu/anu/g2/myeducationalapp/ui), [res/layout/](app/src/main/res/layout) and [res/layout-land/](app/src/main/res/layout-land)
-    - UI frontend design
-    - Except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam 
+    - The login system is for the first basic feature and [FB-Auth].
+  - [ui/](app/src/main/java/au/edu/anu/g2/myeducationalapp/ui),
+    [res/layout/](app/src/main/res/layout) and [res/layout-land/](app/src/main/res/layout-land)
+    - UI frontend design except for DirectMessageActivity and ConversationActivity, which are done mostly by Divyam. 
   - [values/](app/src/main/res/values)
-    - [colors.xml](app/src/main/res/values/colors.xml) and [themes.xml](app/src/main/res/values/themes.xml): support for light and dark themes
-      - [themes.xml](app/src/main/res/values-night/themes.xml) for dark mode also included 
-    - [dimens.xml](app/src/main/res/values/dimens.xml): avoids hardcoding of dimensions used in layout XML files
-    - [strings.xml](app/src/main/res/values/strings.xml): avoids hardcoding of text shown on frontend, facilitates locale support
+    - [colors.xml](app/src/main/res/values/colors.xml) and [themes.xml](app/src/main/res/values/themes.xml):
+      colour schemes to provide support for light and dark themes.
+      - Including [themes.xml for dark mode](app/src/main/res/values-night/themes.xml)
+    - [dimens.xml](app/src/main/res/values/dimens.xml):
+      avoids hardcoding of dimensions used in layout XML files.
+    - [strings.xml](app/src/main/res/values/strings.xml): avoids hardcoding of text shown on frontend,
+      facilitates multilingual support.
       - To demonstrate benefits of using strings.xml, translations for
-        [AU](app/src/main/res/values-en-rAU/strings.xml), [GB](app/src/main/res/values-en-rGB/strings.xml) and [US](app/src/main/res/values-en-rUS/strings.xml) variants are also included
+        [AU](app/src/main/res/values-en-rAU/strings.xml),
+        [GB](app/src/main/res/values-en-rGB/strings.xml) and
+        [US](app/src/main/res/values-en-rUS/strings.xml) locales are also included.
 
-- u7416833 Yiran Mao (Frank)
+- **u7416833 Yiran Mao (Frank)**
   
   I mainly contributed to the following tasks:
-  - Local java class *[Course](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/Course.java) to instantiate each course data
-  - Local java class *[User](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/User.java) to instantiate each user information
-  - [FB-Persist] Local database, the json files where store the data
-  - Keep the local database (i.e. the json file) be synced with the remote database(We use *[Firestore](https://console.firebase.google.com/u/0/project/comp2100-myeduapp/firestore/data/) in Google Firebase for storing the data)
-    - *[DataManager](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/DataManager.java) to keep the data synced.
+  - Local Java class [Course](app/src/main/java/au/edu/anu/g2/myeducationalapp/data/Course.java)
+    to instantiate each course data
+  - Local Java class [User](app/src/main/java/au/edu/anu/g2/myeducationalapp/data/User.java)
+    to instantiate each user information
+  - [FB-Persist] Local database, the JSON files which store the data
+  - Keep the local database (i.e. the JSON file) be synced with the remote database
+    (We used [Firestore](https://console.firebase.google.com/u/0/project/comp2100-myeduapp/firestore/data/)
+    in Google Firebase for storing the data)
+    - [DataManager](app/src/main/java/au/edu/anu/g2/myeducationalapp/data/DataManager.java) to keep the data synced.
   - The UML graph
-  - The introduction video to our app features. *[features.mp4](../items/features.mp4)
+  - The introduction video to our app features: [features.mp4](items/features.mp4)
 
-- u7442650 Pratham Roy
+- **u7442650 Pratham Roy**
   
   I worked on the following parts of the project:-
-    * Basic feature 4 (The search functionality for information on our app), [Search-Invalid], [Search-Filter] - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
-
-      *[Parser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
-
-      *[SearchUser](../app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
-    * Worked on compiling and writing majority of the report (Team Members and Roles, Conflict Resolution Protocol, Application Description, Implemented Features, Conclusion, Compiling the sections "Application Design and Decisions", "Testing Summary").
+  - Basic feature 4 (The search functionality for information on our app), [Search-Invalid], [Search-Filter] - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+      - [Parser](app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
+      - [SearchUser](app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
+  - Worked on compiling and writing the majority of the report (Team Members and Roles, Conflict Resolution Protocol,
+    Application Description, Implemented Features, Conclusion, Compiling the sections "Application Design and Decisions",
+    "Testing Summary").
 
 ## Conflict Resolution Protocol
-To ensure effective collaboration and smooth progress, the group functions were divided and assigned based on individual strengths and interests. 
 
-Initially, a meeting was held to discuss the project's scope, objectives, and deliverables. Each member expressed their preferences, and tasks were assigned accordingly. To ensure effective communication and coordination, weekly meetings were scheduled, but their frequency was conditional on the group's agreement. In the meantime, a group chat was established to keep everyone updated on ongoing progress and discussions.
-To address potential conflicts or disagreements within the group, an open communication policy was adopted. In case of conflicting opinions, discussions were encouraged to ensure a common understanding. If necessary, a standard voting process was implemented to resolve disagreements.
-The group established a conflict resolution protocol in various scenarios. If someone fell behind in their tasks, the group agreed to work together to support and help that individual, while being understanding and not taking over their responsibilities. Aggressive checkpoints were put in place to ensure timely progress, but the group also acknowledged the importance of prioritizing health, and if someone fell ill, they were encouraged to seek medical attention and receive necessary rest, with other members willing to fill in where needed.
-To work effectively in the same repository, the group followed a structured approach. Initially, we created a code base together to establish a common understanding. For the general and basic features, each member worked independently on their assigned tasks in separate branches, using a naming convention that included the task name. Once the task was completed, a merge request was created to combine the changes into the main code base.
-Overall, the group adopted a collaborative and understanding approach, emphasizing effective communication, flexibility, and teamwork to ensure the successful implementation of the MyEduApp.
+To ensure efficient collaboration and smooth progress, the group functions were divided and
+assigned based on individual strengths and interests.
 
+Our initial meeting was held to discuss the project's scope, objectives, and deliverables.
+Each member expressed their preferences, and tasks were assigned accordingly. To facilitate
+effective communication and coordination, weekly meetings were scheduled, with the frequency
+subject to agreement among group members. Additionally, a group chat on WhatsApp was established
+to keep everyone updated on ongoing progress and discussions.
+
+To address potential conflicts and disagreements within the group, we adopted an open
+communication policy. In cases of differing opinions, discussions were encouraged to
+foster a common understanding. If necessary, a standard voting process was implemented
+to resolve disagreements.
+
+The group developed a conflict resolution protocol for various scenarios.
+If a member fell behind on their tasks, the group agreed to provide support and
+assistance while remaining understanding and refraining from taking over their
+responsibilities. To ensure timely progress, we implemented regular checkpoints.
+However, the group also recognised the importance of prioritizing health. If
+someone felt unwell, they were encouraged to seek medical attention and take
+necessary rest, with other members ready to step in when needed.
+
+To work effectively in the same repository, our group established a development
+structure. We began by creating a code base collaboratively to establish a common
+framework for the Android app. For basic and general features, each member worked
+independently on their assigned tasks in separate branches, following a naming convention
+that clearly represented the task names. Upon task completion, merge requests were
+created for peer review, idea explanations, and seamless integration of changes
+into the main branch.
+
+Overall, the group embraced a collaborative and understanding approach, placing
+emphasis on effective communication, flexibility, and teamwork to ensure the
+successful implementation of MyEduApp.
 
 ## Application Description
-The MyEduApp is a mobile application designed to facilitate remote learning for students. In today's digital era, traditional learning methods are being augmented and transformed by technology, and our app aims to provide a comprehensive platform that encompasses various features to enhance the educational experience.
-This project serves as an opportunity to apply the concepts and skills learned throughout the software construction course. It involves the complete software development life cycle, from design and specification to documentation, implementation, and testing. By undertaking this project, practical experience is gained in developing a graphical user interface (GUI) application using Java and essential development tools such as Android Studio and Git. The application aims to offer a unique and innovative approach by incorporating our very own creative ideas and features.
-While the primary objective of this project is not merely to develop the best app, it is to showcase our understanding of the course concepts and apply them effectively during the app's implementation. The journey of developing this app involves regular meetings, contributions, and commits, emphasizing the significance of teamwork and collaboration in software engineering.
 
-The login page where users can sign up with their names and phone number, or login, incase they already have an account.
-![Login](./images/Login.jpeg) <br>
-![LoginScreenLight](./images/LoginScreenLight.jpg) <br>
+MyEduApp is a mobile application aimed at facilitating remote learning for students.
+In today's digital era, technology is augmenting and transforming traditional learning methods.
+Our goal is to provide a comprehensive platform with a range of features that enhance
+the educational experience.
 
-After loggin in/signing up, we have the dashboard for our application, which contains icons for all its separate functionalities.
-![Dashboard](./images/Dashboard.jpeg) <br>
+This project presents an opportunity to apply the concepts and skills learned
+throughout the course on software construction. It encompasses the entire software
+development life cycle, including design, specification, documentation, implementation,
+and testing. By undertaking this project, we gain practical experience in developing
+a graphical user interface (GUI) application using Java, along with essential
+development tools like Android Studio and Git. Our application offers a unique
+and innovative approach by incorporating our own creative ideas and features.
 
-By clicking on the **Search** icon, we come across the search functionality which implements a search for users and a search for courses.
-![Search](./images/Search.jpeg) <br>
+The main objective of this project is not only to develop the best app but also
+to demonstrate our understanding of software development concepts and apply them
+effectively in the app's implementation. The journey of developing this app
+involves regular meetings, contributions, and Git commits, emphasising the
+importance of teamwork and collaboration in software engineering.
 
-The search for courses functionality is integrated with more than 3000 data instances and the search for users method is ported to the Firebase RegisteredUsers collection.
-![Search courses](./images/Search courses.jpeg) <br>
-![Search Users](./images/Search Users.jpeg) <br>
+### Login and Sign Up
 
-A user can view the details of the courses from the local JSON database and enrol in the course for themselves. Additionaly, once enrolled, the user is also able to withdraw from the course for themselves.
-![Course details](./images/Course details.jpeg) <br>
-![Course withdrawal](./images/Course withdrawal.jpeg) <br>
+When the user launches the app, they are greeted by the splash screen and the
+welcome page. Upon clicking "Get Started" on the welcome page, the app navigates
+to the login page where the user may log in with their email address and password.
 
-Users can also view others' details and click on the messaging icon beside their name to start a direct messaging conversation with them.
-![User details](./images/User details.jpeg) <br>
+A user may also sign up for a new account. Note that an ANU email address or a
+Gmail address is required. The user may input their Australian mobile phone
+number in either the international format (starting with +61 4) or the national
+format (beginning with 04). To ensure security, the app requires passwords to
+be at least 8 characters long. 
 
-By clicking on the **Your Profile** icon, a user can view their own personal information with the courses in which they have enrolled.
-![Your profile](./images/Your profile.jpeg) <br>
+![Splash screen](./images/NewImages/MainActivity.jpg){width = 20%}
+![Welcome](./images/NewImages/Welcome.jpg){width = 20%}
+![Login](./images/NewImages/Login.jpg){width = 20%}
+![Sign-up](./images/SignUp.jpg){width = 20%}
+![Forgot password](./images/NewImages/ForgotPassword.jpg){width = 20%}
 
-By clicking on the **Course Info** icon, a user can view the courses in which they have enrolled.
-![Course info](./images/Course info.jpeg) <br>
+Upon login, we have the dashboard for our application, where they can access and
+choose from various functionalities.
 
-By clicking on the **Chat with Peers** icon, a user can access the functionality of directly messaging with staff members and their peers.
+![Dashboard](./images/NewImages/Dashboard.jpg){width = 20%}
+![Dashboard horizontal](./images/NewImages/DashboardHorizontal.jpg)
+
+By clicking on the Search icon, users can access the search functionality,
+which allows them to search for other users as well as courses.
+
+![Search](./images/NewImages/Search.jpg){width = 20%}
+![Search horizontal](./images/NewImages/SearchHorizontal.jpg){width = 20%}
+
+The "Search for Courses" functionality is integrated with a vast database of
+over 3000 data instances, providing information about ANU courses.
+
+From the search results, users have the option to view the details of the
+courses and enrol themselves in the desired courses.
+
+![Search for Courses](./images/NewImages/SearchCourses.jpg){width = 20%}
+![Course details](./images/NewImages/CourseDetails.jpg){width = 20%}
+
+Meanwhile, the "Search for Users" feature is connected to the Firebase
+`RegisteredUsers` collection and seamlessly integrated with other components
+of the app, including the chat messaging system.
+
+The user may search for users by any of the following attributes:
+1. First name
+2. Last name
+3. Phone number
+4. Email address
+
+By clicking one of the search results, the user can view others' details and
+click on the messaging icon beside their name to start a direct messaging
+conversation with them.
+
+![Search for Users](./images/NewImages/SearchUsers.jpg){width = 20%}
+![User details](./images/NewImages/UserDetails.jpg){width = 20%}
+
+By clicking on the **Your Profile** icon on the dashboard, a user can view
+their own personal information with the courses in which they have enrolled.
+
+![Your Profile](./images/NewImages/YourProfile.jpg){width = 20%}
+
+Users have the ability with the details of their enrolled courses and withdraw
+from them. To do so, they can navigate to the dashboard, select "Course Info,"
+and choose the specific entry from the list of enrolled courses.
+
+![Course info](./images/Course info.jpeg){width = 20%}
+![Course withdrawal](./images/NewImages/CourseWithdrawal.jpg){width = 20%}
+
+By clicking on the **Chat with Peers** icon, a user can access the functionality
+of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
-![Messaging](./images/Messaging.jpeg) <br>
 
-Users can block a particular user, as a consequence of which they cannot send or recieve messages from the particular user.
-![Peer2Peer1](./images/Peer2Peer1.jpeg) <br>
-![Peer2Peer2](./images/Peer2Peer2.jpeg) <br>
+![Messaging](./images/Messaging.jpeg){width = 20%}
 
-Users also have the option to change their privacy settings for direct messaging in the user profile section. The private mode allows users to send/receive messages only to/from receivers who share at least one common enrollment with the user.
-![Restrict](./images/Restrict.jpeg) <br>
+Users have the option to block specific individuals, which prevents them
+from sending or receiving messages from the blocked user.
 
-The app also supports the landscape layout variant for the UI.
-![Search horizontal](./images/Search horizontal.jpeg) <br>
+![Peer2Peer1](./images/Peer2Peer1.jpeg){width = 20%}
+![Peer2Peer2](./images/Peer2Peer2.jpeg){width = 20%}
+
+In the user profile section, users can modify their privacy settings for direct
+messaging. By enabling private mode, users can send and receive messages
+exclusively from individuals who have at least one common enrolment with them.
+![Restrict](./images/NewImages/Restrict.jpg) <br>
 
 ## Application UML
 
@@ -192,7 +293,7 @@ In the interest of code simplification we made the red black tree object as Tree
 Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
 Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
 
-We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next() (where N is the number of nodes in the tree), leading to a total time complexity of O(N log N) for iterating over the whole tree. Instead, our successor function 'follows the edges of the tree', leading to a total complexity of O(N) (as there are N-1 edges in the tree) or O(1) amortized complexity for each call to next().
+We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next() (where N is the number of nodes in the tree), leading to a total time complexity of O(N log N) for iterating over the whole tree. Instead, our successor function 'follows the edges of the tree', leading to a total complexity of O(N) (as there are N-1 edges in the tree) or O(1) amortised complexity for each call to next().
 
 ![RBTree](./images/RBTree.png) <br>
 
@@ -234,7 +335,7 @@ The p2p messaging system is designed using the observer design pattern and model
 Whenever a user signs up in our app, their info is stored in a firebase document collection called “RegisteredUsers”, where each entry is automatically assigned a unique id that we use as the user id(senderId/receiverId). For simulating a direct messaging functionality, we maintain a document collection called “AllChats”, where a message is stored with three attributes namely senderId, receiverId, the message body and the time when it was sent. To keep things simpler, we have decided not to encrypt the stored messages. Firebase firestore facilitates real-time updates for data changes, which means that any updates to the chat between two users can be immediately propagated. Being a NoSQL document-oriented database, it is also easier to use and integrate.
 
 For the UI, we use a recycler view because it is best suited for a chat messaging use case as it provides the feature of smooth scrolling, is highly customizable and uses less memory due to the limited number of view holders present at a single time. We have designed the UI to have a different appearance for chat messages to differentiate between senders and receiver’s messages on the messaging UI.
-Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initializes this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
+Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initialises this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
 
 In the RegisteredUsers document collection stored in Firebase, a label called "restrictionEnabled" is added to each user. This label indicates whether the user has enabled the restriction feature.
 When a user navigates to the conversationActivity, asynchronous checks are performed on separate threads to verify the following three conditions:
@@ -254,7 +355,7 @@ The app's support for light and dark mode gives users the option to switch betwe
 
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
-For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilized in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
+For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilised in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
 The purpose of these unit tests is two-fold. Firstly, they aim to ensure that every method within each class functions as expected, verifying the correctness of the implementation. Secondly, they check if the states in the state design pattern integrate well with the LoginSystem class, validating the overall behavior and interaction of the components.
 We also perform Tree unit tests. As there are many possible Red Black Trees for a set of given values, we automatically test the constraints (black height is the same, no two red nodes in a row, root is black), and ensure that these constraints hold regardless of insertion/deletion order. We also print out the tree visually (shown below) to confirm everything is working, though we do not rely on this unit test as it is not automatic.
 The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
@@ -264,30 +365,30 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 ![Testing2](./images/Testing2.jpeg) <br>
 ![Espresso test](./images/Espresso test.jpg) <br>
 ## Implemented Features
-| Feature                             | Difficulty | Description                                                                                     | Main contributor(s) |
-|-------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
-| Basic feature 1 (Login)             | Easy       | Log in to the app (Sign up for new user)                                                        | Divyam, Alvin       |
-| Basic feature 2 (Data file)         | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
-| Basic feature 3 (Visualise)         | Medium     | Load and visualise data                                                                         | Everyone            |
-| Basic feature 4 (Search feature)    | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
-| General feature 1 [UI-Layout]       | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
-| General feature 2 [UI-Test]         | Hard       | Espresso integration tests for UI                                                               | Alvin               |
-| General feature 3 [Data-Deletion]   | Hard       | Deletion method of a Red-Black Tree                                                             | Cormac              |
-| General feature 4 [P2P-DM]          | Hard       | Ability to message each other directly in private                                               | Divyam              |
-| General feature 5 [P2P-Block]       | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
-| General feature 5 [P2P-Restriction] | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
-| General feature 6 [FB-Auth]         | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
-| General feature 7 [FB-Persist]      | Medium     | Data persistence with Firebase                                                                  | Frank               |
-| General feature 8 [Search-Invalid]  | Medium     | The search of the app handles partially valid and invalid search queries | Pratham
-| General feature 9 [Search-Filter]   | Easy       | The search function sorts and filters a list of items that are returned from the search| Pratham
-| General feature 10 [Interact-Follow]| Medium     | Ability to ‘follow’ a course or any specific items | Alvin
+| Feature                              | Difficulty | Description                                                                                     | Main contributor(s) |
+|--------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
+| Basic feature 1 (Login)              | Easy       | Log in to the app (Sign up for new user)                                                        | Divyam, Alvin       |
+| Basic feature 2 (Data file)          | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
+| Basic feature 3 (Visualise)          | Medium     | Load and visualise data                                                                         | Everyone            |
+| Basic feature 4 (Search feature)     | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
+| General feature 1 [UI-Layout]        | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
+| General feature 2 [UI-Test]          | Hard       | Espresso integration tests for UI                                                               | Alvin               |
+| General feature 3 [Data-Deletion]    | Hard       | Deletion method of a Red-Black Tree                                                             | Cormac              |
+| General feature 4 [P2P-DM]           | Hard       | Ability to message each other directly in private                                               | Divyam              |
+| General feature 5 [P2P-Block]        | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
+| General feature 5 [P2P-Restriction]  | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
+| General feature 6 [FB-Auth]          | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
+| General feature 7 [FB-Persist]       | Medium     | Data persistence with Firebase                                                                  | Frank               |
+| General feature 8 [Search-Invalid]   | Medium     | The search of the app handles partially valid and invalid search queries                        | Pratham             |
+| General feature 9 [Search-Filter]    | Easy       | The search function sorts and filters a list of items that are returned from the search         | Pratham             |
+| General feature 10 [Interact-Follow] | Medium     | Ability to ‘follow’ a course or any specific items                                              | Alvin               |
 
 ## Conclusion
 The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
-In the future, as more time is allocated for the development of the MyEduApp, there are several ways in which its functionalities can be enhanced and improved. One area of focus could be the refinement and expansion of the existing features. For example, the app can benefit from incorporating personalized learning experiences. By leveraging user data and preferences, the app can offer tailored recommendations for courses, resources, and study materials. Implementing machine learning algorithms and data analytics techniques can help analyze user behavior and patterns to provide personalized suggestions that cater to individual learning needs and goals.
+In the future, as more time is allocated for the development of the MyEduApp, there are several ways in which its functionalities can be enhanced and improved. One area of focus could be the refinement and expansion of the existing features. For example, the app can benefit from incorporating personalized learning experiences. By leveraging user data and preferences, the app can offer tailored recommendations for courses, resources, and study materials. Implementing machine learning algorithms and data analytics techniques can help analyze user behavior and patterns to provide personalised suggestions that cater to individual learning needs and goals.
 Another aspect that can be enhanced in the future is the user interface and user experience. Conducting user research, usability testing, and gathering feedback from users can provide valuable insights into areas that can be improved. Based on this feedback, the app's interface can be refined to be more intuitive, visually appealing, and responsive across different devices and screen sizes.
 Expanding the app's content library is also crucial for future improvements. This can involve collaborating with educational institutions, subject matter experts, and content creators to continuously add new courses, lectures, quizzes, and interactive learning materials. By diversifying the content, the app can cater to a broader range of subjects and topics, ensuring that users have access to a comprehensive educational resource.
-In summary, with more time and resources, the MyEduApp can be enhanced in several ways. By refining existing features, incorporating personalized learning experiences, improving the user interface, expanding the content library, and optimizing performance, the app can evolve into a comprehensive and indispensable tool for remote learning.
+In summary, with more time and resources, the MyEduApp can be enhanced in several ways. By refining existing features, incorporating personalised learning experiences, improving the user interface, expanding the content library, and optimizing performance, the app can evolve into a comprehensive and indispensable tool for remote learning.
 In conclusion, the My Educational App is a project that combines the realms of education and technology, aiming to redefine remote learning for students. It serves as a platform for us to showcase our understanding of software construction principles while providing a valuable tool for learners seeking a comprehensive and engaging educational experience.
 
 ## Team Meetings

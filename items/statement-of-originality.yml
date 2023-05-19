@@ -84,6 +84,9 @@ assets:
   - comment: "The discussion thread in this GitHub project is taken as reference to tackle issues with overlapping transition effects."
     url: https://github.com/zoontek/react-native-bootsplash/issues/293
     licence: N/A
+  - comment: "Roboto Slab, the embedded font, is sourced from Google Fonts."
+    url: https://fonts.google.com/specimen/Roboto+Slab
+    licence: Apache Licence, Version 2.0
 
 ### Questions (answer before final submission):
 1. You (as a group) completed this work (tick the most appropriate option):
