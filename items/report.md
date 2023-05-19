@@ -171,6 +171,11 @@ When the user launches the app, they are greeted by the splash screen and the
 welcome page. Upon clicking "Get Started" on the welcome page, the app navigates
 to the login page where the user may log in with their email address and password.
 
+As per the assignment specifications and the clarifications thereof, two accounts
+have been set up as follows.
+- Username: `comp2100@anu.edu.au`. Password: `comp2100`.
+- Username: `comp6442@anu.edu.au`. Password: `comp6442`.
+
 A user may also sign up for a new account. Note that an ANU email address or a
 Gmail address is required. The user may input their Australian mobile phone
 number in either the international format (starting with +61 4) or the national
