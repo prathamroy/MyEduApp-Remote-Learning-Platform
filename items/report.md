@@ -2,10 +2,10 @@
 
 <style>
   .vertical-img {
-      max-width: 20%;
+      max-width: 18%;
   }
   .horizontal-img {
-      max-width: 30%;
+      max-width: 64%;
   }
 </style>
 
@@ -185,23 +185,23 @@ number in either the international format (starting with +61 4) or the national
 format (beginning with 04). To ensure security, the app requires passwords to
 be at least 8 characters long. 
 
-![Splash screen](./images/NewImages/MainActivity.jpg){:class="vertical-img"}
-![Welcome](./images/NewImages/Welcome.jpg){:class="vertical-img"}
-![Login](./images/NewImages/Login.jpg){:class="vertical-img"}
-![Sign-up](./images/SignUp.jpg){:class="vertical-img"}
-![Forgot password](./images/NewImages/ForgotPassword.jpg){:class="vertical-img"}
+<img src="./images/NewImages/MainActivity.jpg" alt="Splash screen" class="vertical-img">
+<img src="./images/NewImages/Welcome.jpg" alt="Welcome" class="vertical-img">
+<img src="./images/NewImages/Login.jpg" alt="Login" class="vertical-img">
+<img src="./images/SignUp.jpg" alt="Sign-up" class="vertical-img">
+<img src="./images/NewImages/ForgotPassword.jpg" alt="Forgot password" class="vertical-img">
 
 Upon login, we have the dashboard for our application, where they can access and
 choose from various functionalities.
 
-![Dashboard](./images/NewImages/Dashboard.jpg){:class="vertical-img"}
-![Dashboard horizontal](./images/NewImages/DashboardHorizontal.jpg)
+<img src="./images/NewImages/Dashboard.jpg" alt="Dashboard" class="vertical-img">
+<img src="./images/NewImages/DashboardHorizontal.jpg" alt="Dashboard horizontal" class="horizontal-img">
 
 By clicking on the Search icon, users can access the search functionality,
 which allows them to search for other users as well as courses.
 
-![Search](./images/NewImages/Search.jpg){:class="vertical-img"}
-![Search horizontal](./images/NewImages/SearchHorizontal.jpg){:class="vertical-img"}
+<img src="./images/NewImages/Search.jpg" alt="Search" class="vertical-img">
+<img src="./images/NewImages/SearchHorizontal.jpg" alt="Search horizontal" class="vertical-img">
 
 The "Search for Courses" functionality is integrated with a vast database of
 over 3000 data instances, providing information about ANU courses.
@@ -209,8 +209,8 @@ over 3000 data instances, providing information about ANU courses.
 From the search results, users have the option to view the details of the
 courses and enrol themselves in the desired courses.
 
-![Search for Courses](./images/NewImages/SearchCourses.jpg){:class="vertical-img"}
-![Course details](./images/NewImages/CourseDetails.jpg){:class="vertical-img"}
+<img src="./images/NewImages/SearchCourses.jpg" alt="Search for Courses" class="vertical-img">
+<img src="./images/NewImages/CourseDetails.jpg" alt="Course details" class="vertical-img">
 
 Meanwhile, the "Search for Users" feature is connected to the Firebase
 `RegisteredUsers` collection and seamlessly integrated with other components
@@ -226,141 +226,319 @@ By clicking one of the search results, the user can view others' details and
 click on the messaging icon beside their name to start a direct messaging
 conversation with them.
 
-![Search for Users](./images/NewImages/SearchUsers.jpg){:class="vertical-img"}
-![User details](./images/NewImages/UserDetails.jpg){:class="vertical-img"}
+<img src="./images/NewImages/SearchUsers.jpg" alt="Search for Users" class="vertical-img">
+<img src="./images/NewImages/UserDetails.jpg" alt="User details" class="vertical-img">
 
 By clicking on the **Your Profile** icon on the dashboard, a user can view
 their own personal information with the courses in which they have enrolled.
 
-![Your Profile](./images/NewImages/YourProfile.jpg){:class="vertical-img"}
+<img src="./images/NewImages/YourProfile.jpg" alt="Your Profile" class="vertical-img">
 
 Users have the ability with the details of their enrolled courses and withdraw
 from them. To do so, they can navigate to the dashboard, select "Course Info,"
 and choose the specific entry from the list of enrolled courses.
 
-![Course info](./images/Course info.jpeg){:class="vertical-img"}
-![Course withdrawal](./images/NewImages/CourseWithdrawal.jpg){:class="vertical-img"}
+<img src="./images/Course info.jpeg" alt="Course info" class="vertical-img">
+<img src="./images/NewImages/CourseWithdrawal.jpg" alt="Course withdrawal" class="vertical-img">
 
 By clicking on the **Chat with Peers** icon, a user can access the functionality
 of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
 
-![Messaging](./images/Messaging.jpeg){:class="vertical-img"}
+<img src="./images/Messaging.jpeg" alt="Messaging" class="vertical-img">
 
 Users have the option to block specific individuals, which prevents them
 from sending or receiving messages from the blocked user.
 
-![Peer2Peer1](./images/Peer2Peer1.jpeg){:class="vertical-img"}
-![Peer2Peer2](./images/Peer2Peer2.jpeg){:class="vertical-img"}
+<img src="./images/Peer2Peer1.jpeg" alt="Peer2Peer1" class="vertical-img">
+<img src="./images/Peer2Peer2.jpeg" alt="Peer2Peer2" class="horizontal-img">
 
-In the user profile section, users can modify their privacy settings for direct
+On **Your Profile** page, users can modify their privacy settings for direct
 messaging. By enabling private mode, users can send and receive messages
 exclusively from individuals who have at least one common enrolment with them.
-![Restrict](./images/NewImages/Restrict.jpg) <br>
+
+<img src="./images/NewImages/Restrict.jpg" alt="Restrict" class="vertical-img">
 
 ## Application UML
 
-![Chat](./images/UMLDiagrams/Chat.jpeg) <br>
-![Course](./images/UMLDiagrams/Course.jpeg) <br>
-![LoginSystem](./images/UMLDiagrams/LoginSystem.jpeg) <br>
-![Sender](./images/UMLDiagrams/Sender.jpeg) <br>
-![RedBlackTree](./images/UMLDiagrams/RedBlackTree.jpeg) <br>
-![RecyclerView](./images/UMLDiagrams/RecyclerView.jpeg) <br>
+The following UML diagrams presents the structures and hierarchies amongst
+classes and methods.
+
+The `Chat` object is implemented to be `Comparable` for the purpose of ordering
+messages in the `ConversationActivity`. The comparing factor used is the
+timestamp indicating the time when the message was sent.
+
+![Chat](./images/UMLDiagrams/Chat.jpeg)
+
+The management of registered users and courses is handled by the `data` package.
+Both the `User` and `Course` classes are implemented as `Serializable`, allowing
+them to be transported through `Intent` calls.
+
+![Course](./images/UMLDiagrams/Course.jpeg)
+
+The code for the login system is organised in the `login` package. With the
+state design pattern `LoggedInState` and `LoggedOutState` implements the
+`LoginState` interface. The singleton class `LoginSystem` utilises them.
+
+![LoginSystem](./images/UMLDiagrams/LoginSystem.jpeg)
+
+As an application of the observer design pattern, the `Sender` class used for
+the peer-to-peer message feature implements the `Subject` interface.
+
+![Sender](./images/UMLDiagrams/Sender.jpeg)
+
+The classes related to the red-black tree application have a well-defined hierarchy.
+The `Tree` and `Node` interfaces are implemented by the `RedBlackTree` and `TreeNode` classes
+respectively. The `RedBlackTreeNode` class further implements the `TreeNode` interface.
+
+In the case of the search engine, the `CourseSearchEngine` singleton extends the
+`TreeSearchEngine` class, which implements the `SearchEngine` interface.
+
+Additionally, the `iterator` package contains a class that utilises the
+iterator design pattern.
+
+![RedBlackTree](./images/UMLDiagrams/RedBlackTree.jpeg)
+
+The `p2p` package contains methods for the peer-to-peer messaging system.
+This is an application of the model-view-controller design pattern.
+
+![RecyclerView](./images/UMLDiagrams/RecyclerView.jpeg)
 
 ## Application Design and Decisions
 
-**Design Patterns**
+### Design Patterns
 
-For the login system, the state design pattern is used. The benefit of using this design pattern is attributed to the fact that the behaviour of some actions is different when the user is logged in, as opposed to otherwise.
+#### Login System
 
-In the login package, LoginState is the interface implemented by two classes, LoggedInState and LoggedOutState. The main methods in this design involve the login() and logout() methods.
+In the login system, the state design pattern is utilised. The benefit of using
+this design pattern is attributed to the fact that the behaviour of some actions
+is different when the user is logged in, as opposed to otherwise.
 
-When there is no active login session, LoggedOutState is applicable. It is impossible to log out again. Therefore, logout() returns false and does not perform any further action. If the login is successful (i.e. login() is called), then login() saves the user's credentials into the SharedPreferences API, which enables the phone to remember to log in to the session. This provides convenience for users as login is not required every time when the app is launched.
+In the `login` package, `LoginState` is the interface implemented by two classes:
+`LoggedInState` and `LoggedOutState`. The main methods in this design involve the
+`login()` and `logout()` methods.
 
-When a user has logged in, LoggedInState is applicable. The method login() returns false and avoids double login. In the meantime, when logout() is invoked, the credentials saved in SharedPreferences API are cleared.
+When there is no active login session, `LoggedOutState` is applicable. It is
+impossible to log out again. Therefore, `logout()` returns `false` and does not
+perform any further action. If the login is successful (i.e. `login()` is called),
+then `login()` saves the user's credentials into the SharedPreferences API, which
+enables the phone to remember to log in to the session. This provides convenience
+for users as login is not required every time when the app is launched.
 
-The LoginSystem class utilises the above classes and methods by acting as the medium between the frontend and the backend. Using the singleton design pattern, LoginSystem manages the modifications to the states and is used across different Activity classes.
+When a user has logged in, LoggedInState is applicable. The method `login()`
+returns `false` and avoids double login. In the meantime, when `logout()` is invoked,
+the credentials saved in the SharedPreferences API are cleared.
 
-**Search**
+The `LoginSystem` class utilises the above classes and methods by acting as the
+medium between the frontend and the backend. Using the singleton design pattern,
+`LoginSystem` manages the modifications to the states and is used across different
+`Activity` classes.
 
-A linear search was implemented for the "Search for Users" functionality, whereas a Red-Black Tree data structure  is utilised for the "Search for Courses" functionality. The former is for flexibility (to choose the type of attribute as search criterion), while the latter is for efficiency to handle a large number of data entries.
+#### Search
 
-**Red-Black Tree data structure for Prefix search**
-Prefix search can be implemented efficiently if courses are sorted lexicographically. Thus we write out some needs for our backend datastructure:
+A linear search was implemented for the "Search for Users" functionality,
+allowing flexibility in choosing the search criterion. On the other hand,
+a red-black tree data structure is utilised for the "Search for Courses"
+functionality, providing efficiency in handling a large number of data entries.
 
-* It internally stores items in a order (so we can quickly traverse in order)
-* We can quickly find items 
-* We can add/remove items
+Efficient prefix search can be achieved by sorting courses lexicographically.
+Thus, we identified the following needs for our backend data structure:
+- It should internally store items in order to facilitate quick traversal.
+- Items should be quickly searchable.
+- Items should be easily added or removed.
 
-The most common datatypes for storing a collection of items rarely satisfy all three requirements. E.g. a hash table cannot store items in order, a sorted list is slow to add/remove items, a linked list is slow to find items, etc. 
+Most common data types for storing collections of items do not satisfy all
+three requirements. For example, a hash table cannot store items in order, a
+sorted list is slow when it comes to adding or removing items, and a linked list
+is slow when searching for items.
 
-A tree fits perfectly here, as it satisfies all three properties. Specifically, we chose a Red-Black Tree, as it is self balancing giving us performance guarantees and it satisfies all the requirements for implementing a prefix search. While Red-Black Trees have looser balancing requirements (leading to a slightly slower searching performance), they require fewer rotations on insertion / deletion, and thus are faster on insertions/deletions. For the sake of comparison suppose we have 1000 courses, a Red-Black Tree takes 1ms slower to search, while AVL trees are 1ms slower in insertion. We argue the user will notice a 1000*1ms longer startup time over a 1ms slower search time (over 1000 searches), which motivates the use of a Red Black Tree.  
+A tree is the perfect fit in this scenario as it satisfies all three properties.
+Specifically, we chose a red-black tree as it is self-balancing, providing
+performance guarantees, and meeting the requirements for implementing a prefix
+search. Although red-black trees have looser balancing requirements, resulting
+in slightly slower search performance, they require fewer rotations during
+insertion and deletion, making them faster in those operations. To put it into
+perspective, if we have 1000 courses, a red-black tree might take 1ms longer to
+search, while AVL trees might be 1ms slower in insertion. Considering the
+startup time for a user, the impact of a 1000*1ms longer startup time outweighs
+a 1ms slower search time (over 1000 searches), which justifies the use of a
+red-black tree.
 
-Despite this, initialization time was still quite long (the tree is populated with over 3000 entries), which hindered the UI responsivenes. Thus we decide to load courses into the tree in batches, every few hundred milliseconds, on a background thread, ensuring the main thread, that is used for UI is always responsive. 
+However, the initialisation time was still quite long, considering the tree is
+populated with over 3000 entries, which affected the UI responsiveness. To
+address this, we decided to load courses into the tree in batches, with a delay
+of a few hundred milliseconds, on a background thread. This ensures that the
+main thread, responsible for the UI, remains responsive.
 
-In the interest of code simplification we made the red black tree object as Tree-like as possible, and created a separate RedBlackTreeIterator class that implements an Iterator design pattern, allowing us to create a simple interface for the more complex tree traversal algorithm, while also giving us the flexibility to use different backend data structures / traversal algorithms in the future.
-Finally we create another class TreeSearchEngine (which can work on any sorted tree), which takes a query string and searches for all strings starting with the query as its prefix. It does this by using the findLowerBound method of a tree, which returns the lowest element in the tree greater than or equal to the query.
-Thus TreeSearchEngine uses these function calls to get an start object and an end object, and simply creates an iterator that keeps updating the start object to be its successor, until the start object is the end object, in which case it returns. 
+In the interest of code simplification, we designed the red-black tree object
+to resemble a tree-like structure as much as possible. We also created a
+separate class, `RedBlackTreeIterator`, that implements the iterator design pattern.
+This approach allows us to create a simple interface for the complex tree traversal
+algorithm and provides flexibility to use different backend data structures or
+traversal algorithms in the future.
 
-We then wanted the red black tree iterator to be implemented as efficiently as possible. Naively getting the successor of each node would lead to log(N) complexity for each call to next() (where N is the number of nodes in the tree), leading to a total time complexity of O(N log N) for iterating over the whole tree. Instead, our successor function 'follows the edges of the tree', leading to a total complexity of O(N) (as there are N-1 edges in the tree) or O(1) amortised complexity for each call to next().
+Additionally, we developed another class called `TreeSearchEngine`, which can work
+with any sorted tree. It takes a query string and searches for all strings starting
+with the query as a prefix. It achieves this by utilising the `findLowerBound` method
+of the tree, which returns the lowest element in the tree that is greater than or
+equal to the query. The `TreeSearchEngine` uses these function calls to obtain a start
+object and an end object, and then creates an iterator that continuously updates
+the start object to its successor until the start object becomes the end object,
+at which point it returns.
 
-![RBTree](./images/RBTree.png) <br>
+To ensure efficiency, we aimed to implement the red-black tree iterator as
+optimally as possible. Naively obtaining the successor of each node would result
+in a logarithmic complexity of O(log N) for each call to `next()` (where N is the
+number of nodes in the tree), leading to a total time complexity of O(N log N)
+for iterating over the entire tree. Instead, our successor function "follows
+the edges of the tree," resulting in a total complexity of O(N) (as there are
+N-1 edges in the tree) or amortised O(1) complexity for each call to `next()`.
 
-We also implement red black tree deletion, also in O(log n). This is utilised by the Admin who can remove courses for all students. The admin user has the credentials : Username - admin@gmail.com, Password - adminadmin 
+![RBTree](./images/RBTree.png)
 
-![Deletion](./images/Deletion.jpeg) <br>
+We also implement red black tree deletion, also in O(log n). This is feature i
+utilised by the system administrator who can remove courses from the database.
 
-**Grammar(s)/Tokenizer and Parsers for Constrained search**
+The admin user has the credentials:
+- Username - `admin@gmail.com`
+- Password - `adminadmin`
 
-Production Rules:
+Logging in with this account, delete buttons are displayed in the "Search for
+Courses" page.
 
-    <search_term> ::= "first_name" | "last_name" | "course_enrolled"
+<img src="./images/NewImages/TreeDeletion.jpg" alt="Red-black tree deletion" class="vertical-img">
+
+#### Grammar(s)/Tokeniser and Parsers for Constrained Search
+
+A formal grammar is designed for searching functionality to ensure that the
+search queries are in the valid format with the use of a tokeniser and a parser.
+
+The production rules are as follows.
+
+    <search_term> ::= "first_name" | "last_name" | "phone_number" | "email_address"
     <search_value> ::= <string_literal>
     <string_literal> ::= "'" <alphanumeric_string> "'"
     <alphanumeric_string> ::= <letter> | <digit> | <alphanumeric_string> <letter> | <alphanumeric_string> <digit>
-    <letter> ::= "a" | "b" | ... | "z" | "A" | "B" | ... | "Z"
+    <letter> ::= "a" | "b" | ... | "z" | "A" | "B" | ... | "Z" | "@" | "."
     <digit> ::= "0" | "1" | ... | "9"
 
-In this grammar, <search_query> is the main rule, which is composed of a <search_term> followed by a <search_value>. The <search_term> specifies the search criterion, which can be "first_name", "last_name", or "course_enrolled". The <search_value> is a string literal enclosed in single quotes, which can be any alphanumeric string.
+In this grammar, `<search_query>` is the main rule, which is composed of a
+`<search_term>` followed by a `<search_value>`. The `<search_term>` specifies
+the search criterion, which can be "`first_name`", "`last_name`", "`phone_number`"
+or "`email_address`". The `<search_value>` is a string literal enclosed in
+single quotes, which can be any alphanumeric string or special characters for
+email addresses.
 
-To parse the user input using this grammar, a tokenizer is used to break up the input into tokens and a parser is then used to analyze the tokens' structure according to the grammar rules. 
+To parse user input using this grammar, a tokeniser is employed to break the
+input into tokens, and then a parser is used to analyse the structure of these
+tokens based on the grammar rules.
 
-This design for search brings several benefits to the application such as:
+This design for search brings several benefits to the application:
+- **Flexibility**: By utilising a formal grammar, a wide range of search queries and
+  criteria can be defined, offering flexibility to accommodate various user needs.
+- **Input Validation**: The tokeniser and parser ensure that user input adheres to 
+  the specific structure defined by the grammar. This helps validate the input and
+  prevents the execution of invalid queries.
+- **Consistent Syntax**: The formal grammar provides a clear and consistent syntax
+  for constructing search queries. Users can follow a predefined pattern to input
+  their search criteria, enhancing usability and reducing ambiguity.
+- **Separation of Concerns**: The use of a tokeniser and parser allows for a clear
+  separation of responsibilities between input parsing and actual query execution. 
+  This promotes code clarity and modularity, making it easier to maintain and
+  enhance the codebase.
+- **Sorting and Filtering**: By combining sorting and filtering, the search
+  function empowers users to efficiently navigate and explore large datasets. 
+  It enables them to organise the results according to their preferences and
+  quickly identify the most relevant or desired items. This sorting and filtering
+  capability significantly enhances the usability and effectiveness of the search function.
 
-- By using a formal grammar, there is the flexibility to define a wide range of search queries and criteria. 
-- The tokenizer and parser ensure that the user input follows a specific structure defined by the grammar. This helps to validate the input and prevent invalid queries from being executed. 
-- The formal grammar provides a clear and consistent syntax for constructing search queries. Users can follow a predefined pattern to input their search criteria, enhancing usability and reducing ambiguity.
-- The use of a tokenizer and parser allows for a clear separation of concerns between input parsing and actual query execution, which helps in maintaining code clarity and modularity.
+Additionally, as an additional feature to maximise app usability, the keyboard layout automatically adjusts when the search factor changes. This ensures that the keyboard layout aligns with the type of attribute being searched, further improving the user experience
 
-By combining sorting and filtering, the search function enhances the user's ability to find and navigate through large sets of data efficiently. It enables them to organize the results according to their preferences and quickly identify the most relevant or desired items. This sorting and filtering capability greatly enhances the usability and effectiveness of the search function.
+<img src="./images/NewImages/SearchFilter1.jpg" alt="Search for users by first name" class="vertical-img">
+<img src="./images/NewImages/SearchFilter2.jpg" alt="Search for users by last name" class="vertical-img">
 
-![SearchFilter1](./images/SearchFilter1.jpeg) <br>
-![SearchFilter2](./images/SearchFilter2.jpeg) <br>
+#### Peer to Peer Messaging
 
-**Peer to Peer Messaging**
+The peer-to-peer messaging system in our application is designed using the
+observer design pattern and follows the model-view-controller (MVC) architecture.
+Here's how each component fits into the design:
 
-The p2p messaging system is designed using the observer design pattern and model-view-controller(MVC) architecture. Here “Sender” acts as the “model” since it contains all the logic for our p2p functionality such as sending messages, blocking and unblocking users. The “ConversationActivity.java” acts as the view as it contains the UI that the user interacts with and “FirebaseController” as the controller since it implements the firebase listeners that update the UI with the latest changes such as receiving a new message.
+1. `Sender` (Model): Contains the logic for sending messages, blocking/unblocking
+   users, and other functionality related to peer-to-peer communication.
+2. `ConversationActivity` (View): Represents the frontend that the user interacts
+   with when engaging in a conversation. It displays the chat messages and
+   provides the necessary controls for sending messages and managing conversations.
+3. `FirebaseController` (Controller): Implements Firebase listeners that update
+   the UI with the latest changes, such as receiving new messages. It connects
+   the view component (ConversationActivity) with the model class (Sender) by
+   handling the communication between them.
 
-Whenever a user signs up in our app, their info is stored in a firebase document collection called “RegisteredUsers”, where each entry is automatically assigned a unique id that we use as the user id(senderId/receiverId). For simulating a direct messaging functionality, we maintain a document collection called “AllChats”, where a message is stored with three attributes namely senderId, receiverId, the message body and the time when it was sent. To keep things simpler, we have decided not to encrypt the stored messages. Firebase firestore facilitates real-time updates for data changes, which means that any updates to the chat between two users can be immediately propagated. Being a NoSQL document-oriented database, it is also easier to use and integrate.
+When a user signs up in our app, their information is stored in a Firebase
+document collection called `RegisteredUsers`. Each entry in this collection is
+assigned a unique ID, which we use as the `senderId` and `receiverId` for
+identifying users in our messaging system. For simulating direct messaging,
+we maintain a document collection called `AllChats` where each message is stored
+with attributes like `senderId`, `receiverId`, message content, and the time
+it was sent.
 
-For the UI, we use a recycler view because it is best suited for a chat messaging use case as it provides the feature of smooth scrolling, is highly customizable and uses less memory due to the limited number of view holders present at a single time. We have designed the UI to have a different appearance for chat messages to differentiate between senders and receiver’s messages on the messaging UI.
-Our custom chat adapter takes in a list of “chat”, our custom class, which contains attributes like senderId, receiverId, message content and the time it was sent. These attributes help us to assign different view holders to the chat in the CustomChatAdapter depending on whether the current user has sent that message or has received it instead. The firebase controller class initialises this chat adapter on creation and is responsible for updating it whenever a message is sent or received, thereby acting as the controller in MVC design.
+Firebase Firestore is used as our database solution, offering real-time updates
+for data changes. This allows for immediate propagation of chat updates between
+users. We chose Firestore because it is a NoSQL document-oriented database,
+providing ease of use and integration with our application.
 
-In the RegisteredUsers document collection stored in Firebase, a label called "restrictionEnabled" is added to each user. This label indicates whether the user has enabled the restriction feature.
-When a user navigates to the conversationActivity, asynchronous checks are performed on separate threads to verify the following three conditions:
-- Whether the sender has enabled the restriction feature.
-- Whether the receiver has enabled the restriction feature.
-- Whether the sender and receiver have any common enrollments. <br>
+For the user interface, we utilise a `RecyclerView` component. It is well-suited
+for a chat messaging use case, offering smooth scrolling, customisation options,
+and efficient memory management. We designed the UI to visually distinguish
+between sender and receiver messages by applying different styles to them.
 
-Based on the results of these checks, the sender will be either able or unable to send the message to the receiver.
+Our custom chat adapter takes a list of "chat" objects as input. These chat
+objects contain attributes such as senderId, receiverId, message content, and
+timestamp. The adapter assigns different view holders based on whether the current
+user sent or received the message. The FirebaseController initialises this chat
+adapter upon creation and updates it whenever a message is sent or received,
+acting as the controller in the MVC design pattern.
 
-Even though our current implementation only allows for one-to-one direct messaging between users, we have decided to use the observer design to keep our app flexible and easily extensible for further features such as group chats or a scenario in which a user might want to send the same message to multiple people at once.
+To facilitate the P2P-Restrict feature, a `restrictionEnabled` label is added to
+each user's document in the RegisteredUsers collection. This label indicates
+whether the user has enabled the restriction feature. When a user navigates to
+`ConversationActivity`, asynchronous checks are performed on separate threads
+to verify three conditions:
+1. Whether the sender has enabled the restriction feature.
+2. Whether the receiver has enabled the restriction feature.
+3. Whether the sender and receiver have any common enrolments.
 
-**Others**
+Based on the results of these checks, the sender will either be able or unable
+to send a message to the receiver.
 
-The app caters to different regional variations of English, namely Australian English, British English, and American English. This ensures that users can select the language style that they are most comfortable with or that aligns with their preferences.
+Although our current implementation supports only one-to-one direct messaging,
+we chose to use the observer design pattern to ensure flexibility and easy
+extensibility for potential future features like group chats or sending the
+same message to multiple recipients at once.
 
-The app's support for light and dark mode gives users the option to switch between two different visual themes.
+#### Other Features
+
+The app caters to different regional variations of English, namely Australian
+English, British English, and American English. This ensures that users can
+select the language style that they are most comfortable with or that aligns
+with their preferences.
+
+<img src="./images/NewImages/YourProfile-AU.jpg" alt="Your Profile in Australian English" class="vertical-img">
+<img src="./images/NewImages/YourProfile-GB.jpg" alt="Your Profile in British English" class="vertical-img">
+<img src="./images/NewImages/YourProfile-US.jpg" alt="Your Profile in American English" class="vertical-img">
+
+This demonstrates the benefits of using `strings.xml` as the avoidance of
+hardcoding strings directly in Activity classes or layout XML files significantly
+increase the convenience to extend the project, such as adding translations to
+text displayed on the frontend.
+
+The app's support for light and dark mode gives users the option to switch
+between two different visual themes. The use of `colors.xml` and `themes.xml`
+makes it a lot easier to unify the colour schemes across the entire app.
+
+<img src="./images/NewImages/MainActivity.jpg" alt="MainActivity in light mode" class="vertical-img">
+<img src="./images/NewImages/Login.jpg" alt="LoginActivity in dark mode" class="vertical-img">
+<img src="./images/NewImages/MainActivityDark.jpg" alt="MainActivity in light mode" class="vertical-img">
+<img src="./images/NewImages/LoginDark.jpg" alt="LoginActivity in dark mode" class="vertical-img">
 
 ## Testing Summary
 The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
@@ -393,7 +571,7 @@ In addition to unit tests, integration tests are conducted using Espresso to val
 | General feature 10 [Interact-Follow] | Medium     | Ability to ‘follow’ a course or any specific items                                              | Alvin               |
 
 ## Conclusion
-The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokenizer/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
+The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokeniser/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
 In the future, as more time is allocated for the development of the MyEduApp, there are several ways in which its functionalities can be enhanced and improved. One area of focus could be the refinement and expansion of the existing features. For example, the app can benefit from incorporating personalized learning experiences. By leveraging user data and preferences, the app can offer tailored recommendations for courses, resources, and study materials. Implementing machine learning algorithms and data analytics techniques can help analyze user behavior and patterns to provide personalised suggestions that cater to individual learning needs and goals.
 Another aspect that can be enhanced in the future is the user interface and user experience. Conducting user research, usability testing, and gathering feedback from users can provide valuable insights into areas that can be improved. Based on this feedback, the app's interface can be refined to be more intuitive, visually appealing, and responsive across different devices and screen sizes.
 Expanding the app's content library is also crucial for future improvements. This can involve collaborating with educational institutions, subject matter experts, and content creators to continuously add new courses, lectures, quizzes, and interactive learning materials. By diversifying the content, the app can cater to a broader range of subjects and topics, ensuring that users have access to a comprehensive educational resource.
