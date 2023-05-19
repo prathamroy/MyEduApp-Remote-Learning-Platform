@@ -177,23 +177,34 @@ number in either the international format (starting with +61 4) or the national
 format (beginning with 04). To ensure security, the app requires passwords to
 be at least 8 characters long. 
 
-<img src="./images/App/MainActivity.jpg" alt="Splash screen" width=18%>
-<img src="./images/App/Welcome.jpg" alt="Welcome" width=18%>
-<img src="./images/App/Login.jpg" alt="Login" width=18%>
-<img src="./images/App/SignUp.jpg" alt="Sign-up" width=18%>
-<img src="./images/App/ForgotPassword.jpg" alt="Forgot password" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/MainActivity.jpg" alt="Splash screen" width="18%">
+  <img src="./images/App/Welcome.jpg" alt="Welcome" width="18%">
+  <img src="./images/App/Login.jpg" alt="Login" width="18%">
+  <img src="./images/App/SignUp.jpg" alt="Sign-up" width="18%">
+  <img src="./images/App/ForgotPassword.jpg" alt="Forgot password" width="18%">
+</p>
+
+<p style="text-align: center;">
+  <img src="./images/App/LoginHorizontal.jpg" alt="Login in horizontal view" width="45%">
+  <img src="./images/App/SignUpHorizontal.jpg" alt="Sign-up in horizontal view" width="45%">
+</p>
 
 Upon login, we have the dashboard for our application, where they can access and
 choose from various functionalities.
 
-<img src="./images/App/Dashboard.jpg" alt="Dashboard" width=18%>
-<img src="./images/App/DashboardHorizontal.jpg" alt="Dashboard horizontal" width=64%>
+<p style="text-align: center;">
+  <img src="./images/App/Dashboard.jpg" alt="Dashboard" width="18%">
+  <img src="./images/App/DashboardHorizontal.jpg" alt="Dashboard horizontal" width="64%">
+</p>
 
 By clicking on the Search icon, users can access the search functionality,
 which allows them to search for other users as well as courses.
 
-<img src="./images/App/Search.jpg" alt="Search" width=18%>
-<img src="./images/App/SearchHorizontal.jpg" alt="Search horizontal" width=64%>
+<p style="text-align: center;">
+  <img src="./images/App/Search.jpg" alt="Search" width="18%">
+  <img src="./images/App/SearchHorizontal.jpg" alt="Search horizontal" width="64%">
+</p>
 
 The "Search for Courses" functionality is integrated with a vast database of
 over 3000 data instances, providing information about ANU courses.
@@ -201,8 +212,10 @@ over 3000 data instances, providing information about ANU courses.
 From the search results, users have the option to view the details of the
 courses and enrol themselves in the desired courses.
 
-<img src="./images/App/SearchCourses.jpg" alt="Search for Courses" width=18%>
-<img src="./images/App/CourseDetails.jpg" alt="Course details" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/SearchCourses.jpg" alt="Search for Courses" width="18%">
+  <img src="./images/App/CourseDetails.jpg" alt="Course details" width="18%">
+</p>
 
 Meanwhile, the "Search for Users" feature is connected to the Firebase
 `RegisteredUsers` collection and seamlessly integrated with other components
@@ -218,38 +231,50 @@ By clicking one of the search results, the user can view others' details and
 click on the messaging icon beside their name to start a direct messaging
 conversation with them.
 
-<img src="./images/App/SearchUsers.jpg" alt="Search for Users" width=18%>
-<img src="./images/App/UserDetails.jpg" alt="User details" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/SearchUsers.jpg" alt="Search for Users" width="18%">
+  <img src="./images/App/UserDetails.jpg" alt="User details" width="18%">
+</p>
 
 By clicking on the **Your Profile** icon on the dashboard, a user can view
 their own personal information with the courses in which they have enrolled.
 
-<img src="./images/App/YourProfile.jpg" alt="Your Profile" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/YourProfile.jpg" alt="Your Profile" width="18%">
+</p>
 
 Users have the ability with the details of their enrolled courses and withdraw
 from them. To do so, they can navigate to the dashboard, select "Course Info,"
 and choose the specific entry from the list of enrolled courses.
 
-<img src="./images/App/CourseInfo.jpg" alt="Course info" width=18%>
-<img src="./images/App/CourseWithdrawal.jpg" alt="Course withdrawal" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/CourseInfo.jpg" alt="Course info" width="18%">
+  <img src="./images/App/CourseWithdrawal.jpg" alt="Course withdrawal" width="18%">
+</p>
 
 By clicking on the **Chat with Peers** icon, a user can access the functionality
 of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
 
-<img src="./images/App/Messaging.jpg" alt="Messaging" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/Messaging.jpg" alt="Messaging" width="18%">
+</p>
 
 Users have the option to block specific individuals, which prevents them
 from sending or receiving messages from the blocked user.
 
-<img src="./images/App/Peer2Peer1.jpg" alt="Peer2Peer1" width=18%>
-<img src="./images/App/Peer2Peer2.jpg" alt="Peer2Peer2" width=64%>
+<p style="text-align: center;">
+  <img src="./images/App/Peer2Peer1.jpg" alt="Peer2Peer1" width="18%">
+  <img src="./images/App/Peer2Peer2.jpg" alt="Peer2Peer2" width="64%">
+</p>
 
 On **Your Profile** page, users can modify their privacy settings for direct
 messaging. By enabling private mode, users can send and receive messages
 exclusively from individuals who have at least one common enrolment with them.
 
-<img src="./images/App/Restrict.jpg" alt="Restrict" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/Restrict.jpg" alt="Restrict" width="18%">
+</p>
 
 ## Application UML
 
@@ -398,7 +423,9 @@ The admin user has the credentials:
 Logging in with this account, delete buttons are displayed in the "Search for
 Courses" page.
 
-<img src="./images/App/TreeDeletion.jpg" alt="Red-black tree deletion" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/TreeDeletion.jpg" alt="Red-black tree deletion" width="18%">
+</p>
 
 #### Grammar(s)/Tokeniser and Parsers for Constrained Search
 
@@ -448,8 +475,10 @@ Additionally, as an additional feature to maximise app usability, the keyboard l
 automatically adjusts when the search factor changes. This ensures that the keyboard layout
 aligns with the type of attribute being searched, further improving the user experience
 
-<img src="./images/App/SearchFilter1.jpg" alt="Search for users by first name" width=18%>
-<img src="./images/App/SearchFilter2.jpg" alt="Search for users by last name" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/SearchFilter1.jpg" alt="Search for users by first name" width="18%">
+  <img src="./images/App/SearchFilter2.jpg" alt="Search for users by last name" width="18%">
+</p>
 
 #### Peer to Peer Messaging
 
@@ -516,9 +545,11 @@ English, British English, and American English. This ensures that users can
 select the language style that they are most comfortable with or that aligns
 with their preferences.
 
-<img src="./images/App/YourProfile-AU.jpg" alt="Your Profile in Australian English" width=18%>
-<img src="./images/App/YourProfile-GB.jpg" alt="Your Profile in British English" width=18%>
-<img src="./images/App/YourProfile-US.jpg" alt="Your Profile in American English" width=18%>
+<p style="text-align: center;">
+  <img src="./images/App/YourProfile-AU.jpg" alt="Your Profile in Australian English" width="18%">
+  <img src="./images/App/YourProfile-GB.jpg" alt="Your Profile in British English" width="18%">
+  <img src="./images/App/YourProfile-US.jpg" alt="Your Profile in American English" width="18%">
+</p>
 
 This demonstrates the benefits of using `strings.xml` as the avoidance of
 hardcoding strings directly in Activity classes or layout XML files significantly
@@ -529,10 +560,12 @@ The app's support for light and dark mode gives users the option to switch
 between two different visual themes. The use of `colors.xml` and `themes.xml`
 makes it a lot easier to unify the colour schemes across the entire app.
 
-<img src="./images/App/MainActivity.jpg" alt="MainActivity in light mode" width=18%>
-<img src="./images/App/Login.jpg" alt="LoginActivity in dark mode" width=18%>
-<img src="./images/App/MainActivityDark.jpg" alt="MainActivity in light mode" width=18%>
-<img src="./images/App/LoginDark.jpg" alt="LoginActivity in dark mode" width=18%>
+<p style="text-align: center;">
+<img src="./images/App/MainActivity.jpg" alt="MainActivity in light mode" width="18%">
+<img src="./images/App/Login.jpg" alt="LoginActivity in dark mode" width="18%">
+<img src="./images/App/MainActivityDark.jpg" alt="MainActivity in light mode" width="18%">
+<img src="./images/App/LoginDark.jpg" alt="LoginActivity in dark mode" width="18%">
+</p>
 
 ## Testing Summary
 
@@ -585,18 +618,24 @@ This helps ensure the proper functioning of each component and the app as a
 whole, identifying and addressing any issues or bugs early in the development process.
 
 The following is an overview of the unit tests created for the project,
-showcasing the testing process in Android Studio. Although the majority of tests
-passed in the following examples, we did encounter some challenges during the
-testing phase.
+showcasing the testing process in Android Studio.
+
+<p style="text-align: center;">
+  <img src="./images/AndroidStudio/UnitTests.jpg" alt="Unit tests in the project" width="40%">
+  <img src="./images/AndroidStudio/UnitTests2.jpg" alt="Demonstration of test methods execution" width="50%">
+</p>
+
+Although the majority of tests passed in the following examples, we did
+encounter some challenges during the testing phase.
 
 For instance, while certain Espresso tests passed on some occasions, they failed
 at other times. These issues arose due to variations in the credentials stored
 on the phone. To address these inconsistencies, we implemented the `@Before`
 setup method to ensure consistent phone settings at the start of each test.
 
-![Unit tests in the project](./images/AndroidStudio/UnitTests.jpg)
-![Demonstration of test methods execution](./images/AndroidStudio/UnitTests2.jpg)
-![Espresso test](./images/AndroidStudio/EspressoTests.jpg)
+<p style="text-align: center;">
+  <img src="./images/AndroidStudio/EspressoTests.jpg" alt="Espresso tests">
+</p>
 
 ## Implemented Features
 | Feature                                  | Difficulty | Description                                                                                     | Main contributor(s) |
