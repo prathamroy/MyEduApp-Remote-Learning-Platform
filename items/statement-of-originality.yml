@@ -54,8 +54,8 @@ assets:
   - comment: "The article was taken for reference to create the splash screen in MainActivity for better user interface design."
     url: https://medium.com/codex/implementing-a-splash-animation-with-the-core-splashscreen-api-on-android-ec3fe00d105a
     licence: N/A
-  - comment: "The loading screen animation for MainActivity uses the resources from LottieFiles."
-    url: https://lottiefiles.com/28893-book-loading
+  - comment: "All animations were borrowed from Lottie files"
+    url: https://lottiefiles.com/
     licence: Fair use
   - comment: "Tha app logo is sourced from the Freepik website."
     url: https://www.freepik.com/free-vector/focused-tiny-people-reading-books_8609147.htm#query=education&position=0&from_view=keyword&track=robertav1_2_sidr 
