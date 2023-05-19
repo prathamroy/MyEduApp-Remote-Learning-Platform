@@ -71,7 +71,7 @@
       - To demonstrate benefits of using strings.xml, translations for
         [AU](app/src/main/res/values-en-rAU/strings.xml), [GB](app/src/main/res/values-en-rGB/strings.xml) and [US](app/src/main/res/values-en-rUS/strings.xml) variants are also included
 
-- u7416833 Yiran Mao
+- u7416833 Yiran Mao (Frank)
   
   I mainly contributed to the following tasks:
   - Local java class *[Course](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/Course.java) to instantiate each course data
@@ -80,6 +80,7 @@
   - Keep the local database (i.e. the json file) be synced with the remote database(We use *[Firestore](https://console.firebase.google.com/u/0/project/comp2100-myeduapp/firestore/data/) in Google Firebase for storing the data)
     - *[DataManager](../app/src/main/java/au/edu/anu/g2/myeducationalapp/data/DataManager.java) to keep the data synced.
   - The UML graph
+  - The introduction video to our app features. *[features.mp4](../items/features.mp4)
 
 - u7442650 Pratham Roy
   
