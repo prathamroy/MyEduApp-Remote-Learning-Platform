@@ -15,7 +15,7 @@ a few aspects of our work didn't seem to integrate well with these issues:
 - The two parts of the search functionality are separated. Tokeniser and
   parser are used for managing the inputs into the query input yet they were
   not involved in the search engine.
-- Meanwhile the `MyDataModel` class in the parser package duplicates with the
+- Meanwhile, the `MyDataModel` class in the parser package duplicates with the
   `User` class in the `data` package. The two classes seems to serve the same
   purpose.
 - The top priority prior to this meeting is to get Firebase working well with
