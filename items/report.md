@@ -109,7 +109,8 @@
 - **u7442650 Pratham Roy**
   
   I worked on the following parts of the project:-
-  - Basic feature 4 (The search functionality for information on our app), [Search-Invalid], [Search-Filter] - The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
+  - Basic feature 4 (The search functionality for information on our app), [Search-Invalid], [Search-Filter] -
+    The search functionality makes use of a tokenizer and parser with a formal grammar of our own creation.
       - [Parser](app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/Parser.java)
       - [SearchUser](app/src/main/java/au/edu/anu/g2/myeducationalapp/parser/SearchUser.java)
   - Worked on compiling and writing the majority of the report (Team Members and Roles, Conflict Resolution Protocol,
@@ -396,7 +397,7 @@ N-1 edges in the tree) or amortised O(1) complexity for each call to `next()`.
 
 ![RBTree](./images/RBTree.png)
 
-We also implement red black tree deletion, also in O(log n). This is feature i
+We also implemented red black tree deletion, also in O(log n). This is a feature
 utilised by the system administrator who can remove courses from the database.
 
 The admin user has the credentials:
@@ -452,7 +453,9 @@ This design for search brings several benefits to the application:
   quickly identify the most relevant or desired items. This sorting and filtering
   capability significantly enhances the usability and effectiveness of the search function.
 
-Additionally, as an additional feature to maximise app usability, the keyboard layout automatically adjusts when the search factor changes. This ensures that the keyboard layout aligns with the type of attribute being searched, further improving the user experience
+Additionally, as an additional feature to maximise app usability, the keyboard layout
+automatically adjusts when the search factor changes. This ensures that the keyboard layout
+aligns with the type of attribute being searched, further improving the user experience
 
 <img src="./images/NewImages/SearchFilter1.jpg" alt="Search for users by first name" class="vertical-img">
 <img src="./images/NewImages/SearchFilter2.jpg" alt="Search for users by last name" class="vertical-img">
@@ -541,44 +544,139 @@ makes it a lot easier to unify the colour schemes across the entire app.
 <img src="./images/NewImages/LoginDark.jpg" alt="LoginActivity in dark mode" class="vertical-img">
 
 ## Testing Summary
-The testing approach for the MyEduApp includes both unit tests and integration tests to ensure the proper functioning of individual packages and the app as a whole.
-For instance in case of the login system package, the unit tests focus on each individual class within the package. Four test classes are created, corresponding to the four classes in the login package. Mockito is utilised in the JUnit4 tests to simulate the use of the Firebase connection and the Android app context, eliminating the need to interact with actual external components like a Firebase project. For example, a HashMap is created to mimic the behavior of the SharedPreferences API in Android, which is used to save users' credentials in the LoggedInStateTest class.
-The purpose of these unit tests is two-fold. Firstly, they aim to ensure that every method within each class functions as expected, verifying the correctness of the implementation. Secondly, they check if the states in the state design pattern integrate well with the LoginSystem class, validating the overall behavior and interaction of the components.
-We also perform Tree unit tests. As there are many possible Red Black Trees for a set of given values, we automatically test the constraints (black height is the same, no two red nodes in a row, root is black), and ensure that these constraints hold regardless of insertion/deletion order. We also print out the tree visually (shown below) to confirm everything is working, though we do not rely on this unit test as it is not automatic.
-The LoginSystemTest class specifically includes both valid and invalid cases for the login() and logout() methods to achieve statement completeness. This means that different scenarios are tested, covering successful logins with correct credentials and unsuccessful logins with various types of invalid credentials (e.g., empty email address, empty password, valid email address with an incorrect password). By including these cases, the test coverage is comprehensive, ensuring that the login system is thoroughly tested.
-In addition to unit tests, integration tests are conducted using Espresso to validate the functioning of the entire app. For the login system, these tests focus on verifying that logins are successful with correct credentials and unsuccessful with incorrect ones. Moreover, the integration tests also ensure that all elements that display in portrait view are also properly shown in horizontal view. This helps identify and prevent any mistakes or missing elements in the res/layout-land configuration files that could result in certain text or buttons being absent in the horizontal view.
 
-![Testing1](./images/Testing1.jpeg) <br>
-![Testing2](./images/Testing2.jpeg) <br>
-![Espresso test](./images/Espresso test.jpg) <br>
+The testing approach for the MyEduApp includes both unit tests and integration
+tests to ensure the proper functioning of individual packages and the app as a
+whole. Here's how the testing is performed for the login system package and
+overall app functionality:
+
+- Login system unit tests:
+  - The unit tests focus on testing each individual class within the `login` package.
+  - Four test classes are created, corresponding to the four classes in the `login` package.
+  - Mockito framework is utilized in the JUnit4 tests to simulate the use of
+       the Firebase connection and the Android app context. This eliminates the
+       need to interact with actual external components like the Firebase project.
+  - For example, a `HashMap` is created to mimic the behaviour of the
+       SharedPreferences API in Android, which is used to save users' credentials
+       in the `LoggedInStateTest` class.
+  - The purpose of these unit tests is twofold:
+      - To ensure that every method within each class functions as expected,
+        verifying the correctness of the implementation.
+      - To check if the states in the state design pattern integrate well with
+        the `LoginSystem` class, validating the overall behaviour and interaction
+        of the components.
+
+- Red-black tree unit tests:
+  - Unit tests are also performed for the tree data structure (red-black tree).
+  - Automatic tests are conducted to ensure that the constraints of a red-black
+    tree are satisfied, such as the black height being the same, no two red
+    nodes in a row, and the root being black.
+  - Visual representation of the tree is printed out to visually confirm the
+    correctness of the tree structure, although this is not relied upon as an
+    automatic unit test.
+
+- Espresso integration tests:
+  - Integration tests are conducted using Espresso, a testing framework for
+    Android, to validate the functioning of the entire app, including the
+    login system.
+  - These tests focus on verifying that logins are successful with correct
+    credentials and unsuccessful with incorrect ones.
+  - The integration tests also ensure that all elements that display in
+    portrait view are also properly shown in horizontal view.
+  - This helps identify and prevent any mistakes or missing elements in the
+    `res/layout-land` configuration files that could result in certain text or
+    buttons being absent in the horizontal view.
+
+By combining unit tests for individual classes, tree tests for the red-black
+tree data structure, and integration tests using Espresso for overall app
+functionality, the MyEduApp aims to achieve comprehensive test coverage.
+This helps ensure the proper functioning of each component and the app as a
+whole, identifying and addressing any issues or bugs early in the development process.
+
+The following is an overview of the unit tests created for the project,
+showcasing the testing process in Android Studio. Although the majority of tests
+passed in the following examples, we did encounter some challenges during the
+testing phase.
+
+For instance, while certain Espresso tests passed on some occasions, they failed
+at other times. These issues arose due to variations in the credentials stored
+on the phone. To address these inconsistencies, we implemented the `@Before`
+setup method to ensure consistent phone settings at the start of each test.
+
+![Unit tests in the project](./images/AndroidStudio/UnitTests.jpg)
+![Demonstration of test methods execution](./images/AndroidStudio/UnitTests2.jpg)
+![Espresso test](./images/AndroidStudio/EspressoTests.jpg)
+
 ## Implemented Features
-| Feature                              | Difficulty | Description                                                                                     | Main contributor(s) |
-|--------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
-| Basic feature 1 (Login)              | Easy       | Log in to the app (Sign up for new user)                                                        | Divyam, Alvin       |
-| Basic feature 2 (Data file)          | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
-| Basic feature 3 (Visualise)          | Medium     | Load and visualise data                                                                         | Everyone            |
-| Basic feature 4 (Search feature)     | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
-| General feature 1 [UI-Layout]        | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
-| General feature 2 [UI-Test]          | Hard       | Espresso integration tests for UI                                                               | Alvin               |
-| General feature 3 [Data-Deletion]    | Hard       | Deletion method of a Red-Black Tree                                                             | Cormac              |
-| General feature 4 [P2P-DM]           | Hard       | Ability to message each other directly in private                                               | Divyam              |
-| General feature 5 [P2P-Block]        | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
-| General feature 5 [P2P-Restriction]  | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
-| General feature 6 [FB-Auth]          | Easy       | Firebase for user authentication/authorisation                                                  | Divyam              |
-| General feature 7 [FB-Persist]       | Medium     | Data persistence with Firebase                                                                  | Frank               |
-| General feature 8 [Search-Invalid]   | Medium     | The search of the app handles partially valid and invalid search queries                        | Pratham             |
-| General feature 9 [Search-Filter]    | Easy       | The search function sorts and filters a list of items that are returned from the search         | Pratham             |
-| General feature 10 [Interact-Follow] | Medium     | Ability to ‘follow’ a course or any specific items                                              | Alvin               |
+| Feature                                  | Difficulty | Description                                                                                     | Main contributor(s) |
+|------------------------------------------|------------|-------------------------------------------------------------------------------------------------|---------------------|
+| Basic feature 1 (Login)                  | Easy       | Log in to the app and sign up for a new account                                                 | Divyam, Alvin       |
+| Basic feature 2 (Data file)              | Easy       | Data file with 2500 valid data instances, simulating a data stream                              | Frank               |
+| Basic feature 3 (Data visualisation)     | Medium     | Load and visualise data                                                                         | Everyone            |
+| Basic feature 4 (Search feature)         | Medium     | Search for information with tokeniser and parser                                                | Pratham             |
+| General feature 1 **[UI-Layout]**        | Easy       | Portrait and landscape layout variants for the UI, including support for different screen sizes | Alvin               |
+| General feature 2 **[UI-Test]**          | Hard       | Espresso integration tests for UI                                                               | Alvin               |
+| General feature 3 **[Data-Deletion]**    | Hard       | Deletion method in a red-black tree                                                             | Cormac              |
+| General feature 4 **[P2P-DM]**           | Hard       | Ability to message each other directly in private                                               | Divyam              |
+| General feature 5 **[P2P-Block]**        | Medium     | Ability to block others from messaging the user                                                 | Divyam              |
+| General feature 5 **[P2P-Restriction]**  | Hard       | Ability to restrict who can message them based on some association                              | Divyam              |
+| General feature 6 **[FB-Auth]**          | Easy       | Firebase for user authentication and authorisation                                              | Divyam              |
+| General feature 7 **[FB-Persist]**       | Medium     | Data persistence with Firebase                                                                  | Frank               |
+| General feature 8 **[Search-Invalid]**   | Medium     | The search of the app handles partially valid and invalid search queries                        | Pratham             |
+| General feature 9 **[Search-Filter]**    | Easy       | The search function sorts and filters a list of items that are returned from the search         | Pratham             |
+| General feature 10 **[Interact-Follow]** | Medium     | Ability to ‘follow’ a course or any specific items (i.e. course enrolment)                      | Alvin               |
 
 ## Conclusion
-The possibilities for the content and features of the MyEduApp were vast and open-ended. We had the freedom to explore various aspects of learning systems, including data structures, tokeniser/parser, data persistence, design patterns, software testing, and more. By reflecting on the overall design and software engineering process, we looked to manifest our knowledge and skills gained throughout the course and create an educational app that stands out in terms of functionality and user experience.
-In the future, as more time is allocated for the development of the MyEduApp, there are several ways in which its functionalities can be enhanced and improved. One area of focus could be the refinement and expansion of the existing features. For example, the app can benefit from incorporating personalized learning experiences. By leveraging user data and preferences, the app can offer tailored recommendations for courses, resources, and study materials. Implementing machine learning algorithms and data analytics techniques can help analyze user behavior and patterns to provide personalised suggestions that cater to individual learning needs and goals.
-Another aspect that can be enhanced in the future is the user interface and user experience. Conducting user research, usability testing, and gathering feedback from users can provide valuable insights into areas that can be improved. Based on this feedback, the app's interface can be refined to be more intuitive, visually appealing, and responsive across different devices and screen sizes.
-Expanding the app's content library is also crucial for future improvements. This can involve collaborating with educational institutions, subject matter experts, and content creators to continuously add new courses, lectures, quizzes, and interactive learning materials. By diversifying the content, the app can cater to a broader range of subjects and topics, ensuring that users have access to a comprehensive educational resource.
-In summary, with more time and resources, the MyEduApp can be enhanced in several ways. By refining existing features, incorporating personalised learning experiences, improving the user interface, expanding the content library, and optimizing performance, the app can evolve into a comprehensive and indispensable tool for remote learning.
-In conclusion, the My Educational App is a project that combines the realms of education and technology, aiming to redefine remote learning for students. It serves as a platform for us to showcase our understanding of software construction principles while providing a valuable tool for learners seeking a comprehensive and engaging educational experience.
+
+The possibilities for the content and features of MyEduApp were extensive and
+open-ended. We had the freedom to explore various aspects of learning systems,
+including data structures, tokeniser/parser, data persistence, design patterns,
+software testing, and more. By reflecting on the overall design and software
+engineering process, we aimed to demonstrate our knowledge and skills gained
+throughout the course and create an educational app that stands out in terms of
+functionality and user experience.
+
+In the future, with more time allocated to the development of MyEduApp, there
+are several ways in which its functionalities can be enhanced and improved. One
+area of focus could be refining and expanding the existing features. For example,
+the app could benefit from incorporating personalised learning experiences. By
+leveraging user data and preferences, the app can offer tailored recommendations
+for courses, resources, and study materials. Implementing machine learning
+algorithms and data analytics techniques can help analyze user behavior and
+patterns to provide personalised suggestions that cater to individual learning
+needs and goals.
+
+Another aspect that could be enhanced in the future is the user interface and
+user experience. Conducting user research, usability testing, and gathering
+feedback from users can provide valuable insights into areas that can be improved.
+Based on this feedback, the app's interface can be refined to be more intuitive,
+visually appealing, and responsive across different devices and screen sizes.
+
+Expanding the app's content library is also crucial for future improvements.
+This could involve collaborating with educational institutions, subject-matter
+experts, and content creators to continuously add new courses, lectures, quizzes,
+and interactive learning materials. By diversifying the content, the app can
+cater to a broader range of subjects and topics, ensuring that users have access
+to comprehensive educational resources.
+
+With more time and resources, MyEduApp can be enhanced in several ways. By
+refining existing features, incorporating personalised learning experiences,
+improving the user interface, expanding the content library, and optimising
+performance, the app can evolve into a comprehensive and indispensable tool for
+remote learning.
+
+In conclusion, My Educational App is a project that combines the realms of
+education and technology, aiming to redefine remote learning for students. It
+serves as a platform for us to showcase our understanding of software construction
+principles while providing a valuable tool for learners seeking a comprehensive
+and engaging educational experience.
 
 ## Team Meetings
+
+During the project, we conducted five official meetings in addition to
+collaborating in person to work on the project collectively.
+
+The meeting minutes are available as follows.
 
 - [Team Meeting 1](./meeting1.md)
 - [Team Meeting 2](./meeting2.md)

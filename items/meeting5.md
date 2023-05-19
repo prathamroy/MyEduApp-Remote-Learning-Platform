@@ -1,6 +1,6 @@
 # Group 2
 
-## Team Meeting 5 - Week 11 - TBC
+## Team Meeting 5 - Week 11 - 18/05/2023
 **Lead/scribe:** Alvin Tang
 
 ## Meeting Minutes
@@ -51,16 +51,36 @@ frontend facilitates finalisation of the final product.
 
 ## Features implemented so far
 
-Feature           | Difficulty | Description                                      | Main contributor(s)
-------------------|------------|--------------------------------------------------|--------------------
-Basic feature 1   | Easy       | Log in                                           | Divyam, Alvin
-Basic feature 2   | Easy       | 2500 valid data instances                        | Frank
-Basic feature 3   | Medium     | Load and visualise data                          | Everyone
-Basic feature 4   | Medium     | Search for information with tokeniser and parser | Pratham
-[UI-Layout]       | Easy       | portrait and landscape layout variants           | Alvin
-[UI-Test]         | Hard       | Espresso integration tests                       | Alvin
-[Data-Deletion]   | Hard       | Red-black tree                                   | Cormac
-[P2P-DM]          | Hard       | message each other directly in private           | Divyam
-[P2P-Block]       | Medium     | Block others from messaging the user             | Divyam
-[FB-Auth]         | Easy       | Firebase for user authentication                 | Divyam
-[FB-Persist]      | Medium     | Data persistence with Firebase                   | Frank
+These are the features completed prior to this meeting.
+For the final list of features, refer to the design report.
+
+| Feature         | Difficulty | Description                                      | Main contributor(s) |
+|-----------------|------------|--------------------------------------------------|---------------------|
+| Basic feature 1 | Easy       | Log in                                           | Divyam, Alvin       |
+| Basic feature 2 | Easy       | 2500 valid data instances                        | Frank               |
+| Basic feature 3 | Medium     | Load and visualise data                          | Everyone            |
+| Basic feature 4 | Medium     | Search for information with tokeniser and parser | Pratham             |
+| [UI-Layout]     | Easy       | portrait and landscape layout variants           | Alvin               |
+| [UI-Test]       | Hard       | Espresso integration tests                       | Alvin               |
+| [Data-Deletion] | Hard       | Red-black tree                                   | Cormac              |
+| [P2P-DM]        | Hard       | message each other directly in private           | Divyam              |
+| [P2P-Block]     | Medium     | Block others from messaging the user             | Divyam              |
+| [FB-Auth]       | Easy       | Firebase for user authentication                 | Divyam              |
+| [FB-Persist]    | Medium     | Data persistence with Firebase                   | Frank               |
+
+## Meeting Tasks
+
+We completed the following tasks in the 5-hour meeting.
+1. Resolve the crashing issue in `SearchCourseActivity`
+2. Optimise the efficiency to load data from the JSON database 
+3. Final check of the app and the code to ensure minimise the risk of crashing
+4. Completion of the design report
+5. Recording of the video
+6. Bundle the app as an APK
+
+## To-do List
+
+1. Individual reflection on Wattle
+2. Refinement of the design report
+3. Edit and upload the video to the repository before 19 May (Fri)
+4. Present the project during the lecture on 22 May (Mon)
