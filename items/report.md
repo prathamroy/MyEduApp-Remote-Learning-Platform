@@ -1,5 +1,14 @@
 # Group 2 Report
 
+<style>
+  .vertical-img {
+      max-width: 20%;
+  }
+  .horizontal-img {
+      max-width: 30%;
+  }
+</style>
+
 ## Table of Contents
 
 1. [Team Members and Roles](#team-members-and-roles)
@@ -176,23 +185,23 @@ number in either the international format (starting with +61 4) or the national
 format (beginning with 04). To ensure security, the app requires passwords to
 be at least 8 characters long. 
 
-![Splash screen](./images/NewImages/MainActivity.jpg){width = 20%}
-![Welcome](./images/NewImages/Welcome.jpg){width = 20%}
-![Login](./images/NewImages/Login.jpg){width = 20%}
-![Sign-up](./images/SignUp.jpg){width = 20%}
-![Forgot password](./images/NewImages/ForgotPassword.jpg){width = 20%}
+![Splash screen](./images/NewImages/MainActivity.jpg){:class="vertical-img"}
+![Welcome](./images/NewImages/Welcome.jpg){:class="vertical-img"}
+![Login](./images/NewImages/Login.jpg){:class="vertical-img"}
+![Sign-up](./images/SignUp.jpg){:class="vertical-img"}
+![Forgot password](./images/NewImages/ForgotPassword.jpg){:class="vertical-img"}
 
 Upon login, we have the dashboard for our application, where they can access and
 choose from various functionalities.
 
-![Dashboard](./images/NewImages/Dashboard.jpg){width = 20%}
+![Dashboard](./images/NewImages/Dashboard.jpg){:class="vertical-img"}
 ![Dashboard horizontal](./images/NewImages/DashboardHorizontal.jpg)
 
 By clicking on the Search icon, users can access the search functionality,
 which allows them to search for other users as well as courses.
 
-![Search](./images/NewImages/Search.jpg){width = 20%}
-![Search horizontal](./images/NewImages/SearchHorizontal.jpg){width = 20%}
+![Search](./images/NewImages/Search.jpg){:class="vertical-img"}
+![Search horizontal](./images/NewImages/SearchHorizontal.jpg){:class="vertical-img"}
 
 The "Search for Courses" functionality is integrated with a vast database of
 over 3000 data instances, providing information about ANU courses.
@@ -200,8 +209,8 @@ over 3000 data instances, providing information about ANU courses.
 From the search results, users have the option to view the details of the
 courses and enrol themselves in the desired courses.
 
-![Search for Courses](./images/NewImages/SearchCourses.jpg){width = 20%}
-![Course details](./images/NewImages/CourseDetails.jpg){width = 20%}
+![Search for Courses](./images/NewImages/SearchCourses.jpg){:class="vertical-img"}
+![Course details](./images/NewImages/CourseDetails.jpg){:class="vertical-img"}
 
 Meanwhile, the "Search for Users" feature is connected to the Firebase
 `RegisteredUsers` collection and seamlessly integrated with other components
@@ -217,32 +226,32 @@ By clicking one of the search results, the user can view others' details and
 click on the messaging icon beside their name to start a direct messaging
 conversation with them.
 
-![Search for Users](./images/NewImages/SearchUsers.jpg){width = 20%}
-![User details](./images/NewImages/UserDetails.jpg){width = 20%}
+![Search for Users](./images/NewImages/SearchUsers.jpg){:class="vertical-img"}
+![User details](./images/NewImages/UserDetails.jpg){:class="vertical-img"}
 
 By clicking on the **Your Profile** icon on the dashboard, a user can view
 their own personal information with the courses in which they have enrolled.
 
-![Your Profile](./images/NewImages/YourProfile.jpg){width = 20%}
+![Your Profile](./images/NewImages/YourProfile.jpg){:class="vertical-img"}
 
 Users have the ability with the details of their enrolled courses and withdraw
 from them. To do so, they can navigate to the dashboard, select "Course Info,"
 and choose the specific entry from the list of enrolled courses.
 
-![Course info](./images/Course info.jpeg){width = 20%}
-![Course withdrawal](./images/NewImages/CourseWithdrawal.jpg){width = 20%}
+![Course info](./images/Course info.jpeg){:class="vertical-img"}
+![Course withdrawal](./images/NewImages/CourseWithdrawal.jpg){:class="vertical-img"}
 
 By clicking on the **Chat with Peers** icon, a user can access the functionality
 of directly messaging with staff members and their peers.
 The search for user function is also available for this feature.
 
-![Messaging](./images/Messaging.jpeg){width = 20%}
+![Messaging](./images/Messaging.jpeg){:class="vertical-img"}
 
 Users have the option to block specific individuals, which prevents them
 from sending or receiving messages from the blocked user.
 
-![Peer2Peer1](./images/Peer2Peer1.jpeg){width = 20%}
-![Peer2Peer2](./images/Peer2Peer2.jpeg){width = 20%}
+![Peer2Peer1](./images/Peer2Peer1.jpeg){:class="vertical-img"}
+![Peer2Peer2](./images/Peer2Peer2.jpeg){:class="vertical-img"}
 
 In the user profile section, users can modify their privacy settings for direct
 messaging. By enabling private mode, users can send and receive messages
